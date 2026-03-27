@@ -15,11 +15,11 @@
 
 ## Bu Seri Hakkında
 
-| Kılavuz                                          | Seviye       | Rol                    | Bottleneck            |
-| ------------------------------------------------ | ------------ | ---------------------- | --------------------- |
-| [Seviye 3 Kılavuzu](./level3-ai-guideline.md)    | Seviye 3     | Geliştirici → Yönetici | Review kapasitesi     |
-| [Seviye 4 Kılavuzu](./level4-ai-guideline-v2.md) | Seviye 4     | Yönetici → PM          | Spec netliği          |
-| **Bu kılavuz**                                   | **Seviye 5** | **PM → Executive**     | **Doğrulama sistemi** |
+| Kılavuz                                               | Seviye       | Rol                    | Bottleneck            |
+| ----------------------------------------------------- | ------------ | ---------------------- | --------------------- |
+| [Seviye 3 Kılavuzu](../guides/level3-ai-guideline.md) | Seviye 3     | Geliştirici → Yönetici | Review kapasitesi     |
+| [Seviye 4 Kılavuzu](../guides/level4-ai-guideline.md) | Seviye 4     | Yönetici → PM          | Spec netliği          |
+| **Bu kılavuz**                                        | **Seviye 5** | **PM → Executive**     | **Doğrulama sistemi** |
 
 **Önemli uyarı:** Seviye 5, Seviye 4'ün üzerinde inşa edilir — onun yerine geçmez. Seviye 4 altyapısı (test suite, reviewer agent, CI/CD, spec sistemi) olmadan Seviye 5 mümkün değildir. Bu kılavuzu okumadan önce Seviye 4 kılavuzunu uygulamış olman beklenir.
 

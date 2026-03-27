@@ -13,13 +13,13 @@
 
 ## Bu Seri Hakkında
 
-| Kılavuz                                          | Seviye       | Rol                      | Bottleneck            |
-| ------------------------------------------------ | ------------ | ------------------------ | --------------------- |
-| **Bu kılavuz**                                   | **Seviye 1** | **Geliştirici, AI araç** | **Bilgi erişim hızı** |
-| [Seviye 2 Kılavuzu](./level2-ai-guideline.md)    | Seviye 2     | Geliştirici + AI         | Yazma hızı            |
-| [Seviye 3 Kılavuzu](./level3-ai-guideline.md)    | Seviye 3     | Geliştirici → Yönetici   | Review kapasitesi     |
-| [Seviye 4 Kılavuzu](./level4-ai-guideline-v2.md) | Seviye 4     | Yönetici → PM            | Spec netliği          |
-| [Seviye 5 Kılavuzu](./level5-ai-guideline.md)    | Seviye 5     | PM → Executive           | Doğrulama sistemi     |
+| Kılavuz                                               | Seviye       | Rol                      | Bottleneck            |
+| ----------------------------------------------------- | ------------ | ------------------------ | --------------------- |
+| **Bu kılavuz**                                        | **Seviye 1** | **Geliştirici, AI araç** | **Bilgi erişim hızı** |
+| [Seviye 2 Kılavuzu](../guides/level2-ai-guideline.md) | Seviye 2     | Geliştirici + AI         | Yazma hızı            |
+| [Seviye 3 Kılavuzu](../guides/level3-ai-guideline.md) | Seviye 3     | Geliştirici → Yönetici   | Review kapasitesi     |
+| [Seviye 4 Kılavuzu](../guides/level4-ai-guideline.md) | Seviye 4     | Yönetici → PM            | Spec netliği          |
+| [Seviye 5 Kılavuzu](../guides/level5-ai-guideline.md) | Seviye 5     | PM → Executive           | Doğrulama sistemi     |
 
 ---
 
@@ -1025,7 +1025,7 @@ Seviye 2 kılavuzu şunları kapsar:
 - Seviye 2'nin tuzakları ve başarısızlık modları
 - Seviye 3'e geçiş kriterleri
 
-**[→ Seviye 2 Kılavuzuna Geç](./level2-ai-guideline.md)**
+**[→ Seviye 2 Kılavuzuna Geç](../guides/level2-ai-guideline.md)**
 
 ---
 

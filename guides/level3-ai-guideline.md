@@ -12,10 +12,10 @@
 
 ## Bu Seri Hakkında
 
-| Kılavuz                                          | Seviye       | Rol                        |
-| ------------------------------------------------ | ------------ | -------------------------- |
-| **Bu kılavuz**                                   | **Seviye 3** | **Geliştirici → Yönetici** |
-| [Seviye 4 Kılavuzu](./level4-ai-guideline-v2.md) | Seviye 4     | Yönetici → PM              |
+| Kılavuz                                               | Seviye       | Rol                        |
+| ----------------------------------------------------- | ------------ | -------------------------- |
+| **Bu kılavuz**                                        | **Seviye 3** | **Geliştirici → Yönetici** |
+| [Seviye 4 Kılavuzu](../guides/level4-ai-guideline.md) | Seviye 4     | Yönetici → PM              |
 
 **Nerede duruyorsun?**
 
@@ -995,7 +995,7 @@ Seviye 4 kılavuzu bu serinin ikinci kitabıdır. Şunları kapsar:
 - Maliyet ve model seçimi optimizasyonu
 - Başarısızlık modları ve kurtarma
 
-**[→ Seviye 4 Kılavuzuna Geç](./level4-ai-guideline-v2.md)**
+**[→ Seviye 4 Kılavuzuna Geç](../guides/level4-ai-guideline.md)**
 
 ---
 
