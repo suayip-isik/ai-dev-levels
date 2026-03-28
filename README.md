@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Markdown Links](https://github.com/suayip-isik/ai-dev-levels/actions/workflows/markdown-links.yml/badge.svg?branch=master)](https://github.com/suayip-isik/ai-dev-levels/actions/workflows/markdown-links.yml)
+[![Markdown Links](https://github.com/suayip-isik/ai-dev-levels/actions/workflows/markdown-links.yml/badge.svg?branch=main)](https://github.com/suayip-isik/ai-dev-levels/actions/workflows/markdown-links.yml)
 [![Turkish](https://img.shields.io/badge/lang-TR-red.svg)](README.tr.md)
 
 > A practical guide series for developers at every stage of AI-assisted development — from first autocomplete to fully autonomous software factories.
