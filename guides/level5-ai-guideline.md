@@ -1,265 +1,264 @@
-# Seviye 5 AI Destekli Geliştirme Kılavuzu
+# Level 5 AI-Assisted Development Guide
 
-### Dark Factory: İş Amacından Yazılıma
+### Dark Factory: From Business Objective to Software
 
-> **Bu kılavuz, Dan Shapiro'nun 5 Seviye serisinin üçüncü ve son kitabıdır.**
-> Seviye 3 ve 4 kılavuzlarıyla birlikte okunmak üzere tasarlanmıştır.
+> **This guide is the third and final book in Dan Shapiro's 5 Levels series.**
+> It is designed to be read together with the Level 3 and Level 4 guides.
 >
-> **Seviye 5'in özü:** Sen artık geliştirici de değilsin, PM de değilsin.
-> Hedefi belirleyen eksecutive'sin. AI sistemi yaklaşımı tanımlıyor,
-> implement ediyor, test ediyor, doğruluyor ve ship ediyor.
-> İnsan rolü: neyin var olması gerektiğine karar vermek ve
-> sonucun doğru olup olmadığını yargılamak.
+> **The essence of Level 5:** You are no longer a developer, and no longer a PM.
+> You are the executive who defines the objective. The AI system defines the approach,
+> implements, tests, validates, and ships.
+> Human role: decide what should exist,
+> and judge whether the outcome is correct.
 
 ---
 
-## Bu Seri Hakkında
+## About This Series
 
-| Kılavuz                                               | Seviye       | Rol                    | Bottleneck            |
-| ----------------------------------------------------- | ------------ | ---------------------- | --------------------- |
-| [Seviye 3 Kılavuzu](../guides/level3-ai-guideline.md) | Seviye 3     | Geliştirici → Yönetici | Review kapasitesi     |
-| [Seviye 4 Kılavuzu](../guides/level4-ai-guideline.md) | Seviye 4     | Yönetici → PM          | Spec netliği          |
-| **Bu kılavuz**                                        | **Seviye 5** | **PM → Executive**     | **Doğrulama sistemi** |
+| Guide                                                | Level       | Role                | Bottleneck              |
+| ---------------------------------------------------- | ----------- | ------------------- | ----------------------- |
+| [Level 3 Guide](../guides/level3-ai-guideline.en.md) | Level 3     | Developer → Manager | Review capacity         |
+| [Level 4 Guide](../guides/level4-ai-guideline.en.md) | Level 4     | Manager → PM        | Spec clarity            |
+| **This guide**                                       | **Level 5** | **PM → Executive**  | **Verification system** |
 
-**Önemli uyarı:** Seviye 5, Seviye 4'ün üzerinde inşa edilir — onun yerine geçmez. Seviye 4 altyapısı (test suite, reviewer agent, CI/CD, spec sistemi) olmadan Seviye 5 mümkün değildir. Bu kılavuzu okumadan önce Seviye 4 kılavuzunu uygulamış olman beklenir.
-
----
-
-## Seviye 5'te Nerede Duruyorsun?
-
-Seviye 5'tesin eğer:
-
-- Şartname yazıyorsun, AI implement ediyor, sen sadece sonucu değerlendiriyorsun
-- Kodu hiç okumuyorsun — testler ve doğrulama sistemi sana sonucu söylüyor
-- Aynı anda birden fazla AI agent paralel çalışıyor
-- Ürünün %80'inden fazlası AI tarafından üretildi, sen hiçbirini yazmadın
-- "İnsan IP'si" artık kodun kendisi değil, doğrulama çerçeven
-
-Seviye 5'e geçmeye hazırsın eğer:
-
-- Seviye 4 altyapısı oturmuş: test coverage %85+, reviewer agent, CI/CD
-- Spec kalite puanın tutarlı 5/5
-- BLOCKER oranı düşük: reviewer agent nadiren BLOCKER buluyor
-- Testlere tam güveniyorsun — kodu okumadan "bu doğru" diyebiliyorsun
-- Doğrulama çerçeven neyin "başarılı" olduğunu net tanımlıyor
+**Important warning:** Level 5 is built on top of Level 4—it does not replace it. Without the Level 4 foundation (test suite, reviewer agent, CI/CD, spec system), Level 5 is not possible. You are expected to have implemented the Level 4 guide before reading this one.
 
 ---
 
-## İçindekiler
+## Where Do You Stand at Level 5?
 
-1. [Zihin Modu: Seviye 5 Nasıl Düşünür](#1-zihin-modu)
-2. [Dark Factory Nedir](#2-dark-factory-nedir)
-3. [Doğrulama Çerçevesi: Seviye 5'in Kalbi](#3-doğrulama-çerçevesi)
-4. [Çok Ajanlı Sistem Mimarisi](#4-çok-ajanlı-sistem-mimarisi)
-5. [İş Amacından Spec'e: Executive Yazımı](#5-iş-amacından-spece)
-6. [Otonom Pipeline Tasarımı](#6-otonom-pipeline-tasarımı)
-7. [İnsan Rolü: Ne Zaman Müdahale Edilir](#7-insan-rolü)
-8. [Kalite ve Güven Sistemi](#8-kalite-ve-güven-sistemi)
-9. [Maliyet, Hız ve Ölçek Yönetimi](#9-maliyet-hız-ve-ölçek-yönetimi)
-10. [Başarısızlık Modları ve Kurtarma](#10-başarısızlık-modları-ve-kurtarma)
-11. [Seviye 5'in Tuzakları](#11-seviye-5in-tuzakları)
-12. [Seviye 5 Olgunluk Kontrol Listesi](#12-seviye-5-olgunluk-kontrol-listesi)
+You are at Level 5 if:
+
+- You write the specification, AI implements, and you only evaluate outcomes
+- You never read code—tests and the verification system tell you the result
+- Multiple AI agents run in parallel at the same time
+- More than 80% of the product is produced by AI, and you wrote none of it
+- "Human IP" is no longer the code itself, but your verification framework
+
+You are ready to move to Level 5 if:
+
+- Your Level 4 foundation is stable: test coverage 85%+, reviewer agent, CI/CD
+- Your spec quality score is consistently 5/5
+- BLOCKER rate is low: reviewer agent rarely finds BLOCKER issues
+- You fully trust tests—you can say "this is correct" without reading code
+- Your verification framework clearly defines what "successful" means
 
 ---
 
-## 1. Zihin Modu
+## Table of Contents
 
-### Seviye 4'ten Seviye 5'e Geçişin Özü
+1. [Mindset: How Level 5 Thinks](#1-mindset)
+2. [What Is Dark Factory](#2-what-is-dark-factory)
+3. [Verification Framework: The Heart of Level 5](#3-verification-framework)
+4. [Multi-Agent System Architecture](#4-multi-agent-system-architecture)
+5. [From Business Objective to Spec: Executive Writing](#5-from-business-objective-to-spec)
+6. [Autonomous Pipeline Design](#6-autonomous-pipeline-design)
+7. [The Human Role: When to Intervene](#7-the-human-role)
+8. [Quality and Trust System](#8-quality-and-trust-system)
+9. [Cost, Speed, and Scale Management](#9-cost-speed-and-scale-management)
+10. [Failure Modes and Recovery](#10-failure-modes-and-recovery)
+11. [Level 5 Pitfalls](#11-level-5-pitfalls)
+12. [Level 5 Maturity Checklist](#12-level-5-maturity-checklist)
 
-Seviye 4'te sen PM'sin: spec yazıyorsun, plan onaylıyorsun, 12 saat sonra testlere bakıyorsun.
+---
 
-Seviye 5'te sen executive'sin: **neyin var olması gerektiğine** karar veriyorsun. Nasıl yapılacağına değil.
+## 1. Mindset
 
-|                    | Seviye 4                  | Seviye 5                        |
-| ------------------ | ------------------------- | ------------------------------- |
-| **Rol**            | PM — spec yazar           | Executive — hedef belirler      |
-| **Günlük iş**      | Task spec'i + plan onayı  | İş amacı tanımı + sonuç yargısı |
-| **AI ile ilişki**  | "Şunu implement et"       | "Bu hedefi gerçekleştir"        |
-| **Doğrulama**      | Test pass/fail + reviewer | Davranışsal senaryo sistemi     |
-| **Kod ile ilişki** | Okumak zorunda kalırsın   | Asla okumuyorsun                |
-| **IP nedir**       | Spec dosyaları            | Doğrulama çerçevesi             |
-| **Bottleneck**     | Spec netliği              | Doğrulama sistemi kalitesi      |
+### The Core Shift from Level 4 to Level 5
 
-### Seviye 5'in Merkezi Paradoksu
+At Level 4, you are a PM: you write specs, approve plans, and look at tests 12 hours later.
+
+At Level 5, you are an executive: you decide **what should exist**. Not how it should be built.
+
+|                            | Level 4                     | Level 5                              |
+| -------------------------- | --------------------------- | ------------------------------------ |
+| **Role**                   | PM — writes specs           | Executive — sets objectives          |
+| **Daily work**             | Task specs + plan approvals | Business objective + result judgment |
+| **Relationship with AI**   | "Implement this"            | "Achieve this objective"             |
+| **Verification**           | Test pass/fail + reviewer   | Behavioral scenario system           |
+| **Relationship with code** | You must read it            | You never read it                    |
+| **What is IP**             | Spec files                  | Verification framework               |
+| **Bottleneck**             | Spec clarity                | Verification system quality          |
+
+### The Central Paradox of Level 5
 
 ```
 ┌────────────────────────────────────────────────────┐
-│              SEVİYE 5 PARADOKSU                    │
+│                LEVEL 5 PARADOX                     │
 │                                                    │
-│  Ne kadar az kod yazarsan,                         │
-│  doğrulama sistemin o kadar güçlü olmak zorunda.  │
+│  The less code you write,                          │
+│  the stronger your verification system must be.    │
 │                                                    │
-│  Kontrol kaybetmiyorsun —                          │
-│  kontrolün biçimi değişiyor.                       │
+│  You are not losing control —                      │
+│  the form of control is changing.                  │
 │                                                    │
-│  Kod yazmıyorsun ama neyin doğru olduğunu          │
-│  tanımlama sorumluluğun hiç bu kadar büyük         │
-│  olmamıştı.                                        │
+│  You are not writing code, but your responsibility │
+│  to define what is correct has never been greater. │
 └────────────────────────────────────────────────────┘
 ```
 
-### Rol Dönüşümünü Kabullenmek
+### Accepting the Role Transformation
 
-Seviye 5'e geçen çoğu geliştirici şu iç çatışmayla karşılaşır:
+Most developers moving to Level 5 face this internal conflict:
 
-**"Kodu anlamazsam nasıl güveneceğim?"**
+**"How can I trust it if I don't understand the code?"**
 
-Bu soru yanlış çerçevelenmiştir. Doğru soru şudur: "Sistemin doğru çalıştığını nasıl bileceğim?"
+That question is framed incorrectly. The right question is: "How will I know the system behaves correctly?"
 
-Cevap kodda değil, davranışsal doğrulama çerçevesindedir. Bir kullanıcı sistemi nasıl kullanır? Hangi senaryolarda ne olmasını bekliyorsun? Bu sorulara verilen cevaplar — otomatik, tekrarlanabilir, ölçülebilir biçimde test edildiğinde — kodun doğruluğundan çok daha güçlü bir güvence sağlar.
+The answer is not in the code; it is in the behavioral verification framework. How does a user use the system? What should happen in which scenarios? When answers to these questions are tested automatically, repeatedly, and measurably, they provide stronger assurance than code-level correctness alone.
 
-**"Kontrolü kaybettim"**
+**"I lost control"**
 
-Seviye 5'te kontrolün biçimi değişir. Satır bazında kontrol yerine sistem bazında kontrol. Mikroyönetim yerine hedef yönetimi. Bu kaybetmek değil — büyümektir.
+At Level 5, the form of control changes: from line-level control to system-level control. From micromanagement to objective management. This is not loss—it is growth.
 
 ---
 
-## 2. Dark Factory Nedir
+## 2. What Is Dark Factory
 
-### Kavram
+### Concept
 
-Shapiro'nun "Dark Factory" metaforu üretim dünyasından gelir: robotların ışığa ihtiyacı olmadığı için ışıkları kapalı çalışan fabrikalar. İnsanlar fabrikada yoktur — sadece çıktıyı kontrol etmek için gelirler.
+Shapiro's "Dark Factory" metaphor comes from manufacturing: factories running with lights off because robots do not need light. Humans are not inside the factory—they only come to inspect output.
 
-Yazılım geliştirmede Dark Factory şu anlama gelir:
+In software development, Dark Factory means:
 
 ```
-İş amacı (plain text)
+Business objective (plain text)
         │
         ▼
 ┌─────────────────────────┐
-│     AI SİSTEMİ          │
+│      AI SYSTEM          │
 │                         │
-│  Agent 1: Mimari kararı │
-│  Agent 2: Implementasyon│
-│  Agent 3: Test yazımı   │
+│  Agent 1: Architecture  │
+│  Agent 2: Implementation│
+│  Agent 3: Test writing  │
 │  Agent 4: Review        │
-│  Agent 5: Optimizasyon  │
+│  Agent 5: Optimization  │
 └─────────────────────────┘
         │
         ▼
-Doğrulama sistemi çalışır
+Verification system runs
         │
      ┌──┴──┐
-   Geçti  Geçmedi
-     │         │
-     ▼         ▼
-  Ship      AI düzeltir
+   Pass   Fail
+     │      │
+     ▼      ▼
+   Ship   AI fixes
 ```
 
-İnsan bu döngünün içinde değildir. İnsan döngüyü tasarlar, başlatır, ve sonucu yargılar.
+The human is not inside this loop. The human designs the loop, starts it, and judges outcomes.
 
-### Gerçek Hayattaki Örnekler
+### Real-World Examples
 
-Shapiro'nun blog yazısında referans verdiği **StrongDM** ekibi bu modeli çalışır hale getirdi:
+In Shapiro's blog post, the **StrongDM** team is cited as having made this model operational:
 
-- 3 mühendis tüm yazılım fabrikasını yönetiyor
-- Hiçbir insan kod yazmıyor, hiçbir insan kod review etmiyor
-- Sistem markdown spec alıyor, yazılım üretiyor, davranışsal senaryolara karşı test ediyor, ship ediyor
-- İnsan rolü: spec onayı ve sonuç yargısı
+- 3 engineers manage the entire software factory
+- No human writes code, no human performs code review
+- The system takes markdown specs, produces software, tests against behavioral scenarios, and ships
+- Human role: spec approval and outcome judgment
 
-Anthropic'te Claude Code'un kendisi de benzer bir modelle geliştirildi: kod tabanının %80'inden fazlası Claude Code tarafından üretildi.
+At Anthropic, Claude Code itself was developed with a similar model: more than 80% of the codebase was produced by Claude Code.
 
-### Seviye 5 ile "Vibe Coding" Farkı
+### Difference Between Level 5 and "Vibe Coding"
 
-Seviye 5, "vibe coding" (rastgele AI kullanımı) değildir:
+Level 5 is not "vibe coding" (random AI use):
 
-|                        | Vibe Coding                | Seviye 5                            |
-| ---------------------- | -------------------------- | ----------------------------------- |
-| **Sistem**             | Yok                        | Yapılandırılmış doğrulama çerçevesi |
-| **Test**               | Yok veya az                | Kapsamlı davranışsal senaryolar     |
-| **Tekrarlanabilirlik** | Her seferinde farklı       | Sistematik ve öngörülebilir         |
-| **Güven kaynağı**      | "Çalışıyor gibi görünüyor" | Doğrulama sistemi pass              |
-| **Hata kurtarma**      | Manuel                     | Otomatik retry + rollback           |
-| **IP**                 | Kod                        | Doğrulama çerçevesi + spec sistemi  |
+|                     | Vibe Coding           | Level 5                              |
+| ------------------- | --------------------- | ------------------------------------ |
+| **System**          | None                  | Structured verification framework    |
+| **Testing**         | None or minimal       | Comprehensive behavioral scenarios   |
+| **Repeatability**   | Different every time  | Systematic and predictable           |
+| **Source of trust** | "Looks like it works" | Verification system pass             |
+| **Error recovery**  | Manual                | Automatic retry + rollback           |
+| **IP**              | Code                  | Verification framework + spec system |
 
 ---
 
-## 3. Doğrulama Çerçevesi
+## 3. Verification Framework
 
-Doğrulama çerçevesi, Seviye 5'in kalbidir. Seviye 4'te testler "kod doğru mu?" sorusunu cevaplıyordu. Seviye 5'te doğrulama sistemi "sistem doğru davranıyor mu?" sorusunu cevaplar.
+The verification framework is the heart of Level 5. In Level 4, tests answered "is the code correct?" In Level 5, the verification system answers "is the system behaving correctly?"
 
-Bu fark kritiktir: unit/integration testler implementasyonu test eder, davranışsal senaryolar iş amacını test eder.
+This difference is critical: unit/integration tests validate implementation; behavioral scenarios validate business objectives.
 
-### 3.1 Üç Katmanlı Doğrulama
+### 3.1 Three-Layer Verification
 
 ```
-Katman 1: Teknik Doğrulama (Seviye 4'ten miras)
-  → Unit testler (kod doğru mu?)
-  → Integration testler (sistemler birlikte çalışıyor mu?)
-  → Coverage kontrolü (%85+)
-  → Lint ve type check
+Layer 1: Technical Verification (inherited from Level 4)
+  → Unit tests (is the code correct?)
+  → Integration tests (do systems work together?)
+  → Coverage check (85%+)
+  → Lint and type check
 
-Katman 2: Davranışsal Doğrulama (Seviye 5'e özgü)
-  → Kullanıcı senaryoları (happy path)
-  → Kullanıcı senaryoları (hata durumları)
-  → İş kuralları doğrulama
-  → Regression senaryoları
+Layer 2: Behavioral Verification (specific to Level 5)
+  → User scenarios (happy path)
+  → User scenarios (error cases)
+  → Business rule validation
+  → Regression scenarios
 
-Katman 3: İş Amacı Doğrulama (Seviye 5'e özgü)
-  → KPI kontrolleri
-  → Performans eşikleri
-  → Güvenlik gereksinimleri
-  → Uyumluluk kontrolleri
+Layer 3: Business Objective Verification (specific to Level 5)
+  → KPI checks
+  → Performance thresholds
+  → Security requirements
+  → Compliance checks
 ```
 
-### 3.2 Davranışsal Senaryo Formatı
+### 3.2 Behavioral Scenario Format
 
-Davranışsal senaryolar, teknik test değildir — iş dilinde yazılır, kod bilgisi gerektirmez.
+Behavioral scenarios are not technical tests—they are written in business language and require no code knowledge.
 
 ```gherkin
 # tests/behavioral/user_registration.feature
 
-Feature: Kullanıcı Kaydı
+Feature: User Registration
 
-  Scenario: Başarılı kayıt
-    Given Ziyaretçi kayıt formundadır
-    When "test@example.com" emaili ve güçlü şifre ile kayıt olur
-    Then Kullanıcı sisteme giriş yapabilir
-    And Hoş geldiniz emaili gönderilir
-    And Kullanıcı dashboard'a yönlendirilir
+  Scenario: Successful registration
+    Given Visitor is on the registration form
+    When they register with email "test@example.com" and a strong password
+    Then User can sign in to the system
+    And Welcome email is sent
+    And User is redirected to the dashboard
 
-  Scenario: Duplicate email ile kayıt
-    Given "mevcut@example.com" sisteme kayıtlıdır
-    When Aynı email ile kayıt denenir
-    Then "Bu email adresi zaten kayıtlı" mesajı gösterilir
-    And Kullanıcı kayıt sayfasında kalır
-    And Yeni kullanıcı oluşturulmaz
+  Scenario: Registration with duplicate email
+    Given "existing@example.com" is already registered in the system
+    When registration is attempted with the same email
+    Then message "This email address is already registered" is displayed
+    And User remains on the registration page
+    And No new user account is created
 
-  Scenario: Zayıf şifre ile kayıt
-    Given Ziyaretçi kayıt formundadır
-    When "123" şifresi ile kayıt denenir
-    Then "Şifre en az 8 karakter olmalıdır" mesajı gösterilir
-    And Kullanıcı oluşturulmaz
+  Scenario: Registration with weak password
+    Given Visitor is on the registration form
+    When registration is attempted with password "123"
+    Then message "Password must be at least 8 characters" is displayed
+    And User account is not created
 ```
 
-**Bu formatın gücü:** Senaryolar iş dilinde yazılır. AI hem implementasyonu hem de bu senaryoları geçen testleri üretir. Senaryo pass olduğunda sistem doğru davranıyor demektir — kodu okumana gerek kalmaz.
+**Power of this format:** Scenarios are written in business language. AI generates both implementation and tests that pass these scenarios. If scenarios pass, the system behavior is correct—you do not need to read code.
 
-### 3.3 Senaryo Sistemi Kurulumu
+### 3.3 Scenario System Setup
 
 ```python
-# Python için: pytest-bdd veya behave
+# For Python: pytest-bdd or behave
 pip install pytest-bdd
 
-# JavaScript için: cucumber
+# For JavaScript: cucumber
 npm install @cucumber/cucumber
 ```
 
-**CLAUDE.md'ye ekle:**
+**Add to CLAUDE.md:**
 
 ```markdown
-## Davranışsal Doğrulama — KRİTİK
+## Behavioral Verification — CRITICAL
 
-Her yeni özellik için tests/behavioral/ klasöründe
-.feature dosyası oluşturulmalıdır.
+For every new feature, a .feature file
+must be created under tests/behavioral/.
 
-Feature dosyası önce yazılır, sonra implementasyon gelir.
-Feature senaryoları iş dilinde yazılır — teknik detay yok.
-Tüm senaryolar pass olmadan hiçbir feature ship edilmez.
+Write the feature file first, then implementation.
+Feature scenarios must be in business language — no technical detail.
+No feature is shipped until all scenarios pass.
 ```
 
-### 3.4 İş Amacı Doğrulama
+### 3.4 Business Objective Verification
 
-Teknik testler ve davranışsal senaryoların ötesinde, iş amacının gerçekten karşılanıp karşılanmadığını ölçen kontroller:
+Beyond technical tests and behavioral scenarios, add checks that measure whether the business objective is truly met:
 
 ```python
 # tests/business/test_kpis.py
@@ -267,70 +266,70 @@ Teknik testler ve davranışsal senaryoların ötesinde, iş amacının gerçekt
 class TestBusinessObjectives:
 
     def test_registration_completion_rate(self):
-        """Kayıt tamamlama oranı %85 üzerinde olmalı."""
+        """Registration completion rate must be above 85%."""
         metrics = analytics.get_funnel_metrics("registration")
         assert metrics.completion_rate >= 0.85, (
-            f"Kayıt tamamlama oranı %{metrics.completion_rate*100:.1f} — "
-            f"hedef %85"
+            f"Registration completion rate %{metrics.completion_rate*100:.1f} — "
+            f"target 85%"
         )
 
     def test_api_response_time_p95(self):
-        """P95 yanıt süresi 200ms altında olmalı."""
+        """P95 response time must be below 200ms."""
         latency = performance.measure_p95("/api/users/register")
         assert latency < 200, (
-            f"P95 yanıt süresi {latency}ms — hedef 200ms"
+            f"P95 response time {latency}ms — target 200ms"
         )
 
     def test_error_rate_within_threshold(self):
-        """Hata oranı %1 altında olmalı."""
+        """Error rate must be below 1%."""
         error_rate = monitoring.get_error_rate(window="1h")
         assert error_rate < 0.01
 ```
 
-### 3.5 Doğrulama Çerçevesini AI'a Yazdırmak
+### 3.5 Having AI Write the Verification Framework
 
-Doğrulama çerçevesini de AI üretir — ama senin tanımladığın iş amacına göre:
+AI can generate the verification framework too—but based on the business objective you define:
 
 ```
-"Kullanıcı kayıt sistemi için doğrulama çerçevesi oluştur.
+"Create a verification framework for the user registration system.
 
-İş amacı: Kullanıcıların sorunsuz kayıt olabilmesi ve
-sisteme erişebilmesi.
+Business objective: users should be able to register smoothly
+and access the system.
 
-Başarı kriterleri:
-- Kayıt tamamlama oranı %85+
-- Kayıt süresi 30 saniye altında
-- Email doğrulama %90+ teslim oranı
-- Güvenlik: brute force koruması çalışıyor
+Success criteria:
+- Registration completion rate 85%+
+- Registration time under 30 seconds
+- Email verification 90%+ delivery rate
+- Security: brute-force protection is active
 
-Şunları üret:
-1. tests/behavioral/user_registration.feature — Gherkin senaryoları
-2. tests/business/test_registration_kpis.py — KPI testleri
-3. Senaryo adımlarının implementasyonu
+Produce:
+1. tests/behavioral/user_registration.feature — Gherkin scenarios
+2. tests/business/test_registration_kpis.py — KPI tests
+3. Implementation of scenario steps
 
-Testleri önce yaz, implementasyonu sonra yap."
+Write tests first, then implement."
 ```
 
 ---
 
-## 4. Çok Ajanlı Sistem Mimarisi
+## 4. Multi-Agent System Architecture
 
-Seviye 5'in en güçlü özelliği paralel AI agent'larıdır. Tek bir agent sırayla çalışmak yerine, birden fazla agent aynı anda farklı görevleri yürütür.
+The strongest feature of Level 5 is parallel AI agents. Instead of one agent working sequentially, multiple agents execute different responsibilities simultaneously.
 
-### 4.1 Agent Rolleri
+### 4.1 Agent Roles
 
-Her agent belirli bir sorumluluğa sahiptir:
+Each agent has a specific responsibility:
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│                 AGENT EKOSİSTEMİ                    │
+│                 AGENT ECOSYSTEM                    │
 │                                                     │
 │  ┌──────────────┐    ┌──────────────┐               │
 │  │  Architect   │    │  Implementer │               │
 │  │  Agent       │    │  Agent       │               │
 │  │              │    │              │               │
-│  │ Mimari karar │    │ Kod üretimi  │               │
-│  │ Tech seçimi  │    │ Test yazımı  │               │
+│  │ Architecture │    │ Code creation│               │
+│  │ Tech choices │    │ Test writing │               │
 │  └──────┬───────┘    └──────┬───────┘               │
 │         │                   │                       │
 │         └─────────┬─────────┘                       │
@@ -339,14 +338,14 @@ Her agent belirli bir sorumluluğa sahiptir:
 │          │  Reviewer Agent │                        │
 │          │                 │                        │
 │          │ BLOCKER/WARNING │                        │
-│          │ Güvenlik tarama │                        │
+│          │ Security scan   │                        │
 │          └────────┬────────┘                        │
 │                   │                                 │
 │          ┌────────▼────────┐                        │
 │          │ Validator Agent │                        │
 │          │                 │                        │
-│          │ Senaryo doğrula │                        │
-│          │ KPI kontrolü    │                        │
+│          │ Scenario checks │                        │
+│          │ KPI checks      │                        │
 │          └────────┬────────┘                        │
 │                   │                                 │
 │               ┌───▼───┐                             │
@@ -355,36 +354,36 @@ Her agent belirli bir sorumluluğa sahiptir:
 └─────────────────────────────────────────────────────┘
 ```
 
-### 4.2 Agent Tanım Dosyaları
+### 4.2 Agent Definition Files
 
-Her agent `.claude/agents/` klasöründe ayrı bir dosya olarak tanımlanır:
+Each agent is defined as a separate file under `.claude/agents/`:
 
 **`.claude/agents/architect.md`**
 
 ```markdown
 # Architect Agent
 
-Sen bu projenin baş mimarısın.
-Model: claude-opus-4-5 (mimari kararlar yüksek kalite gerektirir)
+You are the chief architect of this project.
+Model: claude-opus-4-5 (architecture decisions require high quality)
 
-## Görevin
+## Your Task
 
-Verilen iş amacına göre teknik yaklaşımı belirle.
+Define the technical approach for the given business objective.
 
-## Çıktı Formatı
+## Output Format
 
-Her karar için:
+For each decision:
 
-1. Önerilen yaklaşım
-2. Alternatifler ve neden reddedildi
-3. Riskler ve azaltma yöntemleri
-4. Implementer agent için teknik direktif
+1. Recommended approach
+2. Alternatives and why rejected
+3. Risks and mitigation methods
+4. Technical directive for implementer agent
 
-## Kısıtlar
+## Constraints
 
-- Mevcut stack'ten ayrılma, gerekçe olmadan
-- Her karar docs/decisions/'a ADR olarak yazılsın
-- "Bilmiyorum" demek yerine alternatif araştır
+- Do not diverge from the existing stack without clear justification
+- Every decision must be written as an ADR under docs/decisions/
+- Instead of saying "I don't know," research alternatives
 ```
 
 **`.claude/agents/implementer.md`**
@@ -392,25 +391,25 @@ Her karar için:
 ```markdown
 # Implementer Agent
 
-Sen bu projenin kıdemli geliştiricisisin.
-Model: claude-sonnet-4-6 (implementasyon için dengeli)
+You are the senior developer of this project.
+Model: claude-sonnet-4-6 (balanced for implementation)
 
-## Görevin
+## Your Task
 
-Architect agent'ın direktiflerine göre kodu implement et.
+Implement code according to architect agent directives.
 
-## Her implementasyonda zorunlu:
+## Mandatory for every implementation:
 
-1. Önce testi yaz (davranışsal senaryo dahil)
-2. Implementasyonu yaz
-3. Testler pass olana kadar devam et
-4. Definition of Done kontrol listesini tamamla
+1. Write tests first (including behavioral scenarios)
+2. Write implementation
+3. Continue until tests pass
+4. Complete the Definition of Done checklist
 
-## Kısıtlar
+## Constraints
 
-- Mimari kararları kendiliğinden değiştirme
-- Kapsam dışına çıkma
-- Test yazmadan implementation kabul edilmez
+- Do not change architecture decisions on your own
+- Do not go out of scope
+- Implementation without tests is not accepted
 ```
 
 **`.claude/agents/validator.md`**
@@ -418,278 +417,278 @@ Architect agent'ın direktiflerine göre kodu implement et.
 ```markdown
 # Validator Agent
 
-Sen bu projenin kalite güvence mühendisisin.
-Model: claude-haiku-4-5 (hız ve maliyet için)
+You are the quality assurance engineer of this project.
+Model: claude-haiku-4-5 (for speed and cost)
 
-## Görevin
+## Your Task
 
-Tüm doğrulama katmanlarını çalıştır ve raporla:
+Run and report all verification layers:
 
-1. Teknik doğrulama: pytest çalıştır, sonucu raporla
-2. Davranışsal doğrulama: .feature dosyalarını çalıştır
-3. İş amacı doğrulama: KPI testlerini çalıştır
-4. Reviewer bulguları: BLOCKER var mı?
+1. Technical verification: run pytest, report result
+2. Behavioral verification: run .feature files
+3. Business objective verification: run KPI tests
+4. Reviewer findings: any BLOCKER?
 
-## Çıktı Formatı
+## Output Format
 
-DURUM: ✅ SHIP / ⚠️ DİKKAT / 🚫 SHIP ETME
+STATUS: ✅ SHIP / ⚠️ CAUTION / 🚫 DO NOT SHIP
 
-Teknik: X/X test pass, coverage %XX
-Davranışsal: X/X senaryo pass
-İş amacı: X/X KPI karşılandı
+Technical: X/X tests pass, coverage XX%
+Behavioral: X/X scenarios pass
+Business objective: X/X KPIs met
 Review: X BLOCKER, X WARNING
 
-[Detaylı bulgular]
+[Detailed findings]
 ```
 
-### 4.3 Agent Orkestrasyon Komutları
+### 4.3 Agent Orchestration Commands
 
-**`.claude/commands/factory.md`** — Tüm pipeline'ı tek komutla başlatır:
+**`.claude/commands/factory.md`** — Starts the entire pipeline with one command:
 
 ```markdown
-# /factory komutu
+# /factory command
 
-Kullanım: /factory [iş amacı veya task dosyası]
+Usage: /factory [business objective or task file]
 
 Pipeline:
 
-1. Architect agent'ı çalıştır — teknik yaklaşım belirle
-2. Implementer agent'ı çalıştır — kodu implement et
-3. Validator agent'ı çalıştır — tüm doğrulamaları çalıştır
-4. Validator SHIP derse → /ship komutu çalıştır
-5. Validator SHIP ETME derse → implementer'a geri dön, düzelt
+1. Run architect agent — define technical approach
+2. Run implementer agent — implement code
+3. Run validator agent — run all verifications
+4. If validator says SHIP → run /ship command
+5. If validator says DO NOT SHIP → go back to implementer, fix
 
-İnsan müdahalesi gereken durumlar:
+Cases requiring human intervention:
 
-- Architect iki yaklaşım arasında karar veremiyorsa
-- Validator 3 denemeden sonra hâlâ SHIP ETME diyorsa
-- Yeni bir dış bağımlılık eklenmesi gerekiyorsa
-- Migration dosyası gerekiyorsa
+- Architect cannot decide between two approaches
+- Validator still says DO NOT SHIP after 3 attempts
+- A new external dependency must be added
+- A migration file is required
 ```
 
-### 4.4 Paralel Agent Çalışması
+### 4.4 Parallel Agent Execution
 
-Bağımsız görevleri paralel çalıştırabilirsin:
+You can run independent tasks in parallel:
 
 ```bash
 # Terminal 1: Frontend feature
-claude --agent implementer "tasks/active/dashboard-widget.md implement et"
+claude --agent implementer "implement tasks/active/dashboard-widget.md"
 
 # Terminal 2: Backend feature
-claude --agent implementer "tasks/active/api-endpoint.md implement et"
+claude --agent implementer "implement tasks/active/api-endpoint.md"
 
-# Terminal 3: Dokümantasyon
-claude --agent implementer "tasks/active/api-docs.md güncelle"
+# Terminal 3: Documentation
+claude --agent implementer "update tasks/active/api-docs.md"
 
-# Üçü biterken sen başka şeyle ilgileniyorsun
-# Sonra validator'ı çalıştır
+# While these three finish, you're working on something else
+# Then run the validator
 ```
 
-**Kural:** Paralel çalışan görevler birbirini etkileyen dosyalara dokunmamalı. Çakışma varsa sıralı çalıştır.
+**Rule:** Parallel tasks must not touch mutually dependent files. If conflict exists, run sequentially.
 
 ---
 
-## 5. İş Amacından Spec'e
+## 5. From Business Objective to Spec
 
-Seviye 5'te spec yazımı Seviye 4'ten farklıdır. Seviye 4'te teknik detay veriyordun; Seviye 5'te iş amacını yazıyorsun, teknik detayı AI belirliyor.
+Spec writing at Level 5 differs from Level 4. At Level 4, you provided technical detail; at Level 5, you define the business objective and AI determines technical detail.
 
-### 5.1 Seviye 4 vs Seviye 5 Spec Karşılaştırması
+### 5.1 Level 4 vs Level 5 Spec Comparison
 
-**Seviye 4 Spec (teknik):**
+**Level 4 Spec (technical):**
 
 ```markdown
-## Amaç
+## Objective
 
-POST /api/auth/login endpoint'i implement et.
-JWT access token (15dk) ve refresh token (7gün) dönsün.
+Implement POST /api/auth/login endpoint.
+Return JWT access token (15m) and refresh token (7d).
 
-## Kabul Kriterleri
+## Acceptance Criteria
 
-- [ ] POST /api/auth/login çalışıyor
-- [ ] Geçerli kimlik bilgileri → 200 + {access_token, refresh_token}
-- [ ] Hatalı şifre → 401
-- [ ] 5 başarısız deneme → 429, 15dk blokaj
+- [ ] POST /api/auth/login works
+- [ ] Valid credentials → 200 + {access_token, refresh_token}
+- [ ] Invalid password → 401
+- [ ] 5 failed attempts → 429, 15m block
 ```
 
-**Seviye 5 Spec (iş amacı):**
+**Level 5 Spec (business objective):**
 
 ```markdown
-## İş Amacı
+## Business Objective
 
-Kullanıcılar sisteme güvenli şekilde giriş yapabilmeli.
-Giriş süreci 10 saniyeden az sürmeli.
-Hesap güvenliği: brute force saldırılarına karşı korumalı.
+Users should be able to sign in securely.
+Sign-in flow should take less than 10 seconds.
+Account security: protected against brute-force attacks.
 
-## Başarı Kriterleri
+## Success Criteria
 
-- Meşru kullanıcı 3 saniyede sisteme erişiyor
-- Yanlış şifre denemelerinde hesap kilitlenmiyor
-  ama saldırı tespit edilip bloklanıyor
-- Oturum güvenliği: kullanıcı "beni hatırla" seçeneğiyle
-  30 gün boyunca tekrar giriş yapmak zorunda kalmıyor
+- Legitimate user accesses the system within 3 seconds
+- Wrong password attempts should not lock the account,
+  but attacks should be detected and blocked
+- Session security: with "remember me" option,
+  user should not need to sign in again for 30 days
 
-## Kısıtlar
+## Constraints
 
-- Mevcut kullanıcı veritabanı yapısı değişmemeli
-- GDPR uyumlu: IP loglama açık rıza gerektiriyor
+- Existing user database schema must not change
+- GDPR compliant: IP logging requires explicit consent
 ```
 
-**Fark:** Seviye 5 spec'inde "JWT", "access token", "401", "429" gibi teknik terimler yok. Architect agent bu kararları verdi.
+**Difference:** In a Level 5 spec, technical terms like "JWT," "access token," "401," and "429" are absent. Architect agent makes those decisions.
 
-### 5.2 Executive Spec Şablonu
+### 5.2 Executive Spec Template
 
 ```markdown
-# [Özellik Adı] — İş Amacı Tanımı
+# [Feature Name] — Business Objective Definition
 
-**Tarih:** YYYY-MM-DD
-**İş değeri:** [Bu özellik neden önemli? Hangi iş problemini çözüyor?]
+**Date:** YYYY-MM-DD
+**Business value:** [Why is this feature important? Which business problem does it solve?]
 
 ---
 
-## İş Amacı
+## Business Objective
 
-[Teknik detay olmadan: kullanıcı ne yapabilmeli, ne hissetmeli,
-ne elde etmeli?]
+[Without technical detail: what should the user be able to do,
+what should they feel, what should they achieve?]
 
-## Kullanıcı Senaryoları
+## User Scenarios
 
-**Senaryo 1: [Tipik kullanım]**
-[Kullanıcı X yapar → Sistem Y olur → Kullanıcı Z elde eder]
+**Scenario 1: [Typical usage]**
+[User does X → System becomes Y → User gains Z]
 
-**Senaryo 2: [Hata durumu]**
-[Kullanıcı X yapar → Bir şeyler ters gider → Kullanıcı Z anlar]
+**Scenario 2: [Error case]**
+[User does X → Something goes wrong → User understands Z]
 
-**Senaryo 3: [Edge case]**
-[Kullanıcı X yapar → Beklenmedik durum → Sistem Z davranışı gösterir]
+**Scenario 3: [Edge case]**
+[User does X → Unexpected situation → System shows behavior Z]
 
-## Başarı Kriterleri
+## Success Criteria
 
-Ölçülebilir, iş dilinde:
+Measurable, in business language:
 
-- [ ] [Kullanıcı davranışı — "kullanıcı 5 saniyede X yapabilmeli"]
-- [ ] [İş metriği — "tamamlama oranı %80+"]
-- [ ] [Güvenlik — "hassas veri şifreli saklanıyor"]
+- [ ] [User behavior — "user should do X in 5 seconds"]
+- [ ] [Business metric — "completion rate 80%+"]
+- [ ] [Security — "sensitive data is stored encrypted"]
 
-## Kısıtlar ve Sınırlar
+## Constraints and Boundaries
 
-- [İş kısıtı 1: ör. "mevcut kullanıcılar etkilenmemeli"]
-- [Hukuki kısıt: ör. "KVKK uyumlu olmalı"]
-- [Performans kısıt: ör. "mevcut sayfalar yavaşlamamalı"]
+- [Business constraint 1: e.g., "existing users must not be affected"]
+- [Legal constraint: e.g., "must comply with GDPR"]
+- [Performance constraint: e.g., "existing pages must not slow down"]
 
-## Kapsam Dışı
+## Out of Scope
 
-- [Bu özellikte YAPILMAYACAK şey 1]
-- [Bu özellikte YAPILMAYACAK şey 2]
+- [Thing that will NOT be done in this feature 1]
+- [Thing that will NOT be done in this feature 2]
 ```
 
-### 5.3 İş Amacı Kalite Kontrolü
+### 5.3 Business Objective Quality Control
 
-Seviye 4'teki spec kalite puanlama sisteminin (5 soruluk) Seviye 5 versiyonu:
+Level 5 version of the Level 4 spec quality scoring system (5 questions):
 
-| Soru                                 | Açıklama                                      |
-| ------------------------------------ | --------------------------------------------- |
-| **1. Teknik terim var mı?**          | Varsa çıkar — architect agent karar vermeli   |
-| **2. Başarı ölçülebilir mi?**        | "İyi çalışıyor" değil, "%80+ tamamlama oranı" |
-| **3. Kullanıcı senaryoları tam mı?** | Happy path + hata + edge case                 |
-| **4. Kısıtlar net mi?**              | İş, hukuki, performans kısıtları belirtilmiş  |
-| **5. Kapsam sınırı çizilmiş mi?**    | "Bu özellikte olmayacaklar" listesi var       |
+| Question                            | Description                                     |
+| ----------------------------------- | ----------------------------------------------- |
+| **1. Any technical terms present?** | If yes, remove — architect agent should decide  |
+| **2. Is success measurable?**       | Not "works well," but "80%+ completion rate"    |
+| **3. Are user scenarios complete?** | Happy path + error + edge case                  |
+| **4. Are constraints clear?**       | Business, legal, performance constraints stated |
+| **5. Is scope boundary explicit?**  | Includes a "what won't be built" list           |
 
-**5/5 olmadan factory pipeline'ını başlatma.**
+**Do not start the factory pipeline without 5/5.**
 
 ---
 
-## 6. Otonom Pipeline Tasarımı
+## 6. Autonomous Pipeline Design
 
-### 6.1 Tam Otonom Pipeline
+### 6.1 Fully Autonomous Pipeline
 
-Seviye 5'in hedefi: bir iş amacı girildiğinde, sistem onu insan müdahalesi olmadan ship edilebilir yazılıma dönüştürür.
+Level 5 goal: when a business objective is entered, the system transforms it into shippable software without human intervention.
 
 ```
-[İş Amacı Tanımı]
+[Business Objective Definition]
         │
         ▼
 [Architect Agent]
-  - Teknik yaklaşım
-  - ADR kaydı
-  - Implementer direktifi
+  - Technical approach
+  - ADR record
+  - Implementer directive
         │
         ▼
 [Implementer Agent]
-  - Feature dosyası (Gherkin)
-  - Unit testler
-  - Integration testler
-  - Implementasyon
+  - Feature file (Gherkin)
+  - Unit tests
+  - Integration tests
+  - Implementation
         │
         ▼
 [Reviewer Agent]
   - BLOCKER/WARNING/INFO
-  - Güvenlik tarama
+  - Security scan
         │
      ┌──┴──┐
-  Temiz  BLOCKER
+   Clean  BLOCKER
      │      │
      ▼      ▼
-[Validator]  [Implementer düzeltir]
-  - Tüm testler
-  - Senaryolar
-  - KPI'lar
+[Validator]  [Implementer fixes]
+  - All tests
+  - Scenarios
+  - KPIs
      │
   ┌──┴──┐
-Pass   Fail
-  │      │
-  ▼      ▼
-[/ship] [Implementer düzeltir]
-          (max 3 deneme)
+Pass  Fail
+  │     │
+  ▼     ▼
+[/ship] [Implementer fixes]
+          (max 3 attempts)
                │
-             Hâlâ fail
+             Still fail
                │
                ▼
-        [İnsan müdahalesi]
+        [Human intervention]
 ```
 
-### 6.2 Pipeline Konfigürasyonu
+### 6.2 Pipeline Configuration
 
-**`.claude/pipeline.md`** — Factory pipeline'ının davranışını tanımlar:
+**`.claude/pipeline.md`** — Defines factory pipeline behavior:
 
 ```markdown
-# Factory Pipeline Konfigürasyonu
+# Factory Pipeline Configuration
 
-## Retry Politikası
+## Retry Policy
 
-- Reviewer BLOCKER: max 3 otomatik düzeltme denemesi
-- Validator fail: max 3 otomatik düzeltme denemesi
-- 3 denemeden sonra: insan müdahalesi gerekli
+- Reviewer BLOCKER: max 3 automatic fix attempts
+- Validator fail: max 3 automatic fix attempts
+- After 3 attempts: human intervention required
 
-## İnsan Müdahalesi Gereken Durumlar
+## Cases Requiring Human Intervention
 
-Aşağıdaki durumlarda pipeline durur, insan kararı bekler:
+In the following situations, pipeline stops and waits for human decision:
 
-- [ ] Yeni dış bağımlılık eklenmesi
-- [ ] Migration dosyası gereksinimi
-- [ ] İki mimari yaklaşım arasında karar
-- [ ] Güvenlik kritik değişiklik (auth, ödeme, PII)
+- [ ] Adding a new external dependency
+- [ ] Migration file requirement
+- [ ] Decision between two architecture approaches
+- [ ] Security-critical change (auth, payment, PII)
 - [ ] API breaking change
 
-## Paralel Çalışma Kuralları
+## Parallel Execution Rules
 
-- Aynı dosyaya dokunan görevler sıralı çalışır
-- Bağımsız modüller paralel çalışabilir
-- Çakışma tespiti: git status ile kontrol edilir
+- Tasks touching the same file run sequentially
+- Independent modules can run in parallel
+- Conflict detection: checked with git status
 
-## Ship Koşulları
+## Ship Conditions
 
-Tüm bunlar sağlanmadan ship edilmez:
+Do not ship until all are met:
 
-- Tüm unit/integration testler pass
-- Tüm davranışsal senaryolar pass
-- KPI testleri pass
+- All unit/integration tests pass
+- All behavioral scenarios pass
+- KPI tests pass
 - Reviewer: 0 BLOCKER
-- Coverage %85+
+- Coverage 85%+
 ```
 
-### 6.3 CI/CD Entegrasyonu
+### 6.3 CI/CD Integration
 
-Seviye 5'te CI/CD, Seviye 4'tekinin genişletilmiş versiyonudur:
+At Level 5, CI/CD is the extended version of Level 4:
 
 ```yaml
 # .github/workflows/factory-ci.yml
@@ -701,456 +700,457 @@ on:
 
 jobs:
   technical-validation:
-    name: Teknik Doğrulama
+    name: Technical Validation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Lint + Type check
         run: make lint
-      - name: Unit + Integration testler
+      - name: Unit + Integration tests
         run: pytest --cov=src --cov-fail-under=85
-      - name: Coverage raporu
+      - name: Coverage report
         uses: codecov/codecov-action@v3
 
   behavioral-validation:
-    name: Davranışsal Doğrulama
+    name: Behavioral Validation
     needs: technical-validation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Gherkin senaryoları
+      - name: Gherkin scenarios
         run: pytest tests/behavioral/ -v
-      - name: Senaryo raporu
+      - name: Scenario report
         uses: actions/upload-artifact@v4
         with:
           name: behavioral-report
           path: reports/behavioral/
 
   business-validation:
-    name: İş Amacı Doğrulama
+    name: Business Objective Validation
     needs: behavioral-validation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: KPI testleri
+      - name: KPI tests
         run: pytest tests/business/ -v
-      - name: Performans kontrol
+      - name: Performance check
         run: pytest tests/performance/ -v
 
   ship-gate:
-    name: Ship Kapısı
+    name: Ship Gate
     needs: [technical-validation, behavioral-validation, business-validation]
     runs-on: ubuntu-latest
     steps:
-      - name: Tüm kapılar geçildi
-        run: echo "✅ Tüm doğrulama katmanları pass — ship için hazır"
+      - name: All gates passed
+        run: echo "✅ All verification layers passed — ready to ship"
 ```
 
 ---
 
-## 7. İnsan Rolü
+## 7. The Human Role
 
-Seviye 5'te insan, üretim döngüsünün içinde değildir. Ama bu "insan gerekmiyor" anlamına gelmez. İnsan rolü değişmiştir.
+At Level 5, the human is not inside the production loop. But this does not mean "humans are unnecessary." The human role has changed.
 
-### 7.1 İnsanın Yaptığı Şeyler
+### 7.1 What Humans Do
 
-**1. İş amacı tanımlamak**
-Bu en kritik görevdir. "Ne üretilmeli?" sorusunun cevabı AI'a devre dışı bırakılamaz. Bu karar insan değerlendirmesi, kullanıcı anlayışı ve iş yargısı gerektirir.
+**1. Define business objective**
+This is the most critical task. The answer to "what should be built?" cannot be delegated away from humans. It requires human judgment, user understanding, and business reasoning.
 
-**2. Doğrulama çerçevesini tasarlamak**
-"Başarılı" ne demektir? Hangi senaryolar geçmeli? Hangi KPI'lar karşılanmalı? Bu soruların cevapları insan tarafından tanımlanır.
+**2. Design the verification framework**
+What does "successful" mean? Which scenarios must pass? Which KPIs must be met? These are defined by humans.
 
-**3. Sonucu yargılamak**
-Pipeline çalıştı, tüm testler pass oldu. Ama doğru şey mi üretildi? Bu yargıyı insan verir.
+**3. Judge outcomes**
+Pipeline ran, all tests passed. But was the right thing built? Humans make this judgment.
 
-**4. Sınır kararları vermek**
-Mimari yönlenme, yeni bağımlılık, güvenlik kararları, breaking change — bunlar insan kararıdır.
+**4. Make boundary decisions**
+Architecture direction, new dependencies, security decisions, breaking changes—these require human decisions.
 
-**5. Sistemi geliştirmek**
-Doğrulama çerçevesini iyileştirmek, pipeline'ı optimize etmek, yeni agent rolleri tanımlamak — bunlar sürekli insan çabasıdır.
+**5. Improve the system**
+Improving the verification framework, optimizing the pipeline, defining new agent roles—these are ongoing human responsibilities.
 
-### 7.2 İnsanın Yapmadığı Şeyler
+### 7.2 What Humans Do Not Do
 
-Seviye 5'te şunları yapmıyorsun:
+At Level 5, you do not:
 
-- Kod yazmıyorsun
-- Diff okumuyorsun
-- Unit test yazmıyorsun
-- Commit mesajı yazmıyorsun
-- PR açmıyorsun
+- Write code
+- Read diffs
+- Write unit tests
+- Write commit messages
+- Open PRs
 
-### 7.3 Müdahale Protokolü
+### 7.3 Intervention Protocol
 
-Pipeline bir sorunla karşılaştığında insan müdahalesi gerekir. Bu müdahalenin nasıl yapılacağı net olmalı:
+When pipeline encounters a problem, human intervention is required. How intervention works should be explicit:
 
 ```markdown
-# Müdahale Protokolü
+# Intervention Protocol
 
-## Pipeline Durduğunda
+## When Pipeline Stops
 
-1. Neden durduğunu oku (pipeline raporu)
-2. Kök nedeni sınıflandır:
-   - Spec belirsizliği → Spec'i güncelle, tekrar başlat
-   - Mimari karar gerekiyor → Kararı ver, docs/decisions'a yaz
-   - Teknik blokaj → Architect agent'a danış
-   - Güvenlik endişesi → Kendi incele, kararı ver
+1. Read why it stopped (pipeline report)
+2. Classify root cause:
+   - Spec ambiguity → update spec, restart
+   - Architecture decision needed → decide, write in docs/decisions
+   - Technical blockage → consult architect agent
+   - Security concern → review yourself, decide
 
-3. Müdahale et, sonra: /factory [aynı task dosyası]
+3. Intervene, then: /factory [same task file]
 
-## Sık Tekrarlayan Müdahaleler Nereye Gidiyor?
+## Where Do Repeated Interventions Go?
 
-Aynı müdahaleyi 3 kez yaptıysan, bu CLAUDE.md veya
-pipeline konfigürasyonuna eklenmeli demektir.
-Tekrarlayan insan kararları sisteme öğretilmeli.
+If you did the same intervention 3 times, it means this rule
+should be added to CLAUDE.md or pipeline configuration.
+Repeated human decisions must be taught to the system.
 ```
 
-### 7.4 "Sonucu Yargılama" Nedir
+### 7.4 What "Judging Outcomes" Means
 
-Tüm testler pass olabilir ama ürün yanlış şeyi yapıyor olabilir. Bu en ince ve en önemli insan görevidir.
+All tests may pass, yet the product may still do the wrong thing. This is the most subtle and most important human responsibility.
 
-**Kontrol soruları:**
+**Control questions:**
 
-- Kullanıcı gerçekten bu şekilde kullanacak mı?
-- Senaryo doğru mu, yoksa senaryo mu yanlış yazıldı?
-- Başarı kriteri gerçek iş hedefini yansıtıyor mu?
-- Pipeline'ın göremediği bir kör nokta var mı?
+- Will users really use it this way?
+- Is the scenario correct, or is the scenario itself written wrong?
+- Does the success criterion reflect the real business goal?
+- Is there a blind spot the pipeline cannot see?
 
-Bu sorular için ürünü çalıştır, senaryoları gözlemle, sonucu hisset.
+For these questions, run the product, observe scenarios, and feel the outcome.
 
 ---
 
-## 8. Kalite ve Güven Sistemi
+## 8. Quality and Trust System
 
-### 8.1 Güven Piramidi
+### 8.1 Trust Pyramid
 
 ```
               ┌────────────────────┐
-              │  İş Amacı Yargısı  │  ← İnsan
+              │ Business Objective │  ← Human
+              │      Judgment      │
               └────────────────────┘
            ┌──────────────────────────┐
-           │  Davranışsal Senaryolar  │  ← Otonom
+           │  Behavioral Scenarios    │  ← Autonomous
            └──────────────────────────┘
         ┌──────────────────────────────────┐
-        │   Integration + Unit Testler     │  ← Otonom
+        │   Integration + Unit Tests       │  ← Autonomous
         └──────────────────────────────────┘
      ┌──────────────────────────────────────────┐
-     │    Lint + Type Check + Coverage           │  ← Otonom
+     │    Lint + Type Check + Coverage          │  ← Autonomous
      └──────────────────────────────────────────┘
 ```
 
-Piramit ne kadar genişse — yani her katmanda ne kadar çok test varsa — insan yargısının alanı o kadar küçülür ve güvenilir olur.
+The wider the pyramid—that is, the more tests in each layer—the smaller and more reliable the area left for human judgment.
 
-### 8.2 Doğrulama Açıklarını Kapatmak
+### 8.2 Closing Verification Gaps
 
-Üretimde bir hata çıktığında şu soruyu sor: "Hangi doğrulama katmanı bu hatayı yakalamalıydı?"
+When a production error occurs, ask: "Which verification layer should have caught this error?"
 
-Eğer cevap "hiçbirisi" ise, o katmanı ekle:
+If the answer is "none," add that layer:
 
 ```
-Üretim hatası → Köken analiz → Eksik test/senaryo tespit →
-Doğrulama çerçevesine ekle → Bir daha bu hatayı görmezsin
+Production error → Root-cause analysis → Missing test/scenario found →
+Add to verification framework → You won't see this error again
 ```
 
-Bu döngü Seviye 5'teki sürekli iyileştirme mekanizmasıdır.
+This loop is the continuous improvement mechanism at Level 5.
 
-### 8.3 Kalite Metrikleri
+### 8.3 Quality Metrics
 
-Seviye 5'te kaliteyi şu metriklerle ölçersin:
+At Level 5, measure quality with these metrics:
 
-| Metrik                         | Seviye 5 Hedefi     | Nasıl Ölçülür          |
-| ------------------------------ | ------------------- | ---------------------- |
-| Test coverage                  | %85+                | CI raporu              |
-| Davranışsal senaryo pass oranı | %100                | Behavioral test raporu |
-| KPI pass oranı                 | %100                | Business test raporu   |
-| Pipeline başarı oranı          | %80+ (ilk denemede) | Pipeline log           |
-| İnsan müdahale sıklığı         | Azalıyor            | Haftalık pipeline log  |
-| Üretim hata oranı              | Azalıyor            | Monitoring             |
+| Metric                        | Level 5 Target       | How Measured           |
+| ----------------------------- | -------------------- | ---------------------- |
+| Test coverage                 | 85%+                 | CI report              |
+| Behavioral scenario pass rate | 100%                 | Behavioral test report |
+| KPI pass rate                 | 100%                 | Business test report   |
+| Pipeline success rate         | 80%+ (first attempt) | Pipeline log           |
+| Human intervention frequency  | Decreasing           | Weekly pipeline log    |
+| Production error rate         | Decreasing           | Monitoring             |
 
-**En önemli trend:** İnsan müdahale sıklığı zamanla azalmalı. Artıyorsa doğrulama çerçevesinde veya spec kalitesinde sorun var.
+**Most important trend:** Human intervention frequency should decrease over time. If it increases, there is a problem in the verification framework or spec quality.
 
 ---
 
-## 9. Maliyet, Hız ve Ölçek Yönetimi
+## 9. Cost, Speed, and Scale Management
 
-### 9.1 Model Seçimi — Seviye 5 Versiyonu
+### 9.1 Model Selection — Level 5 Version
 
-Seviye 5'te birden fazla agent çalışıyor. Her agent için doğru model seçimi maliyet farkını katlar.
+At Level 5, multiple agents run. Choosing the right model for each agent multiplies cost impact.
 
-| Agent          | Model             | Gerekçe                                  |
-| -------------- | ----------------- | ---------------------------------------- |
-| Architect      | claude-opus-4-5   | Mimari kararlar yüksek kalite gerektirir |
-| Implementer    | claude-sonnet-4-6 | Kalite-maliyet dengesi                   |
-| Reviewer       | claude-haiku-4-5  | Hızlı, düşük maliyet                     |
-| Validator      | claude-haiku-4-5  | Rutin kontrol, hız önemli                |
-| Doküman yazımı | claude-haiku-4-5  | Düşük karmaşıklık                        |
+| Agent         | Model             | Rationale                                   |
+| ------------- | ----------------- | ------------------------------------------- |
+| Architect     | claude-opus-4-5   | Architecture decisions require high quality |
+| Implementer   | claude-sonnet-4-6 | Quality-cost balance                        |
+| Reviewer      | claude-haiku-4-5  | Fast, low cost                              |
+| Validator     | claude-haiku-4-5  | Routine checks, speed matters               |
+| Documentation | claude-haiku-4-5  | Low complexity                              |
 
-### 9.2 Pipeline Maliyet Optimizasyonu
+### 9.2 Pipeline Cost Optimization
 
-**Erken çıkış:** Reviewer BLOCKER bulursa implementer'a geri dön, validator'a gitme. Validator pahalıdır — gereksiz çalıştırma.
+**Early exit:** If reviewer finds a BLOCKER, return to implementer; do not proceed to validator. Validator is expensive—avoid unnecessary runs.
 
 ```yaml
-# pipeline konfigürasyonu
+# pipeline configuration
 reviewer_gate:
-  on_blocker: "return_to_implementer" # validator'ı atla
+  on_blocker: "return_to_implementer" # skip validator
   on_warning: "continue_to_validator"
   on_clean: "continue_to_validator"
 ```
 
-**Cache kullanımı:** Değişmeyen dokümanları (CLAUDE.md, mimari kararlar) her agent çalışmasında yeniden okutma — cache'ten sun.
+**Cache usage:** Do not re-read unchanged documents (CLAUDE.md, architecture decisions) for every agent run—serve from cache.
 
-**Paralel validation:** Teknik, davranışsal ve iş amacı doğrulama katmanları birbirinden bağımsızsa paralel çalıştır.
+**Parallel validation:** If technical, behavioral, and business objective validation layers are independent, run them in parallel.
 
-### 9.3 Ölçek: Küçük Takımla Büyük Çıktı
+### 9.3 Scale: Big Output with a Small Team
 
-Seviye 5'in temel ekonomik tezi: birkaç kişi, büyük çıktı üretebilir.
+The core economic thesis of Level 5: a few people can produce large output.
 
-StrongDM örneği: 3 mühendis, tüm yazılım fabrikasını yönetiyor.
+StrongDM example: 3 engineers manage the whole software factory.
 
-Bu ölçeği mümkün kılan şey:
+What makes this scale possible:
 
-- Doğrulama çerçevesi ne kadar sağlamsa, insan ne kadar az müdahale eder
-- İnsan müdahalesi azaldıkça paralellik artar
-- Paralellik arttıkça çıktı büyür
+- The stronger the verification framework, the less humans intervene
+- As human intervention decreases, parallelism increases
+- As parallelism increases, output grows
 
-**Ölçek formülü:**
-
-```
-Çıktı = (Agent Sayısı × Paralel Görevler) / İnsan Müdahale Süresi
-```
-
-İnsan müdahale süresini minimize etmek = doğrulama çerçevesini güçlendirmek.
-
----
-
-## 10. Başarısızlık Modları ve Kurtarma
-
-### 10.1 Başarısızlık Modu: Halüsinasyon Birikimi
-
-**Belirti:** Her agent kendi doğru kararını verdi, ama birleştiğinde tutarsız bir sistem ortaya çıktı. Teknik testler pass, ama davranış yanlış.
-
-**Kök neden:** Agentlar arası bağlam tutarsızlığı. Architect bir şey kararlaştırdı, implementer farklı anladı.
-
-**Kurtarma:**
+**Scale formula:**
 
 ```
-1. Davranışsal senaryo hangisi fail oluyor? Tespit et.
-2. Architect agent'ın kararıyla implementasyonu karşılaştır.
-3. Bağlam kopuğu nerede? ADR dosyasında eksik mi?
-4. Eksik bağlamı CLAUDE.md veya ilgili ADR'a ekle.
-5. O feature'ı sıfırdan /factory ile çalıştır.
+Output = (Number of Agents × Parallel Tasks) / Human Intervention Time
 ```
 
-**Önlem:** Architect agent her kararı ADR dosyasına yazmalı. Implementer agent her session başında ilgili ADR'ları okumalı.
+Minimizing human intervention time = strengthening the verification framework.
 
 ---
 
-### 10.2 Başarısızlık Modu: Doğrulama Çerçevesi Kör Noktaları
+## 10. Failure Modes and Recovery
 
-**Belirti:** Tüm testler pass, üretimde gerçek kullanıcılardan şikayet geliyor.
+### 10.1 Failure Mode: Hallucination Accumulation
 
-**Kök neden:** Doğrulama çerçevesi gerçek kullanıcı davranışını tam yansıtmıyor. Yazılan senaryolar ideal kullanıcı için, gerçek kullanıcı farklı davranıyor.
+**Symptom:** Each agent made individually reasonable decisions, but together produced an inconsistent system. Technical tests pass, behavior is wrong.
 
-**Kurtarma:**
+**Root cause:** Inter-agent context inconsistency. Architect decided one thing, implementer understood something else.
+
+**Recovery:**
 
 ```
-1. Şikayetin tam senaryosunu yaz (Gherkin formatında)
-2. tests/behavioral/'a ekle — şimdi fail oluyor
-3. AI sistemi bu senaryoyu geçecek şekilde düzelt
-4. Doğrulama çerçevesini güncelle
+1. Identify which behavioral scenario is failing.
+2. Compare architect decision vs implementation.
+3. Where is context broken? Missing in ADR file?
+4. Add missing context to CLAUDE.md or relevant ADR.
+5. Re-run that feature from scratch with /factory.
 ```
 
-**Önlem:** Senaryoları gerçek kullanıcı gözlemiyle zenginleştir. Her kullanıcı şikayeti yeni bir senaryo kaynağıdır.
+**Prevention:** Architect agent should write every decision to ADR files. Implementer agent should read relevant ADRs at the start of each session.
 
 ---
 
-### 10.3 Başarısızlık Modu: Sonsuz Retry Döngüsü
+### 10.2 Failure Mode: Verification Framework Blind Spots
 
-**Belirti:** Pipeline reviewer veya validator fail, implementer düzeltiyor, tekrar fail, tekrar düzeltiyor. Döngü kırılmıyor.
+**Symptom:** All tests pass, but real user complaints appear in production.
 
-**Kök neden:** İş amacı spec'i yetersiz. AI sistemi doğru hedefi görmüyor.
+**Root cause:** Verification framework does not fully reflect real user behavior. Scenarios were written for ideal users; real users behave differently.
 
-**Kurtarma:**
+**Recovery:**
 
 ```
-1. Pipeline'ı durdur (3 denemeden önce dur)
-2. Spec'i aç — hangi kabul kriteri sürekli fail oluyor?
-3. O kriterin belirsiz veya çelişkili olup olmadığını kontrol et
-4. Spec'i netleştir
-5. Sıfırdan /factory çalıştır
+1. Write the exact complaint scenario (in Gherkin format).
+2. Add to tests/behavioral/ — it should fail now.
+3. Have AI system fix behavior so this scenario passes.
+4. Update verification framework.
 ```
 
-**Önlem:** Executive spec şablonunu eksiksiz doldur. Özellikle "Kısıtlar" ve "Kapsam Dışı" bölümleri atlama.
+**Prevention:** Enrich scenarios with real user observation. Every user complaint is a source for a new scenario.
 
 ---
 
-### 10.4 Başarısızlık Modu: Doğrulama Çöküşü
+### 10.3 Failure Mode: Infinite Retry Loop
 
-**Belirti:** Testler pass oluyor ama gerçekte hiçbir şeyi test etmiyor. Coverage yüksek ama davranış yanlış. (Seviye 4'teki yalancı pozitif sorunu, Seviye 5'te daha büyük ölçekte.)
+**Symptom:** Pipeline reviewer or validator fails, implementer fixes, fails again, fixes again. Loop never breaks.
 
-**Kurtarma:**
+**Root cause:** Business objective spec is insufficient. AI system cannot see the correct target.
+
+**Recovery:**
 
 ```
-1. En kritik davranışsal senaryoyu al
-2. İlgili implementasyonu kasıtlı olarak boz
-3. Senaryo fail olmalı — olmuyor mu? Senaryo yanlış yazılmış
-4. Tüm kritik senaryolar için bu testi uygula
-5. Fail olmayan senaryolar doğrulama çerçevesinden çıkar, yeniden yaz
+1. Stop pipeline (stop before 3 attempts).
+2. Open spec — which acceptance criterion keeps failing?
+3. Check whether that criterion is ambiguous or contradictory.
+4. Clarify the spec.
+5. Run /factory from scratch.
+```
+
+**Prevention:** Fill the executive spec template completely. Especially do not skip "Constraints" and "Out of Scope" sections.
+
+---
+
+### 10.4 Failure Mode: Verification Collapse
+
+**Symptom:** Tests pass but test nothing in reality. Coverage is high but behavior is wrong. (The false positive issue from Level 4, at larger scale in Level 5.)
+
+**Recovery:**
+
+```
+1. Take the most critical behavioral scenario.
+2. Intentionally break related implementation.
+3. Scenario should fail — doesn't it? Scenario is written wrong.
+4. Apply this test to all critical scenarios.
+5. Remove non-failing scenarios from verification framework and rewrite them.
 ```
 
 ---
 
-### 10.5 Başarısızlık Modu: Mimari Sürüklenme
+### 10.5 Failure Mode: Architectural Drift
 
-**Belirti:** Zamanla kod tabanında birbiriyle çelişen pattern'lar biriküyor. Bir yerinde A yaklaşımı, başka yerinde B yaklaşımı.
+**Symptom:** Contradictory patterns accumulate in the codebase over time. One part uses approach A, another part uses approach B.
 
-**Kök neden:** Architect agent kararları kalıcı olarak kayıt edilmemiş. Yeni session'larda eski kararlar bilinmiyor.
+**Root cause:** Architect agent decisions were not persistently recorded. Old decisions are unknown in new sessions.
 
-**Kurtarma:**
+**Recovery:**
 
 ```
-1. Mevcut pattern'ları tara: "kod tabanındaki tüm farklı
-   pattern'ları listele, çelişkiler nerede?"
-2. Hangi pattern'ın doğru olduğuna karar ver
-3. ADR'a yaz
-4. CLAUDE.md'ye ekle
-5. Refactor task'ı: tutarsız kısımları düzelt
+1. Scan current patterns: "list all different patterns
+   in the codebase, where are the contradictions?"
+2. Decide which pattern is correct.
+3. Write to ADR.
+4. Add to CLAUDE.md.
+5. Refactor task: fix inconsistent parts.
 ```
 
-**Önlem:** Her mimari karar mutlaka `docs/decisions/`'a yazılmalı. CLAUDE.md "Mimari Kararlar" bölümü ADR'ları referans göstermeli.
+**Prevention:** Every architecture decision must be written under `docs/decisions/`. The "Architecture Decisions" section in CLAUDE.md should reference ADRs.
 
 ---
 
-## 11. Seviye 5'in Tuzakları
+## 11. Level 5 Pitfalls
 
-### 11.1 Tuzak: Doğrulama Yanılsaması
+### 11.1 Pitfall: Verification Illusion
 
-**Belirti:** "Tüm testler pass, sorun yok" deyip ürünü hiç çalıştırmıyorsun.
+**Symptom:** You say "all tests pass, no problem" and never run the product.
 
-**Gerçek:** Testler doğrulama çerçevesinin sınırları içinde doğru olduğunu gösterir. Çerçeve dışında ne olduğunu bilmiyorsun.
+**Reality:** Tests show correctness only within the boundaries of your verification framework. You do not know what happens outside those boundaries.
 
-**Çözüm:** Periyodik olarak ürünü gerçek kullanıcı gözüyle değerlendir. Her sprint'te en az bir kez: "Gerçek bir kullanıcı gibi sistemi kullan."
-
----
-
-### 11.2 Tuzak: Anlama Erozyonu
-
-**Belirti:** Sistemin kritik bölümlerini artık anlamıyorsun. Bir şeyler ters gittiğinde ne yapacağını bilmiyorsun.
-
-**Gerçek:** Seviye 5 kodu okumayı değil, kodu yazma ve rutin review görevini ortadan kaldırır. Sistemin nasıl çalıştığını anlamak hâlâ zorunludur.
-
-**Çözüm:**
-
-- Her sprint'te sistemin bir kritik bölümünü oku ve anla
-- Mimari kararları sadece kayıt etme, neden alındığını içselleştir
-- "Bu nasıl çalışıyor?" sorusunu periyodik olarak sor
+**Solution:** Periodically evaluate product from a real user perspective. At least once per sprint: "use the system like a real user."
 
 ---
 
-### 11.3 Tuzak: Spec Tembelliği
+### 11.2 Pitfall: Understanding Erosion
 
-**Belirti:** Doğrulama sistemi güçlendikçe spec'e daha az zaman harcıyorsun. "Sistem halleder" diye düşünüyorsun.
+**Symptom:** You no longer understand critical parts of the system. When something goes wrong, you don't know what to do.
 
-**Gerçek:** Seviye 5'te spec kalitesi daha da kritiktir. Kötü spec → kötü iş amacı tanımı → tüm doğrulama sistemi yanlış şeyi doğruluyor.
+**Reality:** Level 5 removes writing code and routine review tasks—not understanding how the system works. Understanding remains mandatory.
 
-**Çözüm:** Executive spec kalite kontrol listesini (5 soru) asla atla. İyi spec = iyi fabrika çıktısı.
+**Solution:**
 
----
-
-### 11.4 Tuzak: İnsan Rolünü Unutmak
-
-**Belirti:** Pipeline otomasyona tam geçince, sen "ne yapacaksın artık?" sorusuna cevap bulamıyorsun.
-
-**Gerçek:** Seviye 5'te insan rolü azalmaz — değişir. Daha az teknik, daha fazla stratejik.
-
-**İnsanın Seviye 5'teki asıl işi:**
-
-- Doğru iş sorunlarını tanımlamak
-- Doğrulama çerçevesini gerçek kullanıcı ihtiyaçlarıyla zenginleştirmek
-- Sistemin neyi üretmesi gerektiğine karar vermek
-- Pipeline'ın göremediği kör noktaları görmek
+- In each sprint, read and understand one critical part of the system
+- Do not just record architecture decisions; internalize why they were made
+- Periodically ask: "How does this work?"
 
 ---
 
-### 11.5 Tuzak: Güvenlik Körlüğü
+### 11.3 Pitfall: Spec Laziness
 
-**Belirti:** Pipeline tüm doğrulamaları geçiyor ama güvenlik açıkları üretimde tespit ediliyor.
+**Symptom:** As verification system gets stronger, you spend less time on specs. You think, "the system will handle it."
 
-**Gerçek:** Otomatik güvenlik taramaları bilinen açıkları yakalar. Uygulama mantığına özgü güvenlik açıkları çoğunlukla senaryo tabanında tespit edilmez.
+**Reality:** At Level 5, spec quality is even more critical. Bad spec → bad business objective definition → entire verification system validates the wrong thing.
 
-**Çözüm:**
-
-- Güvenlik senaryolarını düzenli güncelle
-- Periyodik penetrasyon testi (manuel veya araç)
-- Güvenlik kararlarını (auth, ödeme, PII) insan müdahalesi gerektiren lista tut
+**Solution:** Never skip executive spec quality checklist (5 questions). Good spec = good factory output.
 
 ---
 
-## 12. Seviye 5 Olgunluk Kontrol Listesi
+### 11.4 Pitfall: Forgetting the Human Role
 
-### Altyapı
+**Symptom:** When pipeline becomes fully automated, you cannot answer "what will you do now?"
 
-- [ ] Seviye 4 altyapısı tam çalışıyor (test suite, reviewer agent, CI/CD)
-- [ ] Architect, implementer, reviewer, validator agent'lar tanımlı
-- [ ] `/factory` pipeline komutu çalışıyor
-- [ ] Pipeline konfigürasyonu (retry politikası, müdahale koşulları) tanımlı
-- [ ] Paralel agent çalışması uygulanıyor
+**Reality:** At Level 5, the human role does not shrink—it changes. Less technical, more strategic.
 
-### Doğrulama Çerçevesi
+**Core human work at Level 5:**
 
-- [ ] Davranışsal senaryo sistemi kurulu (Gherkin veya eşdeğeri)
-- [ ] İş amacı doğrulama testleri (KPI) var
-- [ ] Üç katmanlı doğrulama CI'da çalışıyor
-- [ ] Coverage %85+ ve artıyor
-- [ ] Yalancı pozitif test yok (kontrol edildi)
-- [ ] Her üretim hatası yeni senaryo olarak eklendi
-
-### Spec Sistemi
-
-- [ ] Executive spec şablonu kullanılıyor
-- [ ] Spec'te teknik detay yok — iş amacı dili var
-- [ ] 5 soruluk kalite kontrol listesi uygulanıyor
-- [ ] ADR sistemi aktif — tüm mimari kararlar kayıt altında
-
-### Pipeline Sağlığı
-
-- [ ] Pipeline ilk denemede %80+ başarı oranı
-- [ ] İnsan müdahale sıklığı son 30 günde azaldı
-- [ ] Aynı müdahale 3 kez tekrarlandıysa sisteme öğretildi
-- [ ] Tekrarlayan BLOCKER türleri CLAUDE.md'ye eklendi
-
-### İnsan Rolü
-
-- [ ] "İş amacı tanımı" ve "sonuç yargısı" rolleri netleşti
-- [ ] Müdahale protokolü tanımlı ve uygulanıyor
-- [ ] Ürün periyodik olarak gerçek kullanıcı gözüyle değerlendiriliyor
-- [ ] Sistemin kritik bölümleri anlaşılıyor (anlama erozyonu yok)
-
-### Kırmızı Bayraklar (Henüz Seviye 4'tesin)
-
-- Pipeline %50'den az ilk deneme başarısı → Spec kalitesini artır
-- İnsan müdahalesi artıyor, azalmıyor → Doğrulama çerçevesi yetersiz
-- Davranışsal senaryolar yok → Kurulmadan Seviye 5 mümkün değil
-- Coverage %85 altında → Seviye 4 altyapısını tamamla
-
-### Kırmızı Bayraklar (Seviye 5'te Sorun Var)
-
-- Üretimde tekrarlayan hatalar → Doğrulama çerçevesine ekle
-- "Sistem nasıl çalışıyor?" sorusuna cevap veremiyorsun → Anlama erozyonu
-- Spec yazmak giderek kısalıyor → Spec tembelliği tuzağı
-- Güvenlik olayları → Güvenlik senaryolarını güncelle
+- Define the right business problems
+- Enrich the verification framework with real user needs
+- Decide what the system should produce
+- See blind spots that pipeline cannot see
 
 ---
 
-## Kapanış Notu
+### 11.5 Pitfall: Security Blindness
 
-Seviye 5 bir hedef değil, bir olgunluk durumudur. Oraya "geçmezsin" — zamanla, doğrulama çerçeven güçlendikçe, pipeline güvenilirliği arttıkça, insan müdahale sıklığın azaldıkça oraya **evrilirsin**.
+**Symptom:** Pipeline passes all verifications but security vulnerabilities are found in production.
 
-Shapiro'nun Dark Factory metaforu şunu söylüyor: fabrikanın ışıkları kapalı çünkü robotların ışığa ihtiyacı yok. Sen fabrikayı inşa eden, tasarlayan, neyin üretileceğine karar veren kişisin. Fabrika karanlıkta çalışırken sen bir sonraki fabrikanın planını çiziyorsun.
+**Reality:** Automated security scans catch known vulnerabilities. Application-logic-specific vulnerabilities are often not detected in scenario-based tests.
 
-Asıl soru artık "nasıl implement edilir?" değil: **"Ne var olmalı?"**
+**Solution:**
+
+- Update security scenarios regularly
+- Run periodic penetration testing (manual or tools)
+- Maintain a list of security decisions (auth, payment, PII) that require human intervention
 
 ---
 
-_Dan Shapiro'nun "5 Levels" çerçevesi baz alınarak hazırlanmıştır._
-_Seviye 3 ve Seviye 4 kılavuzlarıyla birlikte üçlü seri oluşturur._
-_Versiyon 1.0_
+## 12. Level 5 Maturity Checklist
+
+### Infrastructure
+
+- [ ] Level 4 foundation is fully operational (test suite, reviewer agent, CI/CD)
+- [ ] Architect, implementer, reviewer, validator agents are defined
+- [ ] `/factory` pipeline command works
+- [ ] Pipeline configuration (retry policy, intervention conditions) is defined
+- [ ] Parallel agent execution is applied
+
+### Verification Framework
+
+- [ ] Behavioral scenario system is set up (Gherkin or equivalent)
+- [ ] Business objective verification tests (KPI) exist
+- [ ] Three-layer verification runs in CI
+- [ ] Coverage is 85%+ and increasing
+- [ ] No false-positive tests (verified)
+- [ ] Every production error is added as a new scenario
+
+### Spec System
+
+- [ ] Executive spec template is used
+- [ ] Spec has no technical detail — business objective language is used
+- [ ] 5-question quality checklist is applied
+- [ ] ADR system is active — all architecture decisions are recorded
+
+### Pipeline Health
+
+- [ ] Pipeline has 80%+ first-attempt success rate
+- [ ] Human intervention frequency decreased over last 30 days
+- [ ] If same intervention repeated 3 times, system was taught
+- [ ] Recurring BLOCKER types were added to CLAUDE.md
+
+### Human Role
+
+- [ ] "Business objective definition" and "outcome judgment" roles are clear
+- [ ] Intervention protocol is defined and applied
+- [ ] Product is periodically evaluated from real user perspective
+- [ ] Critical system parts are understood (no understanding erosion)
+
+### Red Flags (You're Still at Level 4)
+
+- Pipeline has less than 50% first-attempt success → improve spec quality
+- Human intervention is increasing, not decreasing → verification framework is insufficient
+- No behavioral scenarios → Level 5 is impossible without them
+- Coverage below 85% → complete Level 4 foundation
+
+### Red Flags (Problems at Level 5)
+
+- Repeated production errors → add to verification framework
+- You cannot answer "how does the system work?" → understanding erosion
+- Spec writing keeps getting shorter → spec laziness pitfall
+- Security incidents → update security scenarios
+
+---
+
+## Closing Note
+
+Level 5 is not a destination; it is a maturity state. You do not simply "arrive" there—you **evolve** there over time, as your verification framework strengthens, pipeline reliability increases, and human intervention frequency decreases.
+
+Shapiro's Dark Factory metaphor says: factory lights are off because robots do not need light. You are the person who builds the factory, designs it, and decides what gets produced. While the factory runs in the dark, you are drawing the blueprint of the next factory.
+
+The core question is no longer "how is this implemented?" but: **"What should exist?"**
+
+---
+
+_Prepared based on Dan Shapiro's "5 Levels" framework._
+_Forms a three-guide series together with Level 3 and Level 4 guides._
+_Version 1.0_

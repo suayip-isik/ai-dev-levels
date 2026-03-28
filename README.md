@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Markdown Links](https://github.com/suayip-isik/ai-dev-levels/actions/workflows/markdown-links.yml/badge.svg?branch=master)](https://github.com/suayip-isik/ai-dev-levels/actions/workflows/markdown-links.yml)
 [![Turkish](https://img.shields.io/badge/lang-TR-red.svg)](README.tr.md)
 
 > A practical guide series for developers at every stage of AI-assisted development — from first autocomplete to fully autonomous software factories.
@@ -75,10 +76,15 @@ Every guide in this series follows the same structure:
 ai-dev-levels/
 ├── guides/
 │   ├── level1-ai-guideline.md
+│   ├── level1-ai-guideline.tr.md
 │   ├── level2-ai-guideline.md
+│   ├── level2-ai-guideline.tr.md
 │   ├── level3-ai-guideline.md
+│   ├── level3-ai-guideline.tr.md
 │   ├── level4-ai-guideline.md
-│   └── level5-ai-guideline.md
+│   ├── level4-ai-guideline.tr.md
+│   ├── level5-ai-guideline.md
+│   └── level5-ai-guideline.tr.md
 ├── README.md          ← English
 └── README.tr.md       ← Turkish
 ```

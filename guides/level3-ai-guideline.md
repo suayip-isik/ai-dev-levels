@@ -1,176 +1,176 @@
-# Seviye 3 AI Destekli Geliştirme Kılavuzu
+# Level 3 AI-Assisted Development Guide
 
-### AI ile Birlikte Geliştirmekten AI'ı Yönetmeye
+### From Building with AI to Managing AI
 
-> **Bu kılavuz, Dan Shapiro'nun 5 Seviye serisinin ikinci kitabıdır.**
-> Seviye 4 kılavuzuyla birlikte okunmak üzere tasarlanmıştır.
+> **This guide is the second book in Dan Shapiro's 5 Levels series.**
+> It is designed to be read together with the Level 4 guide.
 >
-> **Seviye 3'ün özü:** Sen artık kod yazan geliştirici değilsin.
-> AI kod yazıyor, sen yönetiyorsun. İş akışın değil, rolün değişiyor.
+> **The essence of Level 3:** You are no longer the developer writing the code.
+> AI writes the code, and you manage it. Not just your workflow—your role changes.
 
 ---
 
-## Bu Seri Hakkında
+## About This Series
 
-| Kılavuz                                               | Seviye       | Rol                        |
-| ----------------------------------------------------- | ------------ | -------------------------- |
-| **Bu kılavuz**                                        | **Seviye 3** | **Geliştirici → Yönetici** |
-| [Seviye 4 Kılavuzu](../guides/level4-ai-guideline.md) | Seviye 4     | Yönetici → PM              |
+| Guide                                                | Level       | Role                    |
+| ---------------------------------------------------- | ----------- | ----------------------- |
+| **This guide**                                       | **Level 3** | **Developer → Manager** |
+| [Level 4 Guide](../guides/level4-ai-guideline.en.md) | Level 4     | Manager → PM            |
 
-**Nerede duruyorsun?**
+**Where are you now?**
 
-Seviye 3'tesin eğer:
+You are in Level 3 if:
 
-- AI ile aktif olarak birlikte yazıyorsun — her satırı gözden geçiriyorsun
-- Cursor, Claude Code veya benzeri araçları büyük feature'lar için kullanıyorsun
-- AI'ın ürettiği kodu okumadan merge etmekte rahatsızlık hissediyorsun
-- Çoğu diff'i satır satır okuyorsun
+- You actively build with AI and review every line
+- You use Cursor, Claude Code, or similar tools for large features
+- You feel uncomfortable merging AI-generated code without reading it
+- You read most diffs line by line
 
-Seviye 4'e geçmeye hazırsın eğer:
+You are ready to move to Level 4 if:
 
-- Test coverage'ın %70+ seviyesinde ve testlere güveniyorsun
-- Bir özelliği implement etmeden önce kafanda net bir plan oluşturabiliyorsun
-- AI'ın ürettiği kodun %80'ini okumak yerine test sonucuna güvenmeye başladın
-
----
-
-## İçindekiler
-
-1. [Zihin Modu: Seviye 3 Nasıl Düşünür](#1-zihin-modu)
-2. [Araç Kurulumu ve Yapılandırma](#2-araç-kurulumu-ve-yapılandırma)
-3. [Kod Üretimi: AI'a İş Vermek](#3-kod-üretimi-aiya-iş-vermek)
-4. [Diff Review: Yöneticinin Gözü](#4-diff-review-yöneticinin-gözü)
-5. [Hata Yönetimi ve Debug](#5-hata-yönetimi-ve-debug)
-6. [Refactor ve Teknik Borç](#6-refactor-ve-teknik-borç)
-7. [Test Yazımına Giriş](#7-test-yazımına-giriş)
-8. [AI ile Etkili İletişim](#8-ai-ile-etkili-iletişim)
-9. [Seviye 3'ün Tuzakları](#9-seviye-3ün-tuzakları)
-10. [Başarısızlık Modları ve Kurtarma](#10-başarısızlık-modları-ve-kurtarma)
-11. [Seviye 4'e Geçiş Hazırlığı](#11-seviye-4e-geçiş-hazırlığı)
-12. [Seviye 3 Olgunluk Kontrol Listesi](#12-seviye-3-olgunluk-kontrol-listesi)
+- Your test coverage is at 70%+ and you trust your tests
+- You can form a clear implementation plan before building a feature
+- You are starting to trust test outcomes instead of reading 80% of AI-generated code
 
 ---
 
-## 1. Zihin Modu
+## Table of Contents
 
-### Seviye 3 Nedir, Ne Değildir
+1. [Mindset: How Level 3 Thinks](#1-mindset-how-level-3-thinks)
+2. [Tool Setup and Configuration](#2-tool-setup-and-configuration)
+3. [Code Generation: Assigning Work to AI](#3-code-generation-assigning-work-to-ai)
+4. [Diff Review: The Manager's Eye](#4-diff-review-the-managers-eye)
+5. [Error Handling and Debugging](#5-error-handling-and-debugging)
+6. [Refactoring and Technical Debt](#6-refactoring-and-technical-debt)
+7. [Introduction to Test Writing](#7-introduction-to-test-writing)
+8. [Effective Communication with AI](#8-effective-communication-with-ai)
+9. [Level 3 Pitfalls](#9-level-3-pitfalls)
+10. [Failure Modes and Recovery](#10-failure-modes-and-recovery)
+11. [Preparing to Transition to Level 4](#11-preparing-to-transition-to-level-4)
+12. [Level 3 Maturity Checklist](#12-level-3-maturity-checklist)
 
-Seviye 3, Seviye 2'den kategorik olarak farklıdır. Fark şudur:
+---
 
-|                 | Seviye 2                          | Seviye 3                          |
-| --------------- | --------------------------------- | --------------------------------- |
-| **Rol**         | AI ile birlikte yazan geliştirici | AI'ın ürettiğini yöneten yönetici |
-| **Günlük iş**   | Kod yaz, AI tamamlasın            | AI yazsın, sen review et          |
-| **Odak**        | Satır bazında üretim              | Bütün bazında doğrulama           |
-| **Hız kazancı** | Daha hızlı yazma                  | Daha fazla paralel iş             |
-| **Asıl kısıt**  | Yazma hızı                        | Review kapasitesi                 |
+## 1. Mindset: How Level 3 Thinks
 
-**Seviye 3'ün merkezi gerçeği:** Artık kodu sen yazmıyorsun. Bu iyi haber. Kötü haber: artık ürettiğin her kodu okuman gerekiyor. Bu, ilk başta daha iyi değil — daha kötü hissettiriyor.
+### What Level 3 Is—and Is Not
 
-Shapiro'nun dediği gibi: _"Çoğu insan için bu, işlerin kötüleştiği gibi hissettiriyor."_ Bu normaldir. Geçer.
+Level 3 is categorically different from Level 2. The difference is this:
 
-### Seviye 3'ün Temel Denklemi
+|                | Level 2                   | Level 3                     |
+| -------------- | ------------------------- | --------------------------- |
+| **Role**       | Developer writing with AI | Manager reviewing AI output |
+| **Daily work** | You write, AI completes   | AI writes, you review       |
+| **Focus**      | Line-level production     | Whole-system validation     |
+| **Speed gain** | Faster writing            | More parallel work          |
+| **Main limit** | Writing speed             | Review capacity             |
+
+**The central truth of Level 3:** You are no longer writing the code yourself. That's the good news. The bad news: now you need to read all code that gets produced. At first, this doesn't feel better—it feels worse.
+
+As Shapiro says: _"For most people, this feels like things are getting worse."_ That's normal. It passes.
+
+### The Core Equation of Level 3
 
 ```
 ┌──────────────────────────────────────────────┐
-│           SEVİYE 3 DENKLEMİ                  │
+│             LEVEL 3 EQUATION                 │
 │                                              │
-│   AI Üretir  +  Sen Review Edersin  =  Hız   │
+│   AI Produces + You Review = Speed           │
 │                                              │
-│   Review'dan kaçmak Seviye 2'ye döndürür.   │
-│   Review'u sistemleştirmek Seviye 4'e açar. │
+│   Avoiding review sends you back to Level 2. │
+│   Systematizing review opens Level 4.        │
 └──────────────────────────────────────────────┘
 ```
 
-### Rol Değişimini Kabullenmek
+### Accepting the Role Shift
 
-Seviye 3'e geçen çoğu geliştirici şu hataları yapar:
+Most developers moving into Level 3 make these mistakes:
 
-**❌ Hata 1: Kodu kendin yazmaya devam etmek**
-AI sana kod ürettikten sonra "hayır, ben şöyle yapardım" deyip sıfırdan yazmak Seviye 2'ye geri dönmektir. AI'ın ürettiği kodu düzelt, yeniden yaz.
+**❌ Mistake 1: Continue writing code yourself**
+After AI generates code, saying "no, I'd do it this way" and rewriting from scratch means going back to Level 2. Correct AI output—don't rewrite everything.
 
-**❌ Hata 2: Her şeyi okumak zorunda hissettirmek**
-Seviye 3'te her satırı okuyorsun — ama bunu otomatik bir şekilde yapmak yerine _amaçlı_ yapmalısın. Ne aradığını bilmeden okumak zaman kaybıdır.
+**❌ Mistake 2: Feeling forced to read everything blindly**
+In Level 3, you do read every line—but you should do it _intentionally_, not mechanically. Reading without knowing what you're looking for is a waste of time.
 
-**❌ Hata 3: AI'ya her adımda onay sormak**
-"Şöyle yapayım mı?", "Bu uygun mudur?", "Nasıl yapmalıyım?" — Bu sorular Seviye 2 davranışıdır. Seviye 3'te net direktif verirsin, AI üretir, sen review edersin.
+**❌ Mistake 3: Asking AI for approval at every step**
+"Should I do it this way?", "Is this appropriate?", "How should I do it?" — these are Level 2 behaviors. In Level 3, you give clear directives, AI produces, you review.
 
-**✅ Doğru yaklaşım:**
-Direktif ver → AI üretsin → Amaçlı review et → Düzelt veya onayla → Devam et.
+**✅ Correct approach:**
+Give directive → Let AI produce → Review with purpose → Fix or approve → Continue.
 
 ---
 
-## 2. Araç Kurulumu ve Yapılandırma
+## 2. Tool Setup and Configuration
 
-### 2.1 Araç Seçimi
+### 2.1 Tool Selection
 
-Seviye 3 için araç seçimi kritiktir. Satır tamamlama araçları (Copilot'un temel modu) Seviye 2 araçlarıdır. Seviye 3 için **agentic** araçlar gerekir:
+At Level 3, tool choice is critical. Inline completion tools (Copilot basic mode) are Level 2 tools. For Level 3, you need **agentic** tools:
 
-| Araç                    | Seviye | Açıklama                                     |
-| ----------------------- | ------ | -------------------------------------------- |
-| GitHub Copilot (inline) | 2      | Satır tamamlama — Seviye 3 için yetersiz     |
-| Cursor (Agent modu)     | 3-4    | Dosya bazında değişiklik, context-aware      |
-| Claude Code             | 3-4    | Terminal tabanlı, çok dosyalı, güçlü context |
-| Windsurf                | 3-4    | Cursor alternatifi, entegre agent modu       |
+| Tool                    | Level | Description                                   |
+| ----------------------- | ----- | --------------------------------------------- |
+| GitHub Copilot (inline) | 2     | Line completion — insufficient for Level 3    |
+| Cursor (Agent mode)     | 3-4   | File-based changes, context-aware             |
+| Claude Code             | 3-4   | Terminal-based, multi-file, strong context    |
+| Windsurf                | 3-4   | Cursor alternative with integrated agent mode |
 
-**Öneri:** Claude Code veya Cursor'ın Agent modunu kullan. Satır tamamlama modunda çalışan araçlarla Seviye 3'e ulaşamazsın.
+**Recommendation:** Use Claude Code or Cursor's Agent mode. You cannot reach Level 3 with tools operating only in line-completion mode.
 
-### 2.2 Claude Code Kurulumu
+### 2.2 Claude Code Setup
 
 ```bash
-# Kurulum
+# Installation
 npm install -g @anthropic-ai/claude-code
 
-# Proje kökünde başlat
+# Start at project root
 claude
 
-# İlk yapılandırma — bu komutu her proje için bir kez çalıştır
+# Initial configuration — run this command once per project
 /init
 ```
 
-`/init` komutu projen için temel bir `CLAUDE.md` oluşturur. Bunu özelleştir — bu dosya AI'ın projeyi nasıl anladığını belirler.
+The `/init` command creates a base `CLAUDE.md` for your project. Customize it—this file determines how AI understands your project.
 
-### 2.3 CLAUDE.md: Seviye 3 Versiyonu
+### 2.3 CLAUDE.md: Level 3 Version
 
-Seviye 3'te CLAUDE.md, Seviye 4'tekinden daha basit tutulabilir. Temel amaç: AI'ın projenin genel yapısını ve kodlama standartlarını anlaması.
+At Level 3, CLAUDE.md can be simpler than at Level 4. Primary goal: help AI understand project structure and coding standards.
 
 ```markdown
-# [Proje Adı] — Claude Direktifi
+# [Project Name] — Claude Directive
 
-## Proje Nedir
+## What This Project Is
 
-[2-3 cümle. Ne yapar, hangi teknoloji stack'i.]
+[2-3 sentences: what it does and tech stack.]
 
-## Teknoloji Stack
+## Technology Stack
 
-- Dil: [Python 3.12 / TypeScript 5 / vb.]
-- Framework: [FastAPI / Next.js / vb.]
-- Veritabanı: [PostgreSQL / MongoDB / vb.]
-- Test: [pytest / Jest / vb.]
+- Language: [Python 3.12 / TypeScript 5 / etc.]
+- Framework: [FastAPI / Next.js / etc.]
+- Database: [PostgreSQL / MongoDB / etc.]
+- Test: [pytest / Jest / etc.]
 
-## Kod Standartları
+## Coding Standards
 
-- Fonksiyon isimlendirme: [snake_case / camelCase]
-- Her public fonksiyonun kısa bir yorum satırı olmalı
-- Magic number kullanma, sabit tanımla
-- Hata durumlarını sessizce yutma
+- Function naming: [snake_case / camelCase]
+- Every public function should have a short comment line
+- Avoid magic numbers; define constants
+- Do not silently swallow errors
 
-## Yapmaması Gerekenler
+## Things It Must Not Do
 
-- .env dosyasını değiştirme
-- Migration dosyalarına dokunma
-- Testleri silme veya devre dışı bırakma
+- Do not modify the .env file
+- Do not touch migration files
+- Do not delete or disable tests
 
-## Hata Durumunda
+## In Case of Uncertainty
 
-Emin olmadığın şeyi implement etme. Açıkla ve sor.
+Do not implement what you are unsure about. Explain and ask.
 ```
 
-### 2.4 Editör Yapılandırması
+### 2.4 Editor Configuration
 
-Seviye 3'te editörün diff görüntüleme kalitesi doğrudan verimliliğini etkiler. Şu ayarları yap:
+In Level 3, your editor's diff-view quality directly affects productivity. Use these settings:
 
-**VS Code için:**
+**For VS Code:**
 
 ```json
 // settings.json
@@ -182,209 +182,210 @@ Seviye 3'te editörün diff görüntüleme kalitesi doğrudan verimliliğini etk
 }
 ```
 
-**Faydalı VS Code eklentileri:**
+**Useful VS Code extensions:**
 
-- `GitLens` — satır bazında kim ne yazdı, geçmiş
-- `Git Graph` — branch ve commit geçmişi görselleştirme
-- `Error Lens` — hataları satır içinde göster
+- `GitLens` — line-level author history and blame context
+- `Git Graph` — branch and commit history visualization
+- `Error Lens` — inline error display
 
-### 2.5 Git Yapılandırması
+### 2.5 Git Configuration
 
-Seviye 3'te AI çok sık commit atmak isteyecek. Commit geçmişini okunabilir tutmak için şu yapılandırmayı uygula:
+At Level 3, AI will try to commit frequently. Apply this setup to keep commit history readable:
 
 ```bash
-# Commit mesajı şablonu
+# Commit message template
 git config --global commit.template ~/.gitmessage
 
-# ~/.gitmessage içeriği:
-# <type>(<scope>): <kısa açıklama>
+# ~/.gitmessage contents:
+# <type>(<scope>): <short description>
 #
-# Tipler: feat | fix | test | docs | refactor | chore
-# Scope: etkilenen modül/bileşen adı
+# Types: feat | fix | test | docs | refactor | chore
+# Scope: affected module/component name
 #
-# Örnek: feat(auth): kullanıcı kayıt endpoint'i ekle
+# Example: feat(auth): add user registration endpoint
 ```
 
-**Branch stratejisi:** Her feature için branch aç. AI'ın yanlış bir yöne gitmesi durumunda `git checkout main` ile temiz başlangıca dönebilirsin.
+**Branch strategy:** Open a branch for each feature. If AI goes in the wrong direction, you can return to a clean start with `git checkout main`.
 
 ```bash
-git checkout -b feature/kisa-aciklama
-# AI ile çalış
-# Beğenirsen: git merge feature/kisa-aciklama
-# Beğenmezsen: git branch -D feature/kisa-aciklama
+git checkout -b feature/short-description
+# Work with AI
+# If you like it: git merge feature/short-description
+# If you don't: git branch -D feature/short-description
 ```
 
 ---
 
-## 3. Kod Üretimi: AI'a İş Vermek
+## 3. Code Generation: Assigning Work to AI
 
-### 3.1 Görev Büyüklüğünü Doğru Ayarlamak
+### 3.1 Setting Task Size Correctly
 
-Seviye 3'teki en kritik beceri, görevi doğru büyüklükte vermektir. Çok küçük görev Seviye 2'ye döndürür; çok büyük görev review edilemez bir output üretir.
+The most critical Level 3 skill is assigning work at the right size. Tasks that are too small pull you back to Level 2; tasks that are too large produce unreviewable output.
 
-**Görev büyüklüğü kılavuzu:**
+**Task size guide:**
 
-| Görev büyüklüğü | Örnek                        | Sonuç                  |
-| --------------- | ---------------------------- | ---------------------- |
-| Çok küçük       | "bu satırı düzelt"           | Seviye 2 davranışı     |
-| Doğru           | "bu endpoint'i implement et" | Seviye 3 davranışı     |
-| Çok büyük       | "tüm auth sistemini yaz"     | Review edilemez output |
+| Task size  | Example                    | Result              |
+| ---------- | -------------------------- | ------------------- |
+| Too small  | "fix this line"            | Level 2 behavior    |
+| Right size | "implement this endpoint"  | Level 3 behavior    |
+| Too large  | "write entire auth system" | Unreviewable output |
 
-**Pratik kural:** Bir görev 1-2 saatte tamamlanabiliyorsa doğru büyüklüktedir. Daha uzun sürecekse parçala.
+**Practical rule:** If a task can be completed in 1-2 hours, its size is right. If it will take longer, split it.
 
-### 3.2 Seviye 3 Görev Formatı
+### 3.2 Level 3 Task Format
 
-Seviye 3'te görev formatı Seviye 4'teki kadar formal değil, ama Seviye 2'deki kadar gevşek de olmamalı.
+At Level 3, task format is not as formal as Level 4, but it should not be as loose as Level 2 either.
 
-**Temel format:**
-
-```
-[Ne yapılacak] + [Önemli kısıtlar] + [Beklenen çıktı]
-```
-
-**Örnekler:**
+**Basic format:**
 
 ```
-❌ Seviye 2 (çok gevşek):
-"Kullanıcı oluşturma fonksiyonu yaz"
-
-✅ Seviye 3 (yeterince net):
-"src/services/user_service.py dosyasına create_user fonksiyonu ekle.
-Parametreler: email (str), password (str), role (str, default='user').
-Şifreyi bcrypt ile hashle, User nesnesini döndür.
-Email zaten varsa ValueError fırlat."
-
-❌ Seviye 4'e geçiş yaparken (fazla formal, şu an için gereksiz):
-"tasks/active/... dosyasındaki spec'i implement et,
-kabul kriterlerini karşıla, DoD listesini tamamla"
+[What to do] + [Important constraints] + [Expected output]
 ```
 
-### 3.3 Context Verme
+**Examples:**
 
-AI'ın doğru kodu üretmesi için doğru context'e ihtiyacı var. Seviye 3'te context'i manuel olarak yönetiyorsun.
+```
+❌ Level 2 (too loose):
+"Write a user creation function"
 
-**Her göreve ekle:**
+✅ Level 3 (clear enough):
+"Add a create_user function to src/services/user_service.py.
+Parameters: email (str), password (str), role (str, default='user').
+Hash the password with bcrypt and return a User object.
+Raise ValueError if email already exists."
 
-- Hangi dosyayı değiştireceğini söyle
-- İlgili mevcut kodun nerede olduğunu göster
-- Kullandığın pattern'ı belirt
+❌ While transitioning to Level 4 (too formal, unnecessary for now):
+"Implement the spec in tasks/active/...,
+meet acceptance criteria, complete the DoD list"
+```
+
+### 3.3 Providing Context
+
+AI needs the right context to produce the right code. At Level 3, you manage context manually.
+
+**Add these to every task:**
+
+- Tell it which file to modify
+- Point to where the relevant existing code is
+- Specify the pattern you're using
 
 ```bash
-# İlgili dosyayı önce aç
-# Sonra görevi ver:
+# Open the related file first
+# Then assign the task:
 
-"src/services/payment_service.py dosyasına bak.
-Mevcut create_payment fonksiyonuyla aynı pattern'ı kullanarak
-refund_payment fonksiyonu ekle. Parametreler: payment_id (str), amount (float).
-Stripe API'yi kullan, mevcut stripe client'ı import et."
+"Check src/services/payment_service.py.
+Add a refund_payment function using the same pattern
+as the existing create_payment function.
+Parameters: payment_id (str), amount (float).
+Use Stripe API and import the existing Stripe client."
 ```
 
-### 3.4 Plan İsteme Alışkanlığı
+### 3.4 Habit of Asking for a Plan
 
-Seviye 3'te her büyük görev öncesinde AI'dan plan istemek, yanlış yöne gitmeyi önler. Bu alışkanlığı Seviye 4'e geçtiğinde de sürdüreceksin.
-
-```
-"src/models/ klasörüne yeni bir Order modeli ekleyeceğiz.
-Önce bana ne yapacağını anlat — kod yazma henüz.
-Hangi dosyalara dokunacaksın, nasıl bir yapı öneriyorsun?"
-```
-
-Planı değerlendirirken şunlara bak:
-
-- İstemediğin bir dosyaya dokunacak mı?
-- Anlamadığın bir yaklaşım öneriyor mu?
-- Gözden kaçırdığı bir bağımlılık var mı?
-
-Planda sorun varsa düzelt, sonra implement etmesini söyle.
-
-### 3.5 Aşamalı Üretim
-
-Büyük değişiklikleri tek seferde değil, aşamalı olarak üret. Her aşama review edilebilir olmalı.
+At Level 3, asking AI for a plan before every large task prevents wrong turns. Keep this habit when you move to Level 4.
 
 ```
-# ❌ Tek seferde:
-"Tüm kullanıcı yönetim sistemini yaz"
+"We will add a new Order model under src/models/.
+First, tell me what you will do—do not write code yet.
+Which files will you touch, and what structure do you suggest?"
+```
 
-# ✅ Aşamalı:
-Adım 1: "User modelini yaz"
-  → Review et, onayla
-Adım 2: "UserRepository sınıfını yaz"
-  → Review et, onayla
-Adım 3: "UserService'i yaz"
-  → Review et, onayla
-Adım 4: "API endpoint'lerini yaz"
-  → Review et, onayla
+When evaluating the plan, check:
+
+- Will it touch a file you do not want changed?
+- Does it suggest an approach you do not understand?
+- Is there a dependency it missed?
+
+If the plan has issues, fix the plan first, then ask it to implement.
+
+### 3.5 Incremental Generation
+
+Do not generate large changes in one shot—generate incrementally. Each stage must be reviewable.
+
+```
+# ❌ One shot:
+"Write the entire user management system"
+
+# ✅ Incremental:
+Step 1: "Write the User model"
+  → Review and approve
+Step 2: "Write the UserRepository class"
+  → Review and approve
+Step 3: "Write the UserService"
+  → Review and approve
+Step 4: "Write API endpoints"
+  → Review and approve
 ```
 
 ---
 
-## 4. Diff Review: Yöneticinin Gözü
+## 4. Diff Review: The Manager's Eye
 
-Seviye 3'ün günlük işinin büyük bölümü diff review'dur. Shapiro'nun dediği gibi: _"Hayatın diff'lerden ibaret."_ Bunu sistematik yapmak hem kaliteyi artırır hem zamanı korur.
+A large part of daily work in Level 3 is diff review. As Shapiro says: _"Your life becomes diffs."_ Doing this systematically improves quality and protects your time.
 
-### 4.1 Review'un Amacını Belirle
+### 4.1 Define the Goal of Review
 
-Her satırı eşit dikkatle okumak hem yavaş hem verimsiz. Review'un amacı **sorun bulmak**, doğruluk onaylamaktır. Neyi aradığını bilerek oku.
+Reading every line with equal attention is slow and inefficient. The goal of review is **finding issues** and validating correctness. Read with a target in mind.
 
-**Review'da aradıkların:**
+**What to look for in review:**
 
-1. Mantık hatası — algoritma yanlış mı?
-2. Güvenlik açığı — kullanıcı girdisi validate ediliyor mu?
-3. Hata yönetimi — exception'lar handle ediliyor mu?
-4. Kapsam aşımı — istemediğin bir şey değiştirilmiş mi?
-5. Standart ihlali — CLAUDE.md kurallarına uyuluyor mu?
+1. Logic error — is the algorithm wrong?
+2. Security vulnerability — is user input validated?
+3. Error handling — are exceptions handled?
+4. Scope drift — was something changed that you didn't ask for?
+5. Standards violation — are CLAUDE.md rules followed?
 
-### 4.2 Review Hızı Kademesi
+### 4.2 Review Speed Tiers
 
-Her değişiklik aynı derinlikte incelenmez. Değişikliğin riskine göre review derinliğini ayarla:
+Not every change requires the same depth of review. Tune review depth based on risk:
 
-**Hızlı tarama (1-2 dk):**
+**Quick scan (1-2 min):**
 
-- Yorum/docstring güncellemeleri
-- Değişken isimlendirme düzeltmeleri
-- Küçük formatting değişiklikleri
-- Test dosyası eklemeleri (mantık değil yapı)
+- Comment/docstring updates
+- Variable naming fixes
+- Small formatting changes
+- Test file additions (structure, not logic)
 
-**Normal review (5-15 dk):**
+**Standard review (5-15 min):**
 
-- Yeni fonksiyon veya metod
-- Mevcut fonksiyonu değiştirme
-- Yeni bağımlılık ekleme
-- Konfigürasyon değişikliği
+- New function or method
+- Modifying an existing function
+- Adding a new dependency
+- Configuration changes
 
-**Derin review (15-30 dk):**
+**Deep review (15-30 min):**
 
-- Auth ve güvenlik kodu
-- Veritabanı işlemleri (özellikle yazma)
-- Ödeme ve hassas veri işleme
-- Yeni bir dış servis entegrasyonu
-- Migration dosyaları
+- Auth and security code
+- Database operations (especially writes)
+- Payment and sensitive data processing
+- New external service integration
+- Migration files
 
-### 4.3 Review Kontrol Listesi
+### 4.3 Review Checklist
 
-Her normal veya derin review'da şu kontrolleri yap:
+For every standard or deep review, run these checks:
 
 ```
-□ Fonksiyon/metod doğru şeyi yapıyor mu?
-□ Hata durumları handle ediliyor mu?
-□ Kullanıcı girdisi validate ediliyor mu?
-□ Gereksiz bir dosyaya dokunulmuş mu?
-□ Magic number veya hardcoded string var mı?
-□ TODO veya geçici debug kodu bırakılmış mı?
-□ Yeni bağımlılık eklenmiş mi? (gerekli mi?)
-□ İsimlendirme tutarlı mı?
+□ Does the function/method do the correct thing?
+□ Are error paths handled?
+□ Is user input validated?
+□ Did it touch an unnecessary file?
+□ Are there magic numbers or hardcoded strings?
+□ Any TODOs or temporary debug code left behind?
+□ Was a new dependency added? (is it necessary?)
+□ Is naming consistent?
 ```
 
-### 4.4 Diff Okuma Teknikleri
+### 4.4 Diff Reading Techniques
 
-**Tüm değişen dosyaları önce listele:**
+**List all changed files first:**
 
 ```bash
 git diff --stat main
-# Kaç dosya, kaç satır değişmiş — genel resmi gör
+# See global picture: how many files, how many changed lines
 ```
 
-**Yüksek riskli dosyalara önce git:**
+**Go to high-risk files first:**
 
 ```bash
 git diff main -- src/auth/
@@ -392,685 +393,687 @@ git diff main -- src/models/
 git diff main -- migrations/
 ```
 
-**Küçük birimlerde oku:**
+**Read in small units:**
 
 ```bash
-# Tek dosya
+# Single file
 git diff main -- src/services/user_service.py
 
-# Tek fonksiyon (grep ile)
+# Single function (with grep)
 git diff main | grep -A 30 "def create_user"
 ```
 
-### 4.5 Sorun Bulunca Ne Yapılır
+### 4.5 What to Do When You Find a Problem
 
-**Küçük sorun** (isimlendirme, yorum eksikliği):
-
-```
-"user_service.py'daki create_user fonksiyonunda
-email parametresinin adı 'e' yerine 'email' olmalı.
-Sadece bu değişikliği yap."
-```
-
-**Orta sorun** (logic hatası, eksik validation):
+**Small issue** (naming, missing comment):
 
 ```
-"create_user fonksiyonunda email format kontrolü yok.
-@ işareti ve domain kontrolü ekle, geçersizse ValueError fırlat.
-Sadece bu fonksiyonu güncelle, başka bir şeye dokunma."
+"In create_user in user_service.py,
+email parameter name should be 'email' instead of 'e'.
+Make only this change."
 ```
 
-**Büyük sorun** (yanlış yaklaşım, güvenlik açığı):
+**Medium issue** (logic bug, missing validation):
+
+```
+"create_user has no email format validation.
+Add @ and domain checks; raise ValueError when invalid.
+Update only this function and touch nothing else."
+```
+
+**Major issue** (wrong approach, security flaw):
 
 ```bash
-# Değişikliği geri al, yeniden yönlendir
+# Revert change and redirect
 git checkout -- src/services/user_service.py
 
-# Sonra yeniden ver:
-"Şifreyi düz metin olarak saklıyorsun. Bu kabul edilemez.
-bcrypt kütüphanesini kullan. Önce bana nasıl yapacağını anlat."
+# Then reassign:
+"You are storing password in plain text. This is unacceptable.
+Use bcrypt. First explain how you will do it."
 ```
 
 ---
 
-## 5. Hata Yönetimi ve Debug
+## 5. Error Handling and Debugging
 
-### 5.1 AI'dan Hata Analizi İsteme
+### 5.1 Ask AI for Error Analysis
 
-Seviye 3'te hata mesajını kopyalayıp AI'ya yapıştırıp "düzelt" demek Seviye 2 davranışıdır. Seviye 3'te AI'dan önce analiz etmesini, sonra düzeltmesini istersin.
-
-```
-# ❌ Seviye 2:
-[hata mesajını yapıştır]
-"Bunu düzelt"
-
-# ✅ Seviye 3:
-[hata mesajını yapıştır]
-"Bu hatanın kök nedenini açıkla. Birden fazla sebep olabiliyorsa
-listele. Sonra en olası nedene göre düzeltmeyi öner.
-Kod yazmadan önce yaklaşımını anlat."
-```
-
-### 5.2 Debug Adımları
-
-Seviye 3'te debug sürecini AI'ya devretmeden önce şunu yap:
+In Level 3, pasting an error message and saying "fix this" is Level 2 behavior. In Level 3, you ask AI to analyze first, then fix.
 
 ```
-1. Hata mesajını tam olarak kopyala (stack trace dahil)
-2. Hatanın hangi koşulda oluştuğunu belirle
-3. Son değişikliğin ne olduğunu not al
-4. Sonra AI'ya ver
+# ❌ Level 2:
+[paste error message]
+"Fix this"
+
+# ✅ Level 3:
+[paste error message]
+"Explain the root cause of this error. If there can be multiple causes,
+list them. Then suggest a fix based on the most likely cause.
+Explain your approach before writing code."
 ```
 
-**AI'ya debug görevi verme şablonu:**
+### 5.2 Debug Steps
+
+Before delegating debugging to AI in Level 3, do this:
 
 ```
-Hata mesajı:
-[tam hata metni]
-
-Durum: [ne yaparken oluştu]
-Son değişiklik: [son commit veya değişiklik]
-İlgili dosyalar: [hangi dosyalar ilgili]
-
-Kök nedeni analiz et, açıkla. Düzeltme öner.
+1. Copy the full error message exactly (including stack trace)
+2. Identify under what condition the error occurs
+3. Note what the latest change was
+4. Then provide it to AI
 ```
 
-### 5.3 AI'ın Üretemeyeceği Debug Bilgileri
+**Template for assigning AI a debug task:**
 
-Bazı debug bilgileri sadece çalışan sistemde var. AI bunlara erişemez, bu bilgileri kendin topla:
+```
+Error message:
+[full error text]
+
+Context: [what you were doing]
+Latest change: [latest commit or change]
+Related files: [which files are involved]
+
+Analyze and explain the root cause. Suggest a fix.
+```
+
+### 5.3 Debug Data AI Cannot Produce
+
+Some debug data exists only in the running system. AI cannot access it; collect it yourself:
 
 ```bash
-# Logları kontrol et
+# Check logs
 tail -f logs/app.log
 
-# Veritabanı durumunu kontrol et
+# Check database state
 psql -c "SELECT * FROM users WHERE id = 'problem-id';"
 
-# Request/response'u kontrol et
+# Check request/response
 curl -v http://localhost:8000/api/endpoint
 ```
 
-Bu bilgileri topladıktan sonra AI'ya ver — AI soyut analiz değil, gerçek veriye dayalı analiz yapar.
+After collecting this data, provide it to AI—then AI can do concrete analysis based on real signals, not abstractions.
 
-### 5.4 Regression Testi
+### 5.4 Regression Tests
 
-Bir hata düzeltildiğinde AI'dan düzeltme yanında regresyon testi de yazmasını iste:
+When a bug is fixed, also ask AI to write a regression test with the fix:
 
 ```
-"Bu hatayı düzelt ve bu hatanın tekrar oluşmayacağını
-garanti eden bir test de yaz. Test ismi:
-test_[hata_açıklaması]_does_not_regress"
+"Fix this bug and also write a test that guarantees
+it does not recur.
+Test name:
+test_[error_description]_does_not_regress"
 ```
 
 ---
 
-## 6. Refactor ve Teknik Borç
+## 6. Refactoring and Technical Debt
 
-### 6.1 Refactor İçin Doğru Zaman
+### 6.1 The Right Time to Refactor
 
-Seviye 3'te AI hızlı kod üretiyor — bu teknik borcu da hızlı biriktiriyor demektir. Refactor'ı periyodik olarak planla.
+At Level 3, AI generates code fast—which also means technical debt accumulates fast. Schedule refactoring periodically.
 
-**Refactor gerektiren işaretler:**
+**Signals that refactoring is needed:**
 
-- Aynı pattern'ı üç veya daha fazla yerde görüyorsun
-- Bir fonksiyon 50 satırı aşıyor
-- AI bir şeyi implement ederken "şu kısım karmaşık" diyor
-- Review sırasında "neden böyle?" diye soruyorsun
+- You see the same pattern in three or more places
+- A function exceeds 50 lines
+- AI says "this part is complex" while implementing
+- You ask "why is this like this?" during review
 
-### 6.2 Güvenli Refactor Yaklaşımı
+### 6.2 Safe Refactoring Approach
 
-Seviye 3'te refactor sırasında AI yanlış yöne gidebilir. Güvenli kalmak için:
+At Level 3, AI can go in the wrong direction during refactoring. To stay safe:
 
 ```bash
-# Refactor öncesi: temiz bir branch
+# Before refactor: clean branch
 git checkout -b refactor/user-service-cleanup
 
-# Refactor görevi:
-"src/services/user_service.py dosyasını refactor et.
-Hedef: her fonksiyon max 30 satır olmalı.
-SADECE kod yapısını değiştir, davranışı değiştirme.
-Mevcut tüm testler refactor sonrası da pass olmalı."
+# Refactor task:
+"Refactor src/services/user_service.py.
+Goal: every function must be max 30 lines.
+Change ONLY code structure, do not change behavior.
+All existing tests must still pass after refactor."
 
-# Refactor sonrası kontrol:
+# Post-refactor check:
 pytest tests/unit/test_user_service.py -v
 ```
 
-**Kritik kural:** Refactor görevine "davranışı değiştirme" ve "testler pass olmalı" ifadelerini her zaman ekle. Bu iki kısıt olmadan AI beklenmedik değişiklikler yapabilir.
+**Critical rule:** Always include "do not change behavior" and "tests must pass" in refactor tasks. Without these constraints, AI may introduce unexpected changes.
 
-### 6.3 Büyük Refactor'ları Parçalama
+### 6.3 Splitting Large Refactors
 
-Büyük refactor'ları tek seferde verme:
+Do not assign large refactors in one shot:
 
 ```
-❌ "Tüm auth modülünü modern yapıya geçir"
+❌ "Migrate the entire auth module to modern architecture"
 
-✅ Adım 1: "auth/ klasöründeki mevcut yapıyı analiz et, ne değişmeli listele"
-   Adım 2: "token_service.py dosyasını refactor et"
-   Adım 3: "session_service.py dosyasını refactor et"
-   Adım 4: "auth_middleware.py dosyasını güncelle"
+✅ Step 1: "Analyze current structure under auth/ and list what should change"
+   Step 2: "Refactor token_service.py"
+   Step 3: "Refactor session_service.py"
+   Step 4: "Update auth_middleware.py"
 ```
 
 ---
 
-## 7. Test Yazımına Giriş
+## 7. Introduction to Test Writing
 
-Seviye 3'te test yazmak zorunlu değildir — ama Seviye 4'e geçişin önündeki tek büyük engel testtir. Bu bölüm, test altyapısını sıfırdan kurmayı ve AI'a test yazdırmayı kapsar.
+In Level 3, writing tests is not mandatory—but testing is the single biggest blocker to reaching Level 4. This section covers setting up test infrastructure from scratch and having AI write tests.
 
-### 7.1 Neden Test Yazmalısın
+### 7.1 Why You Should Write Tests
 
-Seviye 3'te testler senin için değil, Seviye 4'e geçişin için. Test olmadan Seviye 4'te "diff'i okumadan merge et" diyemezsin — çünkü doğruluğu başka bir şey garanti etmiyor.
-
-```
-Test olmadan:           Test ile:
-AI üretir               AI üretir
-Sen okursun             Testler çalışır
-Sen onaylar/düzeltir    Sen sadece fail'e bakar
-                        (okuma opsiyonel)
-```
-
-### 7.2 İlk Test Altyapısını Kurma
-
-Test deneyimin yoksa sıfırdan başla. AI'dan kurmasını iste:
+In Level 3, tests are not just for now—they are for your transition to Level 4. Without tests, you cannot say "merge without reading the diff" in Level 4, because nothing else guarantees correctness.
 
 ```
-"Bu projeye pytest test altyapısı kur.
-Şunları yap:
-1. pytest ve gerekli bağımlılıkları pyproject.toml'a ekle
-2. tests/ klasörü oluştur (unit/ ve integration/ alt klasörleriyle)
-3. conftest.py dosyası oluştur
-4. Örnek bir unit test yaz: tests/unit/test_example.py
-5. pytest'in çalıştığını doğrula
-
-Kurulum tamamlandığında pytest komutunun yeşil çıktı vermesini bekliyorum."
+Without tests:         With tests:
+AI produces            AI produces
+You read               Tests run
+You approve/fix        You only inspect failures
+                       (reading becomes optional)
 ```
 
-### 7.3 AI'a Test Yazdırmak
+### 7.2 Setting Up Initial Test Infrastructure
 
-Mevcut bir fonksiyon için test yazdırma:
-
-```
-"src/services/user_service.py dosyasındaki calculate_discount
-fonksiyonu için unit testler yaz.
-
-Her test şunları kapsamalı:
-- Happy path: normal indirim hesabı
-- Edge case: %0 indirim (bronze olmayan tier)
-- Edge case: fiyat 0
-- Hata durumu: geçersiz tier
-
-Test dosyası: tests/unit/test_user_service.py
-Test ismi formatı: test_[ne]_[koşul]_[beklenen_sonuç]"
-```
-
-### 7.4 Yeni Kod İçin Test-First Yaklaşımı
-
-Her yeni fonksiyon için önce test, sonra implementasyon alışkanlığı edin. Bu Seviye 4'ün temel davranışıdır, Seviye 3'te pratik yapmaya başla:
+If you have no testing experience, start from zero. Ask AI to set it up:
 
 ```
-"src/services/payment_service.py dosyasına
-validate_card_number fonksiyonu ekleyeceğiz.
+"Set up pytest infrastructure for this project.
+Do the following:
+1. Add pytest and required dependencies to pyproject.toml
+2. Create tests/ directory (with unit/ and integration/ subdirectories)
+3. Create conftest.py
+4. Write one sample unit test: tests/unit/test_example.py
+5. Verify pytest runs successfully
 
-Önce testi yaz: tests/unit/test_payment_service.py
-Test şunları kapsamalı:
-- Geçerli 16 haneli kart → True
-- 15 haneli kart → False
-- Harf içeren kart numarası → False
-- Boş string → False
-
-Testleri yazdıktan sonra fonksiyonu implement et.
-Testlerin pass olduğunu doğrula."
+When setup is complete, I expect pytest to return green output."
 ```
 
-### 7.5 Coverage Takibi
+### 7.3 Having AI Write Tests
 
-Test coverage'ını düzenli takip et. %80 hedefi Seviye 4'e geçiş için minimum eşiktir.
+How to request tests for an existing function:
+
+```
+"Write unit tests for calculate_discount
+in src/services/user_service.py.
+
+Each test must cover:
+- Happy path: normal discount calculation
+- Edge case: 0% discount (non-bronze tier)
+- Edge case: price is 0
+- Error case: invalid tier
+
+Test file: tests/unit/test_user_service.py
+Test name format: test_[what]_[condition]_[expected_result]"
+```
+
+### 7.4 Test-First Approach for New Code
+
+Build the habit: test first, then implementation for each new function. This is core Level 4 behavior; start practicing in Level 3:
+
+```
+"We will add validate_card_number
+to src/services/payment_service.py.
+
+Write tests first in tests/unit/test_payment_service.py.
+Tests must cover:
+- Valid 16-digit card → True
+- 15-digit card → False
+- Card number containing letters → False
+- Empty string → False
+
+After writing tests, implement the function.
+Verify all tests pass."
+```
+
+### 7.5 Tracking Coverage
+
+Track test coverage regularly. The 80% target is the minimum threshold for transitioning to Level 4.
 
 ```bash
-# Coverage ile çalıştır
+# Run with coverage
 pytest --cov=src --cov-report=term-missing
 
-# Raporu tarayıcıda görüntüle
+# View report in browser
 pytest --cov=src --cov-report=html
 open htmlcov/index.html
 ```
 
-**Coverage boşluklarını kapatmak için AI'ya:**
+**To ask AI to close coverage gaps:**
 
 ```
-"pytest --cov çıktısına göre src/services/order_service.py
-dosyasının coverage'ı %45. Eksik coverage'ı kapatan
-testler yaz. Özellikle şu satırları hedefle: [satır numaraları]"
-```
-
----
-
-## 8. AI ile Etkili İletişim
-
-### 8.1 Direktif Dili
-
-Seviye 3'te AI'ya nasıl konuştuğun, aldığın output'un kalitesini doğrudan belirler.
-
-**Zayıf direktif kalıpları:**
-
-| Zayıf             | Güçlü                            | Neden             |
-| ----------------- | -------------------------------- | ----------------- |
-| "Bir şeyler yap"  | "X fonksiyonunu yaz"             | Belirsizlik yok   |
-| "Daha iyi yap"    | "Fonksiyonu max 20 satıra indir" | Ölçülebilir hedef |
-| "Hızlı bir şey"   | "Sadece bu endpoint'i"           | Kapsam net        |
-| "Biliyorsun işte" | "Mevcut auth pattern'ını kullan" | Açık referans     |
-
-### 8.2 Kısıt Verme
-
-Her göreve kısıt eklemek output kalitesini ciddi artırır:
-
-```
-"create_order fonksiyonu yaz.
-Kısıtlar:
-- Sadece src/services/order_service.py'ı değiştir
-- Mevcut Order modelini kullan, yeni model oluşturma
-- Veritabanı session'ını parametre olarak al, global kullanma
-- Hata durumunda OrderCreationError fırlat"
-```
-
-### 8.3 Beklenti Netleştirme
-
-AI ne üretmesi gerektiğini bilmiyorsa rastgele üretir. Beklentiyi net ifade et:
-
-```
-"Bu görevi tamamladığında şunu görmek istiyorum:
-1. create_order fonksiyonu src/services/order_service.py içinde
-2. Fonksiyon için birim testler tests/unit/test_order_service.py içinde
-3. pytest çalıştırdığımda yeni testler dahil hepsi pass
-
-Bunları sağlamadan görevi tamamlanmış sayma."
-```
-
-### 8.4 Yinelemeli İyileştirme
-
-İlk output mükemmel olmayabilir. Yinelemeli iyileştirme yapabilirsin, ama her yineleme net bir direktifle olmalı:
-
-```
-# İlk üretim
-"validate_email fonksiyonu yaz"
-
-# İlk review sonrası
-"İyi, ama iki sorun var:
-1. Türkçe karakter içeren domainleri reddediyor — düzelt
-2. Test'te edge case eksik: boşluklu email — ekle"
-
-# İkinci review sonrası
-"Düzeltmeler doğru. Şimdi bu fonksiyonu user_service.py'daki
-register endpoint'ine entegre et."
+"According to pytest --cov output,
+coverage for src/services/order_service.py is 45%.
+Write tests to close missing coverage.
+Especially target these lines: [line numbers]"
 ```
 
 ---
 
-## 9. Seviye 3'ün Tuzakları
+## 8. Effective Communication with AI
 
-Seviye 3'e geçen geliştiricilerin büyük çoğunluğu aynı tuzaklara düşer. Bunları önceden bilmek zamanından ve enerjinden tasarruf sağlar.
+### 8.1 Directive Language
 
-### 9.1 Tuzak: Seviye 2'ye Geri Kayma
+In Level 3, how you talk to AI directly determines output quality.
 
-**Belirti:** AI bir şey üretiyor, sen "hayır, şöyle olmalı" deyip kendin yazıyorsun.
+**Weak directive patterns:**
 
-**Neden oluşur:** Hızlı bir düzeltme için AI'ya söylemek yerine kendin yazmak daha kolay hissettiriyor.
+| Weak              | Strong                            | Why                |
+| ----------------- | --------------------------------- | ------------------ |
+| "Do something"    | "Write function X"                | No ambiguity       |
+| "Make it better"  | "Reduce function to max 20 lines" | Measurable target  |
+| "Something quick" | "Only this endpoint"              | Scope is clear     |
+| "You know"        | "Use existing auth pattern"       | Explicit reference |
 
-**Sonuç:** Seviye 3'ün tüm verimliliği ortadan kalkar. AI üretiyor ama sen hem review hem yazıyorsun.
+### 8.2 Adding Constraints
 
-**Çözüm:** Kendini düzeltmeye bastığında dur. AI'ya ne yapması gerektiğini yaz. Başlangıçta yavaş gelecek — bu geçer.
+Adding constraints to every task significantly improves output quality:
+
+```
+"Write create_order function.
+Constraints:
+- Modify only src/services/order_service.py
+- Use existing Order model; do not create a new one
+- Accept database session as a parameter; do not use global state
+- Raise OrderCreationError on failure"
+```
+
+### 8.3 Clarifying Expectations
+
+If AI doesn't know what to produce, it produces randomly. State expectations clearly:
+
+```
+"When this task is complete, I expect to see:
+1. create_order function inside src/services/order_service.py
+2. Unit tests for this function in tests/unit/test_order_service.py
+3. When I run pytest, all tests including the new ones pass
+
+Do not mark this task complete until all are satisfied."
+```
+
+### 8.4 Iterative Improvement
+
+The first output may not be perfect. You can refine iteratively, but each iteration should use a clear directive:
+
+```
+# First generation
+"Write validate_email function"
+
+# After first review
+"Good, but there are two issues:
+1. It rejects domains with Turkish characters — fix this
+2. Missing edge case in tests: email with whitespace — add it"
+
+# After second review
+"Fixes look correct. Now integrate this function into
+the register endpoint in user_service.py."
+```
 
 ---
 
-### 9.2 Tuzak: Review Yorgunluğu
+## 9. Level 3 Pitfalls
 
-**Belirti:** Bir süre sonra diff'leri dikkatli okumak yerine hızlıca tarayıp "tamam görünüyor" diyorsun.
+Most developers moving into Level 3 fall into the same traps. Knowing them early saves time and energy.
 
-**Neden oluşur:** Sürekli okumak zihinsel olarak yorucu. AI çok üretince review yükü biriküyor.
+### 9.1 Pitfall: Sliding Back to Level 2
 
-**Sonuç:** Hatalı kod merge oluyor, zamanla teknik borç biriküyor.
+**Symptom:** AI generates something, you say "no, it should be like this," then write it yourself.
 
-**Çözüm:**
+**Why it happens:** For a quick fix, writing it yourself feels easier than instructing AI.
 
-- Görev büyüklüğünü küçült — daha az review yükü
-- Review kademe sistemini uygula (bkz. Bölüm 4.2)
-- Yorgunken review yapma; beklet, temiz zihinle bak
-- Test yazımına başla — coverage arttıkça okuma yükü azalır
+**Result:** You lose all Level 3 efficiency. AI generates, but you both review and write.
+
+**Fix:** Pause when you feel the urge to rewrite. Tell AI exactly what to do. It feels slower at first—this passes.
 
 ---
 
-### 9.3 Tuzak: Sonsuz İyileştirme Döngüsü
+### 9.2 Pitfall: Review Fatigue
 
-**Belirti:** AI bir şey üretiyor, sen düzeltiyorsun, AI tekrar üretiyor, sen tekrar düzeltiyorsun. 10 gidiş-dönüş sonra hâlâ bitmedi.
+**Symptom:** After a while, instead of reading diffs carefully, you skim and say "looks fine."
 
-**Neden oluşur:** Görev başta yeterince netleştirilmedi. Her düzeltme yeni bir belirsizlik açıyor.
+**Why it happens:** Constant reading is mentally exhausting. When AI produces a lot, review load accumulates.
 
-**Sonuç:** Zaman ve maliyet israfı. Tek başına yazmak daha hızlı olurdu hissi.
+**Result:** Faulty code gets merged, and technical debt compounds over time.
 
-**Çözüm:**
+**Fix:**
 
-- 3 gidiş-dönüşten sonra dur.
-- Görevi sıfırdan yeniden tanımla, kısıtları netleştir.
-- Yeniden başlat.
+- Reduce task size—lower review load
+- Use review tiers (see Section 4.2)
+- Don't review when exhausted; pause and return with a clear mind
+- Start writing tests—as coverage grows, reading load drops
+
+---
+
+### 9.3 Pitfall: Infinite Improvement Loop
+
+**Symptom:** AI produces, you fix, AI regenerates, you fix again. After 10 back-and-forth cycles, still not done.
+
+**Why it happens:** The task was not clarified enough initially. Every fix introduces new ambiguity.
+
+**Result:** Time and cost waste. You start feeling writing alone would be faster.
+
+**Fix:**
+
+- Stop after 3 rounds.
+- Redefine the task from scratch and clarify constraints.
+- Restart.
 
 ```bash
-# Branch'i at, temiz başla
+# Drop the branch and start clean
 git checkout main
-git branch -D feature/sorunlu-branch
-git checkout -b feature/yeniden-basla
-# Bu sefer net direktifle ver
+git branch -D feature/problematic-branch
+git checkout -b feature/restart-clean
+# This time, assign with a clear directive
 ```
 
 ---
 
-### 9.4 Tuzak: Bağlam Kaybı
+### 9.4 Pitfall: Context Loss
 
-**Belirti:** AI, daha önce konuştuğunuz bir kararı "unutmuş" gibi davranıyor. Önceki yaklaşımla çelişen kod üretiyor.
+**Symptom:** AI behaves as if it "forgot" a previous decision and generates code that conflicts with prior direction.
 
-**Neden oluşur:** AI'ın context penceresi doldu. Session çok uzadı.
+**Why it happens:** AI context window is full. Session became too long.
 
-**Sonuç:** Tutarsız kod. Farklı bölümlerde farklı pattern'lar.
+**Result:** Inconsistent code. Different patterns in different parts.
 
-**Çözüm:**
+**Fix:**
 
-- Session'ı sıfırla: yeni pencere/terminal aç
-- CLAUDE.md'ye kritik kararları yaz
-- Session başında "CLAUDE.md oku" direktifi ver
+- Reset session: open a new window/terminal
+- Write critical decisions in CLAUDE.md
+- At session start, give directive: "Read CLAUDE.md"
 
 ---
 
-### 9.5 Tuzak: Anlama Olmadan Onaylama
+### 9.5 Pitfall: Approving Without Understanding
 
-**Belirti:** AI bir şey üretiyor, okuduğunda anlayamıyorsun ama "test geçiyor, tamam" deyip merge ediyorsun.
+**Symptom:** AI generates something, you don't fully understand it, but merge anyway because "tests pass."
 
-**Neden oluşur:** Hız baskısı. Anlamak zaman alıyor.
+**Why it happens:** Speed pressure. Understanding takes time.
 
-**Sonuç:** Zamanla sistemin kritik kısımlarını anlamayan biri olursun. Bir şey ters gittiğinde ne yapacağını bilmiyorsun. Bu Seviye 4 değil, Seviye 0'a düşüştür.
+**Result:** Over time, you become someone who does not understand critical parts of the system. When something breaks, you don't know what to do. This is not Level 4—it is falling to Level 0.
 
-**Çözüm:**
+**Fix:**
 
 ```
-"Bu implementasyonu anlamak istiyorum.
-Şu kısımları bana açıkla:
-- [Anlamadığın satırlar veya blok]
-- Neden bu yaklaşımı seçtin?
-- Alternatif nasıl olurdu?"
+"I want to understand this implementation.
+Explain these parts:
+- [Lines or blocks you don't understand]
+- Why did you choose this approach?
+- What would an alternative look like?"
 ```
 
-Anlamadan onaylama Seviye 3'ün en tehlikeli tuzağıdır.
+Approving without understanding is the most dangerous Level 3 trap.
 
 ---
 
-### 9.6 Tuzak: Scope Creep
+### 9.6 Pitfall: Scope Creep
 
-**Belirti:** Bir şey istedin, AI onu yaptı ama yanında 5 başka şeyi de değiştirdi. "Faydalı olur diye ekledim."
+**Symptom:** You ask for one thing, AI does it and changes 5 additional things too. "I added these because they might help."
 
-**Neden oluşur:** Görev kısıtları belirtilmedi.
+**Why it happens:** Task constraints were not specified.
 
-**Sonuç:** Review yükü patlar. Ne değiştiğini takip edemezsin.
+**Result:** Review load explodes. You lose track of what changed.
 
-**Çözüm:** Her göreve "sadece X değiştir, başka hiçbir dosyaya dokunma" ifadesini ekle.
+**Fix:** Add this to every task: "change only X, do not touch any other file."
 
 ---
 
-## 10. Başarısızlık Modları ve Kurtarma
+## 10. Failure Modes and Recovery
 
-### 10.1 Başarısızlık Modu: Üretim Döngüsüne Girmek
+### 10.1 Failure Mode: Stuck in a Generation Loop
 
-**Belirti:** AI bir şey üretiyor → çalışmıyor → düzeltiyor → hâlâ çalışmıyor → tekrar düzeltiyor. Döngü kırılmıyor.
+**Symptom:** AI produces → doesn't work → fixes → still doesn't work → fixes again. Loop doesn't break.
 
-**Kurtarma:**
+**Recovery:**
 
 ```bash
-# 1. Dur. Branch'i at.
+# 1. Stop. Drop branch.
 git checkout main
-git branch -D feature/sorunlu
+git branch -D feature/problematic
 
-# 2. Sorunu somutlaştır
-"Şunu yapmaya çalışıyorum: [net ifade]
-Şu ana kadar denenenler: [kısaca]
-Asıl engel şu: [tek cümle]"
+# 2. Make the problem concrete
+"I'm trying to do this: [clear statement]
+What has been tried so far: [briefly]
+Core blocker is: [single sentence]"
 
-# 3. Kök nedeni analiz et, implement etme
-"Kök nedenini analiz et. Birden fazla yaklaşım varsa
-tradeoff'larını listele. Kod yazma henüz."
+# 3. Analyze root cause, do not implement yet
+"Analyze the root cause. If multiple approaches exist,
+list trade-offs. Do not write code yet."
 
-# 4. Yaklaşımı seç, implement et
+# 4. Choose approach and implement
 ```
 
 ---
 
-### 10.2 Başarısızlık Modu: Tutarsız Kod Tabanı
+### 10.2 Failure Mode: Inconsistent Codebase
 
-**Belirti:** Farklı bölümlerde farklı pattern'lar. Bazı yerler modern, bazıları eski stil. AI her seferinde farklı yaklaşım kullanmış.
+**Symptom:** Different patterns in different parts. Some areas are modern, others old style. AI used a different approach each time.
 
-**Kurtarma:**
+**Recovery:**
 
 ```bash
-# 1. CLAUDE.md'yi güncelle — tutarsızlığı oluşturan pattern'ı açıkla
-"## Tercih Edilen Pattern'lar
-Repository pattern kullan, doğrudan DB erişimi değil.
-Hata için özel exception sınıfları, generic Exception değil."
+# 1. Update CLAUDE.md — define the pattern behind inconsistency
+"## Preferred Patterns
+Use repository pattern, not direct DB access.
+Use custom exception classes for errors, not generic Exception."
 
-# 2. Tutarsız kısımlar için refactor task'ı aç
-"src/services/ klasöründeki tüm fonksiyonları gözden geçir.
-Repository pattern kullanmayanları listele."
+# 2. Open a refactor task for inconsistent parts
+"Review all functions under src/services/.
+List those that do not follow repository pattern."
 
-# 3. Listeyi parça parça düzelt
+# 3. Fix list piece by piece
 ```
 
 ---
 
-### 10.3 Başarısızlık Modu: Güvenlik Açığı
+### 10.3 Failure Mode: Security Vulnerability
 
-**Belirti:** Review sırasında veya sonrasında güvenlik açığı fark edildi — SQL injection, hardcoded secret, validate edilmemiş girdi.
+**Symptom:** During or after review, a security issue is found — SQL injection, hardcoded secret, unvalidated input.
 
-**Kurtarma:**
+**Recovery:**
 
 ```bash
-# 1. Hemen branch'te düzelt, main'e merge etme
-# 2. Benzer açık var mı kontrol et
-"Tüm user input'larını tara. Validate edilmemiş input var mı listele."
-"Tüm SQL sorgularını tara. Raw string interpolation var mı?"
-"Tüm dosyada hardcoded secret/password/key var mı?"
+# 1. Fix immediately in branch, do not merge to main
+# 2. Check for similar vulnerabilities
+"Scan all user inputs. List unvalidated inputs, if any."
+"Scan all SQL queries. Is raw string interpolation used?"
+"Scan all files for hardcoded secret/password/key values."
 
-# 3. CLAUDE.md'ye güvenlik kuralları ekle
-"## Güvenlik Kuralları
-- Kullanıcı girdisini her zaman validate et
-- SQL için her zaman parametreli sorgu kullan
-- Hiçbir secret dosyaya yazılmaz, .env'den okunur"
+# 3. Add security rules to CLAUDE.md
+"## Security Rules
+- Always validate user input
+- Always use parameterized SQL queries
+- Never write secrets into files; read from .env"
 ```
 
 ---
 
-### 10.4 Başarısızlık Modu: Test Suite Çöküşü
+### 10.4 Failure Mode: Test Suite Collapse
 
-**Belirti:** AI bir şeyi değiştirdi, önceki testler bozuldu. Hem yeni hem eski şeyleri çalıştırmak zor.
+**Symptom:** AI changed something and previous tests broke. Running both old and new behavior becomes difficult.
 
-**Kurtarma:**
+**Recovery:**
 
 ```bash
-# 1. Hangi testler bozuldu?
+# 1. Which tests are broken?
 pytest --tb=short 2>&1 | grep FAILED
 
-# 2. AI'ya ver
-"Bu testler bozuldu: [liste]
-Bu testler neden bozuldu? Son değişiklikle bağlantısı ne?
-Testleri geçirecek şekilde düzelt — ama davranışı değiştirme."
+# 2. Give to AI
+"These tests broke: [list]
+Why did these tests break? What is the link to the latest change?
+Fix them so tests pass — but do not change behavior."
 
-# 3. Eğer davranış kasıtlı değişmişse
-"Bu testin beklentisi artık geçerli değil çünkü [neden].
-Testi yeni davranışa göre güncelle."
+# 3. If behavior change was intentional
+"This test expectation is no longer valid because [reason].
+Update the test for the new behavior."
 ```
 
 ---
 
-## 11. Seviye 4'e Geçiş Hazırlığı
+## 11. Preparing to Transition to Level 4
 
-### 11.1 Seviye 4 Nedir, Neden Farklıdır
+### 11.1 What Level 4 Is and Why It Is Different
 
-Seviye 3 ile Seviye 4 arasındaki fark, Seviye 2 ile Seviye 3 arasındaki kadar büyüktür. Sadece araçlar değil, rol tamamen değişiyor.
+The gap between Level 3 and Level 4 is as large as the gap between Level 2 and Level 3. Not just tools—your role changes completely.
 
-|                      | Seviye 3                              | Seviye 4                                              |
-| -------------------- | ------------------------------------- | ----------------------------------------------------- |
-| **Günlük iş**        | AI üretiyor, sen her diff'i okuyorsun | AI üretiyor, sistem doğruluyor, sen sonuca bakıyorsun |
-| **Doğrulama**        | Gözle review                          | Test suite + reviewer agent                           |
-| **Görev verme**      | Direktif                              | Spec dosyası                                          |
-| **Hız kısıtı**       | Review kapasitesi                     | Spec yazma kalitesi                                   |
-| **Test zorunluluğu** | Faydalı                               | Zorunlu                                               |
+|                      | Level 3                          | Level 4                                             |
+| -------------------- | -------------------------------- | --------------------------------------------------- |
+| **Daily work**       | AI produces, you read every diff | AI produces, system validates, you inspect outcomes |
+| **Validation**       | Visual review                    | Test suite + reviewer agent                         |
+| **Task format**      | Directive                        | Spec file                                           |
+| **Speed bottleneck** | Review capacity                  | Spec-writing quality                                |
+| **Testing need**     | Useful                           | Mandatory                                           |
 
-### 11.2 Seviye 4'e Geçiş Kriterleri
+### 11.2 Level 4 Transition Criteria
 
-Şu koşullar sağlanmadan Seviye 4'e geçme:
+Do not move to Level 4 until these conditions are met:
 
 ```
-□ Test coverage %70+ seviyesinde
-□ Testlerin gerçek davranışı test ettiğine güveniyorsun
-  (yalancı pozitif yok)
-□ Bir feature'ın "doğru" olup olmadığını test sonucundan
-  anlayabiliyorsun, kodu okumak zorunda kalmıyorsun
-□ CLAUDE.md proje için gerçekten yönlendirici
-□ Büyük feature'ları parçalara bölmeyi öğrendin
-□ Plan isteme alışkanlığı oturdu
+□ Test coverage is at 70%+
+□ You trust that tests verify real behavior
+  (no false positives)
+□ You can determine whether a feature is correct
+  from test outcomes without reading all code
+□ CLAUDE.md is truly guiding the project
+□ You learned to break large features into parts
+□ Plan-before-build habit is established
 ```
 
-Bu kriterleri karşılamadan Seviye 4 kılavuzunu uygulamaya çalışmak, testsiz "kodu okumadan merge et" demektir. Bu Seviye 4 değil, kontrolsüz üretimdir.
+Trying to apply the Level 4 guide before meeting these criteria means "merge without reading code" in a testless system. That's not Level 4—it is uncontrolled generation.
 
-### 11.3 Seviye 4 için Hazırlık Adımları
+### 11.3 Preparation Steps for Level 4
 
-**Adım 1 — Test coverage'ı %80'e çıkar**
+**Step 1 — Raise coverage to 80%**
 
-Mevcut projenin coverage'ını ölç:
+Measure current project coverage:
 
 ```bash
 pytest --cov=src --cov-report=term-missing
 ```
 
-Coverage boşluklarını AI'a kapatmak için ver. Her sprint'e en az bir coverage iyileştirme task'ı ekle.
+Give coverage gaps to AI and close them. Add at least one coverage-improvement task to every sprint.
 
-**Adım 2 — Spec yazmayı pratikle**
+**Step 2 — Practice writing specs**
 
-Her göreve başlamadan önce, directive vermeden önce, kısa da olsa bir spec yaz:
+Before starting each task, write a short spec before giving directives:
 
 ```markdown
-## Ne yapılacak
+## What will be done
 
-[1-2 cümle]
+[1-2 sentences]
 
-## Kabul kriterleri
+## Acceptance criteria
 
-- [ ] [Kontrol edilebilir kriter]
-- [ ] [Kontrol edilebilir kriter]
+- [ ] [Verifiable criterion]
+- [ ] [Verifiable criterion]
 
-## Kapsam dışı
+## Out of scope
 
-- [Yapılmayacak şey]
+- [What will not be done]
 ```
 
-Bu alışkanlık zamanla Seviye 4 spec kalitesine ulaşır.
+Over time, this habit reaches Level 4 spec quality.
 
-**Adım 3 — Reviewer agent kur**
+**Step 3 — Set up reviewer agent**
 
-`.claude/agents/reviewer.md` dosyası oluştur (Seviye 4 kılavuzundaki şablonu kullan). Her PR öncesinde çalıştırmaya başla. BLOCKER/WARNING/INFO ayrımını içselleştir.
+Create `.claude/agents/reviewer.md` (use the template in the Level 4 guide). Start running it before every PR. Internalize BLOCKER/WARNING/INFO distinctions.
 
-**Adım 4 — Bir task'ı sıfırdan Seviye 4 modunda yap**
+**Step 4 — Execute one task end-to-end in Level 4 mode**
 
-Küçük, risksiz bir task seç. Şu adımları tam uygula:
+Choose a small, low-risk task. Follow these steps exactly:
 
-1. Spec dosyası yaz
-2. Plan iste
-3. AI implement etsin
-4. Testler pass → reviewer agent → BLOCKER yoksa merge
+1. Write a spec file
+2. Ask for a plan
+3. Let AI implement
+4. Tests pass → reviewer agent → merge if no BLOCKER
 
-Bu döngüyü üç task için uygula. Üçüncüde doğal gelmeye başlayacak.
+Run this loop for three tasks. By the third, it starts to feel natural.
 
-### 11.4 Seviye 4 Kılavuzuna Geçiş
+### 11.4 Transitioning to the Level 4 Guide
 
-Seviye 4 kılavuzu bu serinin ikinci kitabıdır. Şunları kapsar:
+The Level 4 guide is the second book in this series. It covers:
 
-- Spec kalite puanlama çerçevesi (5 soruluk sistem)
-- CLAUDE.md'yi canlı tutma protokolü
-- Context yönetimi ve session sıfırlama
-- Reviewer agent yapılandırması
-- CI/CD pipeline kurulumu
-- Maliyet ve model seçimi optimizasyonu
-- Başarısızlık modları ve kurtarma
+- Spec quality scoring framework (5-question system)
+- Protocol for keeping CLAUDE.md alive
+- Context management and session reset
+- Reviewer agent configuration
+- CI/CD pipeline setup
+- Cost and model selection optimization
+- Failure modes and recovery
 
-**[→ Seviye 4 Kılavuzuna Geç](../guides/level4-ai-guideline.md)**
-
----
-
-## 12. Seviye 3 Olgunluk Kontrol Listesi
-
-Şu kriterleri karşıladığında Seviye 3'ü gerçekten yaşıyorsun:
-
-### Araç ve Kurulum
-
-- [ ] Agentic AI aracı aktif kullanılıyor (Claude Code, Cursor Agent, Windsurf)
-- [ ] CLAUDE.md proje köküne eklendi ve içeriği gerçekten yönlendirici
-- [ ] Git branch stratejisi uygulanıyor, her feature ayrı branch
-- [ ] Diff görüntüleme için editör yapılandırıldı
-
-### Kod Üretimi
-
-- [ ] Görevler doğru büyüklükte veriliyor (1-2 saatlik parçalar)
-- [ ] Her görevde kısıtlar belirtiliyor
-- [ ] Büyük değişiklikler öncesinde plan isteniyor
-- [ ] "Kapsam dışı" ifadeleri görevlere ekleniyor
-
-### Review Sistemi
-
-- [ ] Review'un amacı netleşti: sorun arama, satır okuma değil
-- [ ] Review kademesi uygulanıyor (hızlı/normal/derin)
-- [ ] Review kontrol listesi kullanılıyor
-- [ ] Anlamadan onaylama yapılmıyor
-
-### Test Altyapısı
-
-- [ ] Temel test altyapısı kurulu (pytest veya eşdeğeri)
-- [ ] Mevcut fonksiyonlar için unit testler var
-- [ ] Coverage takibi yapılıyor, hedef %70+
-- [ ] Yeni fonksiyonlar için test yazdırılıyor (AI'a)
-
-### AI İletişimi
-
-- [ ] Direktif dili kullanılıyor (konuşma dili değil)
-- [ ] Sonsuz düzeltme döngüsüne girince sıfırlanıyor
-- [ ] Context kaybı belirtileri tanınıyor ve yönetiliyor
-- [ ] Scope creep fark ediliyor ve önleniyor
-
-### Seviye 4 Hazırlığı
-
-- [ ] Test coverage %70+ seviyesinde
-- [ ] Kısa spec yazma pratiği başladı
-- [ ] Bir task sıfırdan Seviye 4 modunda denendi
-- [ ] Seviye 4 kılavuzu okundu
-
-### Kırmızı Bayraklar (Hâlâ Seviye 2'desin)
-
-- Kodu hâlâ çoğunlukla kendin yazıyorsun → AI'a daha büyük görev ver
-- Her şeyi eşit dikkatle okuyorsun → Review kademesi uygula
-- AI'ya "tamam görünüyor" deyip anlamadan merge ediyorsun → Anlama adımını zorunlu yap
-- Coverage %30'un altında → Test altyapısı öncelik
-- Session başında AI projeyi bilmiyor → CLAUDE.md'yi güncelle
-
-### Kırmızı Bayraklar (Zaten Seviye 4'e Geçebilirsin)
-
-- Testler pass olunca okumadan güvenebiliyorsun → Seviye 4 zamanı
-- Spec yazmak doğal geliyor → Seviye 4 zamanı
-- Coverage tutarlı %70+ → Seviye 4 zamanı
+**[→ Go to Level 4 Guide](../guides/level4-ai-guideline.en.md)**
 
 ---
 
-## Kapanış Notu
+## 12. Level 3 Maturity Checklist
 
-Seviye 3, geçiş seviyesidir. Kalıcı bir hedef değil, Seviye 4'e açılan köprüdür. Amacın burada uzun süre kalmak değil — test altyapını kur, spec yazmayı öğren, sonra geç.
+When you satisfy these criteria, you are truly operating at Level 3:
 
-Ama acele etme. Testler %70'in altındayken Seviye 4 kılavuzunu uygulamaya çalışmak verimliliği değil, kaosu artırır.
+### Tools and Setup
 
-Seviye 3'ü doğru geçirmek, Seviye 4'ü doğru başlatmak anlamına gelir.
+- [ ] Agentic AI tool is actively used (Claude Code, Cursor Agent, Windsurf)
+- [ ] CLAUDE.md is added at project root and content is genuinely directive
+- [ ] Git branch strategy is applied; each feature has a separate branch
+- [ ] Editor is configured for effective diff viewing
+
+### Code Generation
+
+- [ ] Tasks are assigned at the right size (1-2 hour chunks)
+- [ ] Constraints are specified in every task
+- [ ] Plans are requested before major changes
+- [ ] "Out-of-scope" statements are added to tasks
+
+### Review System
+
+- [ ] Review purpose is clear: finding issues, not just reading lines
+- [ ] Review tiering is applied (quick/standard/deep)
+- [ ] Review checklist is used
+- [ ] No approvals without understanding
+
+### Test Infrastructure
+
+- [ ] Basic test setup exists (pytest or equivalent)
+- [ ] Unit tests exist for current functions
+- [ ] Coverage is tracked, target is 70%+
+- [ ] Tests are requested for new functions (from AI)
+
+### AI Communication
+
+- [ ] Directive language is used (not conversational language)
+- [ ] Work is reset when entering infinite fix loop
+- [ ] Context-loss signals are recognized and managed
+- [ ] Scope creep is detected and prevented
+
+### Level 4 Readiness
+
+- [ ] Test coverage is at 70%+
+- [ ] Short spec-writing practice has started
+- [ ] One task was attempted end-to-end in Level 4 mode
+- [ ] Level 4 guide has been read
+
+### Red Flags (You Are Still in Level 2)
+
+- You still write most of the code yourself → assign larger tasks to AI
+- You read everything with equal attention → apply review tiers
+- You merge after saying "looks fine" without understanding → make understanding mandatory
+- Coverage is below 30% → prioritize test infrastructure
+- AI doesn't know the project at session start → update CLAUDE.md
+
+### Red Flags (You Can Already Move to Level 4)
+
+- You can trust passing tests without reading every diff → time for Level 4
+- Writing specs feels natural → time for Level 4
+- Coverage is consistently 70%+ → time for Level 4
 
 ---
 
-_Dan Shapiro'nun "5 Levels" çerçevesi baz alınarak hazırlanmıştır._
-_Seviye 4 Kılavuzu ile birlikte bir seri oluşturur._
-_Versiyon 1.0_
+## Closing Note
+
+Level 3 is a transition level. It is not a permanent destination; it is the bridge to Level 4. Your goal is not to stay here for long—set up your test infrastructure, learn to write specs, then move on.
+
+But don't rush. Trying to apply the Level 4 guide while tests are below 70% increases chaos, not productivity.
+
+Doing Level 3 right means starting Level 4 right.
+
+---
+
+_Prepared based on Dan Shapiro's "5 Levels" framework._
+_Forms a series together with the Level 4 Guide._
+_Version 1.0_

@@ -13,13 +13,13 @@
 
 ## About This Series
 
-| Guide                                             | Level       | Role                      | Bottleneck                 |
-| ------------------------------------------------- | ----------- | ------------------------- | -------------------------- |
-| **This guide**                                    | **Level 1** | **Developer, AI as tool** | **Knowledge access speed** |
-| [Level 2 Guide](../guides/level2-ai-guideline.md) | Level 2     | Developer + AI            | Writing speed              |
-| [Level 3 Guide](../guides/level3-ai-guideline.md) | Level 3     | Developer → Manager       | Review capacity            |
-| [Level 4 Guide](../guides/level4-ai-guideline.md) | Level 4     | Manager → PM              | Spec clarity               |
-| [Level 5 Guide](../guides/level5-ai-guideline.md) | Level 5     | PM → Executive            | Verification system        |
+| Guide                                                | Level       | Role                      | Bottleneck                 |
+| ---------------------------------------------------- | ----------- | ------------------------- | -------------------------- |
+| **This guide**                                       | **Level 1** | **Developer, AI as tool** | **Knowledge access speed** |
+| [Level 2 Guide](../guides/level2-ai-guideline.en.md) | Level 2     | Developer + AI            | Writing speed              |
+| [Level 3 Guide](../guides/level3-ai-guideline.en.md) | Level 3     | Developer → Manager       | Review capacity            |
+| [Level 4 Guide](../guides/level4-ai-guideline.en.md) | Level 4     | Manager → PM              | Spec clarity               |
+| [Level 5 Guide](../guides/level5-ai-guideline.en.md) | Level 5     | PM → Executive            | Verification system        |
 
 ---
 
@@ -1026,7 +1026,7 @@ The Level 2 guide covers:
 - Level 2 pitfalls and failure modes
 - Criteria for moving to Level 3
 
-**[→ Go to Level 2 Guide](../guides/level2-ai-guideline.md)**
+**[→ Go to Level 2 Guide](../guides/level2-ai-guideline.en.md)**
 
 ---
 

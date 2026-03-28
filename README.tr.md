@@ -37,10 +37,10 @@ Her seviye kategorik bir değişimdir — bir öncekinin daha hızlı versiyonu 
 | Kılavuz                                                                     | Seviye    | Durum    |
 | --------------------------------------------------------------------------- | --------- | -------- |
 | [Seviye 1 — Spicy Autocomplete](guides/level1-ai-guideline.tr.md)           | Başlangıç | ✅ Hazır |
-| [Seviye 2 — Junior Geliştirici Ortaklığı](guides/level2-ai-guideline.md)    | Orta      | ✅ Hazır |
-| [Seviye 3 — AI Geliştiricisini Yönetmek](guides/level3-ai-guideline.md)     | İleri     | ✅ Hazır |
-| [Seviye 4 — PM Modu: Spec Odaklı Geliştirme](guides/level4-ai-guideline.md) | Uzman     | ✅ Hazır |
-| [Seviye 5 — Dark Factory](guides/level5-ai-guideline.md)                    | Sınır     | ✅ Hazır |
+| [Seviye 2 — Junior Geliştirici Ortaklığı](guides/level2-ai-guideline.tr.md) | Orta      | ✅ Hazır |
+| [Seviye 3 — AI Geliştiricisini Yönetmek](guides/level3-ai-guideline.tr.md)  | İleri     | ✅ Hazır |
+| [Seviye 4 — PM Modu: Spec Odaklı Geliştirme](guides/level4-ai-guideline.tr.md) | Uzman  | ✅ Hazır |
+| [Seviye 5 — Dark Factory](guides/level5-ai-guideline.tr.md)                 | Sınır     | ✅ Hazır |
 
 ### Nerede Duruyorsun?
 
@@ -75,10 +75,15 @@ Serideki her kılavuz aynı yapıyı takip eder:
 ai-dev-levels/
 ├── guides/
 │   ├── level1-ai-guideline.md
+│   ├── level1-ai-guideline.tr.md
 │   ├── level2-ai-guideline.md
+│   ├── level2-ai-guideline.tr.md
 │   ├── level3-ai-guideline.md
+│   ├── level3-ai-guideline.tr.md
 │   ├── level4-ai-guideline.md
-│   └── level5-ai-guideline.md
+│   ├── level4-ai-guideline.tr.md
+│   ├── level5-ai-guideline.md
+│   └── level5-ai-guideline.tr.md
 ├── README.md          ← İngilizce
 └── README.tr.md       ← Türkçe
 ```

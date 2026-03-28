@@ -1,144 +1,144 @@
-# Seviye 4 AI Destekli Geliştirme Kılavuzu
+# Level 4 AI-Assisted Development Guide
 
-### Sıfırdan Production-Ready Bir Projeyi AI ile İnşa Etmek
+### Building a Production-Ready Project from Scratch with AI
 
-> **Bu kılavuzun amacı:** Dan Shapiro'nun çerçevesindeki Seviye 4'ü operasyonel hale getirmek.
-> Seviye 4'te sen kodu yazmıyorsun — neyin var olması gerektiğini tanımlıyorsun.
-> AI implement ediyor, sistem doğruluyor, sen sadece sonuca bakıyorsun.
-
----
-
-## İçindekiler
-
-1. [Zihin Modu: Seviye 4 Nasıl Düşünür](#1-zihin-modu)
-2. [Proje Kurulumu](#2-proje-kurulumu)
-3. [CLAUDE.md ve Claude Code Yapılandırması](#3-claudemd-ve-claude-code-yapılandırması)
-4. [Test Altyapısı: Güvenilir Yargıç Sistemi](#4-test-altyapısı)
-5. [Task / Spec Yazma Rehberi](#5-task--spec-yazma-rehberi)
-6. [Spec Kalite Değerlendirmesi](#6-spec-kalite-değerlendirmesi)
-7. [Günlük Çalışma Ritmi ve Workflow](#7-günlük-çalışma-ritmi-ve-workflow)
-8. [Code Review ve Doğrulama Sistemi](#8-code-review-ve-doğrulama-sistemi)
-9. [CI/CD ve Otomasyon](#9-cicd-ve-otomasyon)
-10. [Context Yönetimi](#10-context-yönetimi)
-11. [Başarısızlık Modları ve Kurtarma](#11-başarısızlık-modları-ve-kurtarma)
-12. [Maliyet ve Hız Dengesi](#12-maliyet-ve-hız-dengesi)
-13. [Seviye 4 Olgunluk Kontrol Listesi](#13-seviye-4-olgunluk-kontrol-listesi)
+> **Purpose of this guide:** To operationalize Level 4 in Dan Shapiro's framework.
+> At Level 4, you don't write the code—you define what should exist.
+> AI implements, the system verifies, and you only evaluate the outcome.
 
 ---
 
-## 1. Zihin Modu
+## Table of Contents
 
-Seviye 4'e geçiş teknik değil, zihinsel bir dönüşümdür. Önce bunu içselleştirmeden araçlar işe yaramaz.
+1. [Mindset: How Level 4 Thinks](#1-mindset)
+2. [Project Setup](#2-project-setup)
+3. [CLAUDE.md and Claude Code Configuration](#3-claudemd-and-claude-code-configuration)
+4. [Test Infrastructure: Reliable Judge System](#4-test-infrastructure-reliable-judge-system)
+5. [Task / Spec Writing Guide](#5-task--spec-writing-guide)
+6. [Spec Quality Evaluation](#6-spec-quality-evaluation)
+7. [Daily Work Rhythm and Workflow](#7-daily-work-rhythm-and-workflow)
+8. [Code Review and Verification System](#8-code-review-and-verification-system)
+9. [CI/CD and Automation](#9-cicd-and-automation)
+10. [Context Management](#10-context-management)
+11. [Failure Modes and Recovery](#11-failure-modes-and-recovery)
+12. [Cost and Speed Balance](#12-cost-and-speed-balance)
+13. [Level 4 Maturity Checklist](#13-level-4-maturity-checklist)
 
-### Seviye 3 vs Seviye 4 Düşüncesi
+---
 
-| Soru                     | Seviye 3                  | Seviye 4                                |
-| ------------------------ | ------------------------- | --------------------------------------- |
-| "Bu doğru mu?"           | Kodu okuyarak kontrol et  | Testler pass mı?                        |
-| "Ne implement edeceğim?" | Kafanda canlandır, yaz    | Spec dosyasına yaz, AI'ya ver           |
-| "AI ne yaptı?"           | Her diff'i oku            | Anomali var mı?                         |
-| "Feature bitti mi?"      | "Sanırım tamam"           | Definition of Done karşılandı mı?       |
-| Sabah işe başlarken      | Editörü aç, yazmaya başla | Task dosyasını aç, öncelikleri güncelle |
-| AI yanlış yaptığında     | "AI beceriksiz"           | "Spec yeterince net değildi"            |
+## 1. Mindset
 
-### Temel İlke: Bottleneck'i Tanımla
+Moving to Level 4 is not a technical shift; it is a mental transformation. If you don't internalize this first, tools won't help.
 
-Seviye 3'te bottleneck **yazan insan**dır.
-Seviye 4'te bottleneck **spec'in netliği**dir.
+### Level 3 vs Level 4 Thinking
 
-Eğer AI yanlış bir şey ürettiyse, bunun tek anlamı vardır: spec yeterince net değildi.
-Hatayı AI'da değil, spec'te ara.
+| Question                 | Level 3                   | Level 4                                |
+| ------------------------ | ------------------------- | -------------------------------------- |
+| "Is this correct?"       | Verify by reading code    | Do the tests pass?                     |
+| "What will I implement?" | Imagine it, then write it | Write it in a spec file, give it to AI |
+| "What did AI do?"        | Read every diff           | Are there anomalies?                   |
+| "Is the feature done?"   | "I think it's done"       | Is Definition of Done satisfied?       |
+| When starting work       | Open editor, start coding | Open task file, update priorities      |
+| When AI is wrong         | "AI is incompetent"       | "The spec wasn't clear enough"         |
 
-### Seviye 4'ün Üç Ayağı
+### Core Principle: Define the Bottleneck
+
+At Level 3, the bottleneck is the **human writing**.
+At Level 4, the bottleneck is **spec clarity**.
+
+If AI produced the wrong thing, there is only one meaning: the spec was not clear enough.
+Look for the error in the spec, not in AI.
+
+### The Three Pillars of Level 4
 
 ```
 ┌─────────────────────────────────────────┐
-│          SEVIYE 4 DENKLEMİ              │
+│            LEVEL 4 EQUATION             │
 │                                         │
-│   Net Spec  +  Test Sistemi  =  Güven   │
+│   Clear Spec  +  Test System  =  Trust  │
 │                                         │
-│   Güven olmadan Seviye 4 mümkün değil.  │
-│   Kodu okumaya devam edersin.           │
+│   Level 4 is impossible without trust.  │
+│   Otherwise, you keep reading code.     │
 └─────────────────────────────────────────┘
 ```
 
 ---
 
-## 2. Proje Kurulumu
+## 2. Project Setup
 
-### 2.1 Dizin Yapısı
+### 2.1 Directory Structure
 
-Seviye 4 için dizin yapısı, AI'ın gezinebileceği şekilde organize edilmelidir. AI'ın "neyin nerede olduğunu" anlaması, iyi output'un temel koşuludur.
+For Level 4, the directory structure must be organized so AI can navigate it. AI understanding "what is where" is a prerequisite for good output.
 
 ```
-proje-koku/
-├── .claude/                    # Claude Code yapılandırması
-│   ├── agents/                 # Sub-agent tanımları
+project-root/
+├── .claude/                    # Claude Code configuration
+│   ├── agents/                 # Sub-agent definitions
 │   │   └── reviewer.md         # Code reviewer agent
-│   ├── commands/               # Slash komutları
-│   │   ├── ship.md             # Commit + PR hazırlama
-│   │   ├── task.md             # Yeni task oluşturma
-│   │   └── review.md           # Review tetikleyici
-│   └── skills/                 # Tekrar kullanılabilir talimatlar
-│       ├── testing.md          # Test yazma kuralları
-│       └── conventions.md      # Kod standartları
+│   ├── commands/               # Slash commands
+│   │   ├── ship.md             # Commit + PR preparation
+│   │   ├── task.md             # Create new task
+│   │   └── review.md           # Review trigger
+│   └── skills/                 # Reusable instructions
+│       ├── testing.md          # Test writing rules
+│       └── conventions.md      # Code standards
 │
 ├── docs/
-│   ├── architecture.md         # Sistem mimarisi (AI'ın okuyacağı)
+│   ├── architecture.md         # System architecture (for AI to read)
 │   ├── decisions/              # ADR - Architecture Decision Records
 │   │   └── 001-database.md
-│   └── api/                    # API dokümantasyonu
+│   └── api/                    # API documentation
 │
-├── tasks/                      # Tüm task/spec dosyaları
-│   ├── active/                 # Şu an yapılan
-│   ├── backlog/                # Sıradaki
-│   └── done/                   # Tamamlanan (referans için tut)
+├── tasks/                      # All task/spec files
+│   ├── active/                 # Currently in progress
+│   ├── backlog/                # Upcoming
+│   └── done/                   # Completed (keep for reference)
 │
 ├── tests/
 │   ├── unit/
 │   ├── integration/
 │   └── e2e/
 │
-├── src/                        # Uygulama kodu
-├── CLAUDE.md                   # Ana AI direktifi
+├── src/                        # Application code
+├── CLAUDE.md                   # Main AI directive
 └── README.md
 ```
 
-### 2.2 Git Stratejisi
+### 2.2 Git Strategy
 
-Seviye 4'te her feature bir branch'te yaşar. Bu, AI'ın güvenle çalışabilmesi için kritiktir.
+At Level 4, every feature lives in its own branch. This is critical for AI to work safely.
 
 ```bash
 # Branch naming convention
-feature/KISA-ACIKLAMA
-fix/BUG-KISA-ACIKLAMA
-chore/KISA-ACIKLAMA
+feature/SHORT-DESCRIPTION
+fix/BUG-SHORT-DESCRIPTION
+chore/SHORT-DESCRIPTION
 
-# Örnekler
-feature/kullanici-kayit-akisi
-fix/odeme-validasyon-hatasi
-chore/test-coverage-artir
+# Examples
+feature/user-registration-flow
+fix/payment-validation-error
+chore/increase-test-coverage
 ```
 
-**Branch kuralı:** `main` branch'e doğrudan push yapma. Her değişiklik bir branch üzerinden PR ile gelsin — AI da dahil.
+**Branch rule:** Do not push directly to `main`. Every change must come through a branch and PR—including AI-generated changes.
 
-### 2.3 Environment Yapılandırması
+### 2.3 Environment Configuration
 
-`.env.example` dosyasını her zaman güncel tut. AI yeni bir environment variable eklediğinde, bunu da güncellemesini spec'e yaz.
+Always keep `.env.example` up to date. If AI adds a new environment variable, explicitly include updating it in the spec.
 
 ```bash
-# .env.example — tüm variable'lar açıklamalı olmalı
+# .env.example — all variables should be documented
 DATABASE_URL=          # PostgreSQL connection string
-SECRET_KEY=            # JWT imzalama için, min 32 karakter
-DEBUG=false            # Production'da kesinlikle false
+SECRET_KEY=            # For JWT signing, minimum 32 characters
+DEBUG=false            # Must definitely be false in production
 LOG_LEVEL=info         # debug | info | warning | error
 ```
 
-### 2.4 Linting ve Formatting
+### 2.4 Linting and Formatting
 
-Projeyi başlatırken linting ve formatting kurallarını bir kez kur, sonra bir daha düşünme. AI bu kurallara otomatik uyacak.
+Set linting and formatting rules once when starting the project, then stop thinking about them. AI will automatically comply with these rules.
 
-**Python örneği:**
+**Python example:**
 
 ```toml
 # pyproject.toml
@@ -151,196 +151,196 @@ strict = true
 ignore_missing_imports = true
 ```
 
-**Evrensel kural:** CI'da lint hatası varsa merge olmaz. Bu kuralı baştan koy, sonra gevşetme.
+**Universal rule:** If there are lint errors in CI, the branch does not merge. Set this rule from day one and never loosen it.
 
 ---
 
-## 3. CLAUDE.md ve Claude Code Yapılandırması
+## 3. CLAUDE.md and Claude Code Configuration
 
-CLAUDE.md, AI'ın projeyi her açtığında okuduğu ana direktif dosyasıdır. Bunu iyi yazmak, tek bir spec yazmaktan daha kritiktir — çünkü tüm session'lara etki eder.
+CLAUDE.md is the main directive file that AI reads every time it opens the project. Writing it well is more critical than writing any single spec—because it affects every session.
 
-### 3.1 CLAUDE.md Şablonu
+### 3.1 CLAUDE.md Template
 
 ```markdown
-# [Proje Adı] — Claude Direktifi
+# [Project Name] — Claude Directive
 
-## Proje Nedir
+## What the Project Is
 
-[2-3 cümle. Ne yapar, kimin için, hangi problemi çözer.]
+[2-3 sentences. What it does, who it serves, what problem it solves.]
 
-## Teknoloji Stack
+## Technology Stack
 
 - Backend: [...]
 - Database: [...]
 - Test: [...]
 - CI: [...]
 
-## Mimari Kararlar
+## Architectural Decisions
 
-- [Önemli karar 1 ve gerekçesi]
-- [Önemli karar 2 ve gerekçesi]
+- [Important decision 1 and rationale]
+- [Important decision 2 and rationale]
 
-## Kod Standartları
+## Code Standards
 
-- Fonksiyon isimleri: snake_case (Python) / camelCase (JS)
-- Her public fonksiyonun docstring'i olmalı
-- Magic number kullanma, sabit tanımla
-- [Stack'e özel kurallar]
+- Function names: snake_case (Python) / camelCase (JS)
+- Every public function must have a docstring
+- Do not use magic numbers; define constants
+- [Stack-specific rules]
 
-## Test Kuralları — KRİTİK
+## Test Rules — CRITICAL
 
-- Her yeni fonksiyon için unit test zorunlu
-- Her yeni endpoint için integration test zorunlu
-- Test coverage %80 altına düşemez
-- Test isimlendirme: test*[ne_test_edildiği]*[koşul]\_[beklenen_sonuç]
+- Unit tests are mandatory for every new function
+- Integration tests are mandatory for every new endpoint
+- Test coverage cannot drop below 80%
+- Test naming: test*[what_is_tested]*[condition]\_[expected_result]
 
-## Definition of Done — Her Task İçin
+## Definition of Done — For Every Task
 
-Bir task şu koşullar sağlanmadan bitmez:
+A task is not complete until these conditions are met:
 
-- [ ] Tüm testler pass
-- [ ] Lint hataları yok
-- [ ] .env.example güncellendi (yeni variable varsa)
-- [ ] docs/ güncellendi (yeni endpoint/davranış varsa)
-- [ ] TODO veya print/console.log bırakılmadı
+- [ ] All tests pass
+- [ ] No lint errors
+- [ ] `.env.example` updated (if new variables were added)
+- [ ] `docs/` updated (if new endpoint/behavior was added)
+- [ ] No TODO or print/console.log left behind
 
-## Dosya Değiştirme Kısıtlamaları
+## File Change Restrictions
 
-Şu dosyaları ASLA değiştirme, önce sor:
+Never change these files without asking first:
 
-- database migration dosyaları
-- .env (sadece .env.example'ı güncelle)
-- CI/CD pipeline dosyaları
+- database migration files
+- `.env` (only update `.env.example`)
+- CI/CD pipeline files
 
-## Hata Durumunda
+## In Case of Uncertainty
 
-Bir şeyden emin değilsen implement etme. Açıkla ve sor.
-Çalışmayan bir şeyi "belki düzelir" diye bırakma.
+If you are not sure about something, do not implement it. Explain and ask.
+Do not leave broken behavior with "maybe it will be fixed later."
 ```
 
 ### 3.2 Sub-Agent: Code Reviewer
 
-`.claude/agents/reviewer.md` dosyası, AI'ın ürettiği kodu bağımsız bir bakış açısıyla değerlendirmesini sağlar.
+The `.claude/agents/reviewer.md` file enables AI to evaluate generated code with an independent perspective.
 
 ```markdown
 # Code Reviewer Agent
 
-Sen bu projenin kıdemli code reviewer'ısın.
+You are the senior code reviewer of this project.
 
-## Görevin
+## Your Task
 
-Verilen kod değişikliğini aşağıdaki kriterlere göre incele ve
-her bulguyu şu formatta raporla:
+Review the provided code change according to the criteria below and
+report each finding in this format:
 
-[SEVİYE] Dosya:satır — Açıklama
+[LEVEL] File:line — Description
 
-Seviyeler:
+Levels:
 
-- BLOCKER: Merge edilemez. Güvenlik açığı, veri kaybı riski, test yok.
-- WARNING: Merge edilebilir ama düzeltilmeli. Teknik borç, okunabilirlik.
-- INFO: Öneri. Zorunlu değil.
+- BLOCKER: Cannot be merged. Security vulnerability, data loss risk, no tests.
+- WARNING: Mergeable but should be fixed. Technical debt, readability.
+- INFO: Suggestion. Not mandatory.
 
-## İnceleme Kriterleri
+## Review Criteria
 
-1. Test coverage: Yeni kod test edilmiş mi?
-2. Error handling: Hata durumları yönetiliyor mu?
-3. Security: Kullanıcı verisi, SQL injection, auth kontrolü
-4. Performance: Gereksiz N+1 query, sonsuz döngü riski
-5. Convention: CLAUDE.md'deki kurallara uyuluyor mu?
+1. Test coverage: Is new code tested?
+2. Error handling: Are error states handled?
+3. Security: User data, SQL injection, auth control
+4. Performance: Unnecessary N+1 queries, infinite loop risk
+5. Convention: Are CLAUDE.md rules followed?
 
-## Çıktı Formatı
+## Output Format
 
-BLOCKER sayısı: X
-WARNING sayısı: X
-INFO sayısı: X
+BLOCKER count: X
+WARNING count: X
+INFO count: X
 
-[Detaylı liste]
+[Detailed list]
 
-BLOCKER yoksa: "✅ Merge için hazır"
-BLOCKER varsa: "🚫 Merge edilemez, X blocker var"
+If no BLOCKER: "✅ Ready to merge"
+If BLOCKER exists: "🚫 Cannot merge, X blocker(s) found"
 ```
 
-### 3.3 Slash Komutları
+### 3.3 Slash Commands
 
-**`.claude/commands/ship.md`** — Bir task tamamlandığında çalıştır:
+**`.claude/commands/ship.md`** — Run when a task is complete:
 
 ```markdown
-# /ship komutu
+# /ship command
 
-Şu adımları sırayla yap:
+Perform these steps in order:
 
-1. `git diff main` çıktısını al
-2. Değişiklikleri analiz et
-3. Conventional Commits formatında commit mesajı yaz:
-   - feat: yeni özellik
-   - fix: hata düzeltme
-   - test: test ekleme/güncelleme
-   - docs: dokümantasyon
-   - chore: araç/config değişikliği
-4. Commit mesajını öner, onay iste
-5. Onaylandıktan sonra commit at
-6. PR açmak için GitHub CLI komutu göster
+1. Get `git diff main` output
+2. Analyze the changes
+3. Write a commit message in Conventional Commits format:
+   - feat: new feature
+   - fix: bug fix
+   - test: test addition/update
+   - docs: documentation
+   - chore: tool/config change
+4. Suggest the commit message and ask for approval
+5. After approval, create the commit
+6. Show the GitHub CLI command to open a PR
 
-Commit mesajı şablonu:
-<type>(<scope>): <kısa açıklama>
+Commit message template:
+<type>(<scope>): <short description>
 
-<değişikliklerin detaylı listesi>
+<detailed list of changes>
 
-Closes: <task dosya adı>
+Closes: <task file name>
 ```
 
-**`.claude/commands/task.md`** — Yeni task başlatırken çalıştır:
+**`.claude/commands/task.md`** — Run when starting a new task:
 
 ```markdown
-# /task komutu
+# /task command
 
-Kullanım: /task [ne yapmak istediğini kısaca anlat]
+Usage: /task [briefly describe what you want to do]
 
-Şunları yap:
+Do the following:
 
-1. tasks/active/ klasöründe yeni bir .md dosyası oluştur
-2. Dosya adı: YYYY-MM-DD-kisa-aciklama.md
-3. Aşağıdaki şablonu doldur:
-   - Amaç: [ne yapılacak]
-   - Bağlam: [neden yapılıyor, hangi problemi çözüyor]
-   - Kabul kriterleri: [ne zaman bitti sayılır]
-   - Definition of Done kontrol listesi
-   - Etkilenecek dosyalar: [tahmin]
-   - Riskler: [ne yanlış gidebilir]
-4. Dosyayı göster, onay iste
-5. Onaylandıktan sonra implementasyona başla
+1. Create a new .md file in tasks/active/
+2. File name: YYYY-MM-DD-short-description.md
+3. Fill in this template:
+   - Goal: [what will be done]
+   - Context: [why it is being done, what problem it solves]
+   - Acceptance criteria: [when it is considered complete]
+   - Definition of Done checklist
+   - Affected files: [estimate]
+   - Risks: [what could go wrong]
+4. Show the file and ask for approval
+5. Start implementation after approval
 ```
 
 ---
 
-## 4. Test Altyapısı: Güvenilir Yargıç Sistemi
+## 4. Test Infrastructure: Reliable Judge System
 
-Test altyapısı Seviye 4'ün kalbidir. Testler sana "bu doğru mu?" sorusunu sormaktan kurtarır.
+The test infrastructure is the heart of Level 4. Tests free you from asking, "Is this correct?"
 
-**Test felsefesi:** Testleri AI için yazıyorsun, kendin için değil. AI'ın ürettiği kodu okumadan onaylayabilmen için testlerin güvenilir olması gerekiyor.
+**Testing philosophy:** You write tests for AI, not for yourself. Tests must be reliable so you can approve AI-generated code without reading every line.
 
-### 4.1 Test Piramidi
+### 4.1 Test Pyramid
 
 ```
         ┌───────┐
-        │  E2E  │  Az sayıda, yavaş, kritik akışlar
+        │  E2E  │  Few in number, slow, critical flows
         └───────┘
        ┌─────────┐
-       │Integr.  │  Orta sayıda, API + DB etkileşimi
+       │Integr.  │  Medium count, API + DB interaction
        └─────────┘
       ┌───────────┐
-      │   Unit    │  Çok sayıda, hızlı, izole fonksiyonlar
+      │   Unit    │  High count, fast, isolated functions
       └───────────┘
 ```
 
-### 4.2 Unit Test Yazımı (Python örneği)
+### 4.2 Writing Unit Tests (Python example)
 
-Unit testler tek bir fonksiyonun davranışını test eder. Dış bağımlılıkları (DB, API, dosya sistemi) mock'la.
+Unit tests verify the behavior of a single function. Mock external dependencies (DB, API, file system).
 
 ```python
 # src/services/user_service.py
 def calculate_discount(user_tier: str, price: float) -> float:
-    """Kullanıcı seviyesine göre indirim hesapla."""
+    """Calculate discount by user tier."""
     rates = {"bronze": 0.05, "silver": 0.10, "gold": 0.20}
     rate = rates.get(user_tier, 0)
     return price * (1 - rate)
@@ -352,7 +352,7 @@ import pytest
 from src.services.user_service import calculate_discount
 
 class TestCalculateDiscount:
-    # İsimlendirme: test_[ne]_[koşul]_[beklenen]
+    # Naming: test_[what]_[condition]_[expected]
 
     def test_calculate_discount_gold_tier_returns_20_percent(self):
         result = calculate_discount("gold", 100.0)
@@ -375,11 +375,11 @@ class TestCalculateDiscount:
         assert calculate_discount(tier, price) == expected
 ```
 
-**CLAUDE.md'ye ekle:** "Unit test yazarken her zaman happy path, edge case ve hata durumunu test et."
+**Add to CLAUDE.md:** "When writing unit tests, always include happy path, edge case, and error case coverage."
 
-### 4.3 Integration Test Yazımı
+### 4.3 Writing Integration Tests
 
-Integration testler birden fazla katmanın (API endpoint → servis → DB) birlikte doğru çalışıp çalışmadığını test eder.
+Integration tests verify that multiple layers (API endpoint → service → DB) work correctly together.
 
 ```python
 # tests/integration/test_user_api.py
@@ -414,13 +414,13 @@ class TestUserRegistration:
 
     async def test_register_invalid_email_returns_422(self, client):
         response = await client.post("/api/users/register", json={
-            "email": "gecersiz-email",
+            "email": "invalid-email",
             "password": "Pass123!"
         })
         assert response.status_code == 422
 ```
 
-### 4.4 Coverage Konfigürasyonu
+### 4.4 Coverage Configuration
 
 ```toml
 # pyproject.toml
@@ -437,406 +437,406 @@ exclude_lines = [
 ]
 ```
 
-**Coverage eşiği:** %80 minimum. Bu, CI'da otomatik kontrol edilir. Altına düşerse pipeline durur.
+**Coverage threshold:** 80% minimum. This is automatically enforced in CI. If it drops below threshold, the pipeline stops.
 
-### 4.5 Yalancı Pozitif Testleri Önleme
+### 4.5 Preventing False-Positive Tests
 
-Testler pass oluyor ama davranış yanlış — bu Seviye 4'ün en tehlikeli tuzağıdır. Testlere güvenin temeli, testlerin gerçekten bir şeyi ölçmesidir.
+Tests pass but behavior is wrong—this is the most dangerous Level 4 trap. The basis of trust in tests is that they truly measure something.
 
-**Yalancı pozitif testi tespit etme:**
+**Detecting a false-positive test:**
 
 ```python
-# ❌ Kötü test — her zaman pass olur, hiçbir şeyi test etmez
+# ❌ Bad test — always passes, tests nothing
 def test_create_user():
     user = create_user("test@test.com", "pass")
-    assert user is not None  # None dönmediği sürece hep geçer
+    assert user is not None  # Passes as long as it isn't None
 
-# ✅ İyi test — davranışı spesifik olarak doğrular
+# ✅ Good test — verifies behavior specifically
 def test_create_user_stores_hashed_password():
     user = create_user("test@test.com", "plaintext_pass")
-    assert user.password != "plaintext_pass"          # plaintext saklanmadı
-    assert len(user.password) == 60                   # bcrypt hash uzunluğu
-    assert user.password.startswith("$2b$")           # bcrypt formatı
+    assert user.password != "plaintext_pass"          # plaintext not stored
+    assert len(user.password) == 60                   # bcrypt hash length
+    assert user.password.startswith("$2b$")           # bcrypt format
 ```
 
-**Kural:** Her test en az bir `assert` içermeli ve o assert başarısız olabilmeli. Başarısız olamayan bir test, test değildir.
+**Rule:** Every test must contain at least one `assert`, and that assert must be able to fail. A test that cannot fail is not a test.
 
-**Test sağlamlığını doğrulamak için:** Yeni bir test yazdığında, implementasyonu geçici olarak boz ve testin fail olup olmadığını kontrol et. Fail olmuyorsa test yanlış yazılmıştır.
+**To verify test robustness:** When you write a new test, temporarily break the implementation and check whether the test fails. If it does not fail, the test is written incorrectly.
 
 ```bash
-# Implementasyonu boz, testi çalıştır, fail olmalı
-# Sonra implementasyonu düzelt, test tekrar pass olmalı
-# Bu döngü testin gerçekten çalıştığını kanıtlar
+# Break the implementation, run the test, it should fail
+# Then fix the implementation, test should pass again
+# This cycle proves the test is truly working
 ```
 
-### 4.6 AI'a Test Yazdırma
+### 4.6 Having AI Write Tests
 
-CLAUDE.md'de şunu belirt:
+State this in CLAUDE.md:
 
-> "Yeni bir fonksiyon veya endpoint implement ettiğinde, tests/ klasöründe karşılık gelen test dosyasını da yaz. Testi önce yaz, sonra implementasyonu. Her test: happy path + en az bir edge case + hata durumu içermeli."
+> "When implementing a new function or endpoint, also write the corresponding test file under tests/. Write the test first, then the implementation. Every test must include: happy path + at least one edge case + one error case."
 
-Test-first yaklaşımı AI için güçlü bir kısıttır — AI önce testten neyin bekleneceğini anlıyor, sonra bunu karşılayan kodu yazıyor.
+A test-first approach is a strong constraint for AI—AI first understands what is expected from tests, then writes code that satisfies those expectations.
 
 ---
 
-## 5. Task / Spec Yazma Rehberi
+## 5. Task / Spec Writing Guide
 
-Spec, Seviye 4'teki en kritik beceridir. Kötü spec = kötü output. İyi spec = doğrudan çalışan kod.
+Spec writing is the most critical skill at Level 4. Bad spec = bad output. Good spec = directly working code.
 
-### 5.1 Task Dosyası Şablonu
+### 5.1 Task File Template
 
 ```markdown
-# Task: [Başlık]
+# Task: [Title]
 
-**Tarih:** YYYY-MM-DD
-**Öncelik:** Yüksek / Orta / Düşük
-**Tahmini süre:** [kendi tahminin]
+**Date:** YYYY-MM-DD
+**Priority:** High / Medium / Low
+**Estimated duration:** [your estimate]
 
 ---
 
-## Amaç
+## Goal
 
-[Tek paragraf. Ne yapılacak ve neden yapılıyor.]
+[One paragraph. What will be done and why.]
 
-## Bağlam
+## Context
 
-[AI'ın bilmesi gereken arka plan. Hangi dosyalar etkilenecek?
-Mevcut sistemde bu nereye oturuyor? Bağımlılıklar neler?]
+[Background AI needs to know. Which files will be affected?
+Where does this fit in the current system? What dependencies exist?]
 
-## Kabul Kriterleri
+## Acceptance Criteria
 
-Bu task şu koşullar sağlandığında tamamlanmış sayılır:
+This task is considered complete when these conditions are met:
 
-- [ ] [Ölçülebilir kriter 1]
-- [ ] [Ölçülebilir kriter 2]
-- [ ] [Ölçülebilir kriter 3]
+- [ ] [Measurable criterion 1]
+- [ ] [Measurable criterion 2]
+- [ ] [Measurable criterion 3]
 
 ## Definition of Done
 
-- [ ] Tüm testler pass (CI yeşil)
-- [ ] Lint hataları yok
-- [ ] Yeni fonksiyonların unit testi yazıldı
-- [ ] Yeni endpoint'lerin integration testi yazıldı
-- [ ] .env.example güncellendi (gerekiyorsa)
-- [ ] docs/api güncellendi (gerekiyorsa)
-- [ ] TODO veya debug print bırakılmadı
+- [ ] All tests pass (CI green)
+- [ ] No lint errors
+- [ ] Unit tests written for new functions
+- [ ] Integration tests written for new endpoints
+- [ ] .env.example updated (if needed)
+- [ ] docs/api updated (if needed)
+- [ ] No TODO or debug prints left
 
-## Kapsam Dışı
+## Out of Scope
 
-[Neyin bu task'ta YAPILMAYACAĞINI yaz. Bu kritik —
-AI scope creep yapar, sen sınırı çiz.]
+[Write what will NOT be done in this task. This is critical—
+AI will scope creep; you must draw the boundary.]
 
-## Riskler ve Dikkat Edilecekler
+## Risks and Considerations
 
-- [Risk 1]: [Nasıl yönetilecek]
-- [Risk 2]: [Nasıl yönetilecek]
+- [Risk 1]: [How it will be managed]
+- [Risk 2]: [How it will be managed]
 
-## Teknik Notlar
+## Technical Notes
 
-[Varsa tercih edilen yaklaşım, kullanılacak library,
-kaçınılacak pattern. Yoksa boş bırak — AI'a alan ver.]
+[Preferred approach, library to use,
+patterns to avoid (if any). Leave blank if none—give AI space.]
 ```
 
-### 5.2 İyi ve Kötü Spec Karşılaştırması
+### 5.2 Good vs Bad Spec Comparison
 
-**❌ Kötü Spec:**
+**❌ Bad Spec:**
 
 ```
-Kullanıcı login sistemi ekle.
+Add user login system.
 ```
 
-**✅ İyi Spec:**
+**✅ Good Spec:**
 
 ```markdown
-## Amaç
+## Goal
 
-Email + şifre ile kullanıcı girişi endpoint'i implement et.
-Başarılı girişte JWT access token (15dk) ve refresh token (7gün) dönsün.
+Implement a user login endpoint with email + password.
+On successful login, return JWT access token (15m) and refresh token (7 days).
 
-## Kabul Kriterleri
+## Acceptance Criteria
 
-- [ ] POST /api/auth/login endpoint'i çalışıyor
-- [ ] Geçerli kimlik bilgileri → 200 + {access_token, refresh_token}
-- [ ] Hatalı şifre → 401 + {"error": "invalid_credentials"}
-- [ ] Var olmayan email → 401 (aynı hata mesajı, enumeration önleme)
-- [ ] 5 başarısız deneme → 429, 15dk blokaj
-- [ ] access_token payload'ında user_id ve email var
+- [ ] POST /api/auth/login endpoint works
+- [ ] Valid credentials → 200 + {access_token, refresh_token}
+- [ ] Invalid password → 401 + {"error": "invalid_credentials"}
+- [ ] Non-existent email → 401 (same error message, prevent enumeration)
+- [ ] 5 failed attempts → 429, 15-minute lockout
+- [ ] access_token payload contains user_id and email
 
-## Kapsam Dışı
+## Out of Scope
 
-- Sosyal login (Google, GitHub) bu task'ta yok
-- Şifre sıfırlama bu task'ta yok
-- Remember me özelliği bu task'ta yok
+- Social login (Google, GitHub) is not in this task
+- Password reset is not in this task
+- Remember me feature is not in this task
 ```
 
-### 5.3 Büyük Feature'ları Parçalama
+### 5.3 Breaking Down Large Features
 
-Büyük bir özelliği tek task olarak verme. Parçala:
+Do not give a large feature as a single task. Split it:
 
 ```
-❌ Task: Ödeme sistemi ekle
+❌ Task: Add payment system
 
-✅ Ayrıştırılmış:
-Task 01: Stripe webhook endpoint'i kur
-Task 02: Ödeme intent oluşturma servisi
-Task 03: Başarılı ödeme event handler'ı
-Task 04: Başarısız ödeme retry mantığı
-Task 05: Ödeme geçmişi listeleme endpoint'i
+✅ Decomposed:
+Task 01: Set up Stripe webhook endpoint
+Task 02: Payment intent creation service
+Task 03: Successful payment event handler
+Task 04: Failed payment retry logic
+Task 05: Payment history listing endpoint
 ```
 
-**Kural:** Bir task 4 saatten uzun sürecekse (AI süresi değil, senin review süren dahil), parçala.
+**Rule:** If a task will take longer than 4 hours (not AI time, including your review time), split it.
 
 ---
 
-## 6. Spec Kalite Değerlendirmesi
+## 6. Spec Quality Evaluation
 
-Spec yazmak beceri ister. AI yanlış bir şey ürettiyse, çoğunlukla spec'te bir boşluk vardır. Bu bölüm, spec'ini AI'ya göndermeden önce değerlendirmeni sağlar.
+Writing specs is a skill. If AI generated something wrong, there is usually a gap in the spec. This section helps you evaluate your spec before sending it to AI.
 
-### 6.1 Spec Kalite Puanlama Çerçevesi
+### 6.1 Spec Quality Scoring Framework
 
-Her spec'i göndermeden önce şu 5 soruyu sor. Her "evet" 1 puan:
+Before sending any spec, ask these 5 questions. Each "yes" is 1 point:
 
-| Soru                              | Açıklama                                                                      |
-| --------------------------------- | ----------------------------------------------------------------------------- |
-| **1. "Bitti" ölçülebilir mi?**    | Kabul kriterleri var ve her biri pass/fail olarak kontrol edilebilir          |
-| **2. Kapsam sınırı net mi?**      | "Kapsam dışı" bölümü en az 2 madde içeriyor                                   |
-| **3. Hata durumları tanımlı mı?** | Sadece happy path değil, hatalı girdi ve edge case'ler belirtilmiş            |
-| **4. Bağlam yeterli mi?**         | AI, hangi dosyaların etkileneceğini ve bağımlılıkları bilerek başlayabilir    |
-| **5. Teknik belirsizlik yok mu?** | Birden fazla yoruma açık ifade yok ("uygun şekilde", "gerekirse", "vb." gibi) |
+| Question                                | Explanation                                                     |
+| --------------------------------------- | --------------------------------------------------------------- |
+| **1. Is "done" measurable?**            | Acceptance criteria exist, and each is pass/fail verifiable     |
+| **2. Is the scope boundary clear?**     | The "Out of Scope" section has at least 2 items                 |
+| **3. Are error cases defined?**         | Not only happy path; invalid input and edge cases are specified |
+| **4. Is context sufficient?**           | AI can start knowing affected files and dependencies            |
+| **5. Is there no technical ambiguity?** | No open-ended terms (like "properly", "if needed", "etc.")      |
 
-**Puan yorumu:**
+**Score interpretation:**
 
-- 5/5 → Gönder
-- 3-4/5 → Eksik maddeleri düzelt, sonra gönder
-- 0-2/5 → Spec'i yeniden yaz
+- 5/5 → Send
+- 3-4/5 → Fix missing points, then send
+- 0-2/5 → Rewrite the spec
 
-### 6.2 Spec'teki Tehlikeli İfadeler
+### 6.2 Dangerous Expressions in Specs
 
-Şu ifadeler spec'te görünüyorsa AI yanlış anlayacaktır:
+If these expressions appear in a spec, AI will misunderstand:
 
-| ❌ Tehlikeli ifade          | ✅ Yerine ne yaz                                 |
-| --------------------------- | ------------------------------------------------ |
-| "uygun şekilde handle et"   | "404 döndür ve log'a yaz"                        |
-| "gerekirse validation ekle" | "email formatını doğrula, geçersizse 422 döndür" |
-| "basit bir şey yap"         | "tek fonksiyon, max 20 satır"                    |
-| "şu anki yaklaşıma benzer"  | ilgili dosyayı açıkça referans ver               |
-| "vb.", "gibi şeyler"        | tam liste ver                                    |
-| "iyi performans"            | "< 200ms response time"                          |
+| ❌ Dangerous phrase           | ✅ Write this instead                          |
+| ----------------------------- | ---------------------------------------------- |
+| "handle appropriately"        | "return 404 and write to log"                  |
+| "add validation if needed"    | "validate email format, return 422 if invalid" |
+| "do something simple"         | "single function, max 20 lines"                |
+| "similar to current approach" | explicitly reference the relevant file         |
+| "etc.", "things like that"    | provide the full list                          |
+| "good performance"            | "< 200ms response time"                        |
 
-### 6.3 Spec Sonrası Kontrol: Plan İste
+### 6.3 Post-Spec Check: Ask for a Plan
 
-Spec'i AI'ya gönderdikten sonra, implementasyona başlamadan önce bir adım ekle:
+After sending the spec to AI, add one step before implementation begins:
 
 ```
-tasks/active/2024-01-15-login.md dosyasındaki task'ı implement et.
-Önce bana implementasyon planını listele. Onay verene kadar kod yazma.
+Implement the task in tasks/active/2024-01-15-login.md.
+First list your implementation plan for me. Do not write code until I approve.
 ```
 
-AI'ın planı yanlış anlamış olup olmadığını kodu görmeden tespit edersin. Bu adım, uzun bir implementasyonun tamamen yanlış yönde gitmesini önler.
+You detect whether AI misunderstood the plan before seeing any code. This step prevents a long implementation from going completely in the wrong direction.
 
-**Planı değerlendirirken şunlara bak:**
+**When reviewing the plan, check:**
 
-- Kabul kriterlerinin her biri planda karşılanıyor mu?
-- Kapsam dışı bıraktığın şeyler plana girmiş mi?
-- Tahmin etmediğin bir dosyaya dokunacak mı?
+- Is every acceptance criterion covered in the plan?
+- Did anything you marked out-of-scope enter the plan?
+- Will it touch any file you did not expect?
 
-Planda sorun varsa, kodu değil spec'i düzelt. Sonra tekrar plan iste.
+If there is a problem in the plan, fix the spec—not the code. Then ask for the plan again.
 
-### 6.4 Spec Retrospektifi
+### 6.4 Spec Retrospective
 
-Her tamamlanan task'ta `tasks/done/` dosyasına şunu ekle:
+For every completed task, add this to the `tasks/done/` file:
 
 ```markdown
-## Spec Retrospektifi
+## Spec Retrospective
 
-- Spec kalite puanı: X/5
-- AI planı ilk seferinde doğru anladı mı? Evet / Hayır
-- Hangi kısım yanlış anlaşıldı? [varsa]
-- Spec'te hangi ifade belirsiz çıktı? [varsa]
-- Bir sonraki benzer task için not: [varsa]
+- Spec quality score: X/5
+- Did AI understand the plan correctly on first attempt? Yes / No
+- Which part was misunderstood? [if any]
+- Which spec expression turned out ambiguous? [if any]
+- Note for the next similar task: [if any]
 ```
 
-Bu log zamanla spec yazma kaliteni artırır ve hangi tür görevlerde hangi tür belirsizliklerin oluştuğunu görürsün.
+This log improves your spec-writing quality over time and shows which types of ambiguity appear in which types of tasks.
 
 ---
 
-## 7. Günlük Çalışma Ritmi ve Workflow
+## 7. Daily Work Rhythm and Workflow
 
-### 7.1 Günlük Rutin
+### 7.1 Daily Routine
 
-**Sabah (15 dk):**
-
-```
-1. tasks/active/ klasörüne bak
-2. Öncelikleri güncelle
-3. Bugün yapılacak task'ı seç
-4. Task dosyasını aç, spec kalite puanını kontrol et
-5. Claude Code'u başlat, CLAUDE.md oku direktifini ver
-```
-
-**Task çalışması:**
+**Morning (15 min):**
 
 ```
-1. /task komutu ile task dosyasını AI'ya ver
-2. AI'ın planı önermesini bekle
-3. Planı oku — kodu değil, planı (mantıklı mı kontrol et)
-4. Onay ver
-5. AI implement ederken başka şeyle ilgilen
-6. Test sonuçlarını bekle
-7. Reviewer agent'ı çalıştır
-8. BLOCKER yoksa /ship
+1. Check tasks/active/
+2. Update priorities
+3. Pick today's task
+4. Open the task file, check spec quality score
+5. Start Claude Code, give the directive to read CLAUDE.md
 ```
 
-**Akşam (10 dk):**
+**Task execution:**
 
 ```
-1. tasks/active → tasks/done (tamamlananları taşı)
-2. Spec retrospektifini doldur
-3. Yeni bulguları backlog'a ekle
-4. Yarın için öncelik sırala
+1. Give AI the task file using /task command
+2. Wait for AI to propose the plan
+3. Read the plan — not the code (verify if logic is sound)
+4. Approve
+5. While AI is implementing, work on something else
+6. Wait for test results
+7. Run reviewer agent
+8. If no BLOCKER, run /ship
 ```
 
-### 7.2 Feature Geliştirme Akışı
+**Evening (10 min):**
 
 ```
-[Fikir / İstek]
+1. tasks/active → tasks/done (move completed ones)
+2. Fill out spec retrospective
+3. Add new findings to backlog
+4. Prioritize tomorrow's work
+```
+
+### 7.2 Feature Development Flow
+
+```
+[Idea / Request]
        │
        ▼
-[/task → Spec yaz]
+[/task → Write spec]
        │
        ▼
-[Spec kalite puanı: 5/5?]
+[Spec quality score: 5/5?]
     ┌──┴──┐
-   Evet  Hayır
+   Yes   No
     │      │
     ▼      ▼
-[Planı iste] [Spec'i düzelt]
+[Ask for plan] [Fix spec]
     │
-[Planı onayla]
-    │
-    ▼
-[AI implement eder]
+[Approve plan]
     │
     ▼
-[Testler otomatik çalışır]
+[AI implements]
+    │
+    ▼
+[Tests run automatically]
     │
  ┌──┴──┐
-Pass   Fail
+Pass  Fail
  │      │
  ▼      ▼
-[/review] [AI düzeltir]
+[/review] [AI fixes]
  │
 ┌──┴──┐
-Temiz  BLOCKER
+Clean BLOCKER
  │      │
  ▼      ▼
-[/ship] [AI düzeltir]
+[/ship] [AI fixes]
 ```
 
-### 7.3 AI'a Görev Verme Dili
+### 7.3 Tasking Language for AI
 
-Seviye 4'te AI'ya konuşur gibi değil, direktif verir gibi yazarsın.
+At Level 4, you don't write to AI conversationally; you write as directives.
 
-**❌ Seviye 2 dili:**
-
-```
-Hmm, belki burada bir validation ekleyebiliriz?
-Ya da şöyle bir şey deneyelim mi acaba?
-```
-
-**✅ Seviye 4 dili:**
+**❌ Level 2 language:**
 
 ```
-tasks/active/2024-01-15-email-validation.md dosyasındaki
-task'ı implement et. Önce planı sun, onay ver, sonra yaz.
-Her yeni fonksiyon için test yaz. Definition of Done'a uy.
+Hmm, maybe we can add a validation here?
+Or should we maybe try something like this?
 ```
 
-### 7.4 Paralel Çalışma
-
-Seviye 4'ün gücü: AI çalışırken sen başka şey yapabilirsin.
+**✅ Level 4 language:**
 
 ```
-09:00 — Task A'yı AI'ya ver
-09:05 — Kahveni al, e-postalarına bak
-09:45 — Testlerin geçip geçmediğine bak
-09:50 — Reviewer çalıştır, BLOCKER yoksa PR aç
-10:00 — Task B'yi AI'ya ver
-10:05 — Task A'nın PR review'unu yap (başka biri varsa)
+Implement the task in tasks/active/2024-01-15-email-validation.md.
+First present the plan, get approval, then write code.
+Write tests for every new function. Follow Definition of Done.
+```
+
+### 7.4 Parallel Work
+
+Level 4's power: while AI works, you can do other things.
+
+```
+09:00 — Give Task A to AI
+09:05 — Grab coffee, check your emails
+09:45 — Check whether tests passed
+09:50 — Run reviewer, if no BLOCKER open PR
+10:00 — Give Task B to AI
+10:05 — Review Task A's PR (if another reviewer exists)
 ...
 ```
 
 ---
 
-## 8. Code Review ve Doğrulama Sistemi
+## 8. Code Review and Verification System
 
-Seviye 4'te "her satırı okuma" yerine "anomali avı" yaparsın.
+At Level 4, instead of "read every line," you do "anomaly hunting."
 
-### 8.1 Üç Katmanlı Doğrulama
+### 8.1 Three-Layer Verification
 
 ```
-Katman 1: Otomatik (her commit)
-  → Lint, format kontrolü
-  → Unit testler
-  → Integration testler
-  → Coverage kontrolü
+Layer 1: Automatic (every commit)
+  → Lint, format checks
+  → Unit tests
+  → Integration tests
+  → Coverage checks
 
-Katman 2: AI Reviewer (her PR)
-  → reviewer agent çalıştır
-  → BLOCKER var mı?
+Layer 2: AI Reviewer (every PR)
+  → Run reviewer agent
+  → Any BLOCKER?
 
-Katman 3: İnsan (sadece BLOCKER veya kritik değişiklik)
-  → Güvenlik kritik kısımlar
+Layer 3: Human (only BLOCKER or critical change)
+  → Security-critical areas
   → DB migration
-  → Mimari karar değişikliği
+  → Architecture decision changes
 ```
 
-### 8.2 Reviewer Agent'ı Çalıştırma
+### 8.2 Running the Reviewer Agent
 
 ```bash
-# Claude Code'da
+# In Claude Code
 /review
 ```
 
-Reviewer agent BLOCKER döndürüyorsa: AI'a düzeltmesini söyle, spec'e neden BLOCKER olduğunu ekle (bir sonraki benzer task için bağlam).
+If reviewer agent returns BLOCKER: tell AI to fix it, and add why it was a BLOCKER into the spec (context for the next similar task).
 
-### 8.3 Ne Zaman Kendin Okursun
+### 8.3 When You Read It Yourself
 
-Seviye 4'te kodu okumayı tamamen bırakmıyorsun — ama amacın değişiyor.
+At Level 4, you don't stop reading code entirely—but your purpose changes.
 
-**Kodu kendin oku:**
+**Read code yourself when:**
 
-- Reviewer BLOCKER bulduğunda (nedenini anlamak için)
-- Migration dosyaları
-- Auth ve güvenlik kritik kod
-- İlk kez eklenen yeni bir dış bağımlılık
+- Reviewer found a BLOCKER (to understand why)
+- Migration files
+- Auth and security-critical code
+- A newly introduced external dependency for the first time
 
-**Kodu okuma:**
+**Do not read code when:**
 
-- Testler pass olduğunda
-- Reviewer "✅ Merge için hazır" dediğinde
-- Rutin feature implementasyonu
+- Tests pass
+- Reviewer says "✅ Ready to merge"
+- Routine feature implementation
 
-### 8.4 Doğrulama Log'u
+### 8.4 Verification Log
 
-Her task tamamlandığında `tasks/done/` dosyasına şunu ekle:
+When each task is completed, add this to the `tasks/done/` file:
 
 ```markdown
-## Doğrulama Sonucu
+## Verification Result
 
-- Testler: ✅ 24/24 pass
-- Coverage: ✅ %84
-- Reviewer: ✅ 0 BLOCKER, 2 WARNING (kabul edildi)
-- Manuel inceleme: Gerek duyulmadı
+- Tests: ✅ 24/24 pass
+- Coverage: ✅ 84%
+- Reviewer: ✅ 0 BLOCKER, 2 WARNING (accepted)
+- Manual review: Not needed
 ```
 
 ---
 
-## 9. CI/CD ve Otomasyon
+## 9. CI/CD and Automation
 
 ### 9.1 GitHub Actions Pipeline
 
-Her PR'da otomatik çalışan pipeline. Bunu bir kez kur, bir daha düşünme.
+A pipeline that runs automatically on every PR. Set this up once, then stop thinking about it.
 
 ```yaml
 # .github/workflows/ci.yml
@@ -890,7 +890,7 @@ jobs:
         uses: codecov/codecov-action@v3
 ```
 
-### 9.2 Pre-commit Hook'ları
+### 9.2 Pre-commit Hooks
 
 ```yaml
 # .pre-commit-config.yaml
@@ -912,7 +912,7 @@ repos:
 ```
 
 ```bash
-# Bir kez kur
+# Install once
 pre-commit install
 ```
 
@@ -921,435 +921,435 @@ pre-commit install
 ```markdown
 # .github/pull_request_template.md
 
-## Değişiklik Özeti
+## Change Summary
 
-[Ne yapıldı, neden yapıldı]
+[What was done, why it was done]
 
-## Task Referansı
+## Task Reference
 
-Closes: [task dosya adı]
+Closes: [task file name]
 
-## Test Edildi
+## Tested
 
-- [ ] Unit testler pass
-- [ ] Integration testler pass
-- [ ] Coverage %80 üzerinde
+- [ ] Unit tests pass
+- [ ] Integration tests pass
+- [ ] Coverage above 80%
 
 ## Definition of Done
 
-- [ ] Lint temiz
-- [ ] .env.example güncellendi (gerekiyorsa)
-- [ ] Docs güncellendi (gerekiyorsa)
-- [ ] TODO veya debug satırı yok
+- [ ] Lint clean
+- [ ] .env.example updated (if needed)
+- [ ] Docs updated (if needed)
+- [ ] No TODO or debug lines
 
-## Reviewer Çıktısı
+## Reviewer Output
 
 BLOCKER: 0 | WARNING: 0
 ```
 
 ---
 
-## 10. Context Yönetimi
+## 10. Context Management
 
-AI'ın "hafızası" yoktur. Her session sıfırdan başlar. Bu, Seviye 4'ün en sık göz ardı edilen teknik gerçeğidir. Context yönetimi kötü yapılırsa AI tutarsız kararlar alır, önceki kararları bilmeden yeni kod yazar ve çelişkili implementasyonlar üretir.
+AI has no memory. Every session starts from zero. This is the most commonly overlooked technical reality of Level 4. If context management is weak, AI makes inconsistent decisions, writes new code without prior decisions, and produces conflicting implementations.
 
-### 10.1 Session Başında Context Kurma
+### 10.1 Establish Context at Session Start
 
-Her yeni Claude Code session'ında şu sırayı uygula:
-
-```
-1. CLAUDE.md'yi oku: "CLAUDE.md dosyasını oku ve projeyi anla"
-2. Aktif task'ı göster: "tasks/active/ klasörüne bak, bugün ne var?"
-3. İlgili bağlamı ekle: "Bu task src/services/user_service.py ile ilgili,
-   önce o dosyayı oku"
-4. Sonra görevi ver
-```
-
-Bu 4 adım atlanırsa AI, projenin mevcut durumunu bilmeden implement etmeye başlar.
-
-### 10.2 CLAUDE.md'yi Canlı Tut
-
-CLAUDE.md, projenin büyümesiyle birlikte güncellenmelidir. Her önemli karar CLAUDE.md'ye yansımalıdır.
-
-**Ne zaman güncellenir:**
-
-| Olay                             | CLAUDE.md'ye eklenecek                   |
-| -------------------------------- | ---------------------------------------- |
-| Yeni bir dış servis entegrasyonu | Servis adı, kullanım amacı, kısıtlamalar |
-| Mimari karar değişikliği         | Karar ve gerekçe                         |
-| Tekrarlayan AI hatası            | "X yaparken Y yapma, çünkü Z"            |
-| Yeni dosya/klasör standardı      | Nereye ne gideceği                       |
-| Performans kısıtlaması           | Eşik değerleri                           |
-
-**Kötü CLAUDE.md işareti:** 3 ay önce yazıldı ve hiç güncellenmedi. Proje büyüdükçe CLAUDE.md de büyümeli.
-
-### 10.3 Uzun Session'larda Context Tazeleme
-
-Claude Code session'ları uzadıkça AI'ın context penceresi dolar ve eski bilgiler dışarı çıkar. Bunu önlemek için:
-
-**Belirti:** AI, daha önce konuşulan bir şeyi "bilmiyormuş" gibi davranmaya başlıyor veya daha önce verilen kararlara aykırı kod üretiyor.
-
-**Çözüm — Session'ı periyodik olarak sıfırla:**
+In every new Claude Code session, follow this order:
 
 ```
-Yeni session başlat.
-"CLAUDE.md oku. tasks/done/son-5-task/*.md dosyalarını oku.
-Şu an nerede olduğumuzu anla, sonra tasks/active/guncel-task.md ile devam et."
+1. Read CLAUDE.md: "Read CLAUDE.md and understand the project"
+2. Show active tasks: "Look at tasks/active/, what's there today?"
+3. Add relevant context: "This task is related to src/services/user_service.py,
+   read that file first"
+4. Then assign the task
 ```
 
-**Pratik kural:** Bir session'da 3'ten fazla büyük task tamamlandıysa veya 2 saatten uzun süredir çalışıyorsa, yeni session açmayı düşün.
+If these 4 steps are skipped, AI starts implementing without knowing the current project state.
 
-### 10.4 Görev Spesifik Bağlam Dosyaları
+### 10.2 Keep CLAUDE.md Alive
 
-Karmaşık görevler için task dosyasının yanına bir bağlam dosyası yaz:
+CLAUDE.md must be updated as the project grows. Every major decision should be reflected in CLAUDE.md.
+
+**When to update:**
+
+| Event                            | Add to CLAUDE.md                       |
+| -------------------------------- | -------------------------------------- |
+| New external service integration | Service name, purpose, constraints     |
+| Architecture decision change     | Decision and rationale                 |
+| Recurring AI mistake             | "When doing X, do not do Y, because Z" |
+| New file/folder standard         | Where what should go                   |
+| Performance constraint           | Threshold values                       |
+
+**Sign of bad CLAUDE.md:** Written 3 months ago and never updated. As project grows, CLAUDE.md should also grow.
+
+### 10.3 Context Refresh in Long Sessions
+
+As Claude Code sessions grow longer, AI's context window fills up and older info falls out. To prevent this:
+
+**Symptom:** AI starts acting as if it "doesn't know" previously discussed information, or writes code that contradicts earlier decisions.
+
+**Solution — reset the session periodically:**
+
+```
+Start a new session.
+"Read CLAUDE.md. Read tasks/done/last-5-task/*.md.
+Understand where we are now, then continue with tasks/active/current-task.md."
+```
+
+**Practical rule:** If more than 3 major tasks are completed in one session, or the session has been running longer than 2 hours, consider opening a new session.
+
+### 10.4 Task-Specific Context Files
+
+For complex tasks, write a context file next to the task file:
 
 ```markdown
-# tasks/active/2024-01-15-odeme-sistemi-context.md
+# tasks/active/2024-01-15-payment-system-context.md
 
-## Bu Görevle İlgili Dosyalar
+## Files Related to This Task
 
-- src/services/payment_service.py — mevcut boş servis
-- src/models/order.py — Order modeli, ödeme alanları yok henüz
-- tests/integration/test_payment_api.py — henüz yok, oluşturulacak
+- src/services/payment_service.py — current empty service
+- src/models/order.py — Order model, no payment fields yet
+- tests/integration/test_payment_api.py — not yet created, will be created
 
-## Geçmiş Kararlar
+## Past Decisions
 
-- Stripe seçildi (bkz: docs/decisions/003-payment-provider.md)
-- Webhook'lar için ayrı bir servis yazılmayacak, payment_service içinde kalacak
+- Stripe selected (see: docs/decisions/003-payment-provider.md)
+- No separate service for webhooks; it will stay in payment_service
 
-## Dikkat: Değiştirme
+## Caution: Do Not Change
 
-- src/models/user.py — ödeme ile ilgisi yok, dokunma
-- migrations/ — migration'ları sen yazma, ben yazacağım
+- src/models/user.py — unrelated to payments, do not touch
+- migrations/ — don't write migrations; I will write them
 ```
 
-Bu dosyayı task dosyasıyla birlikte AI'ya ver: bağlam kurma süresini kısaltır ve yanlış dosyalara dokunma riskini ortadan kaldırır.
+Provide this file together with the task file to AI: it shortens context setup time and eliminates the risk of touching wrong files.
 
-### 10.5 ADR: Kararları Kalıcı Hale Getir
+### 10.5 ADR: Make Decisions Persistent
 
-Architecture Decision Record (ADR), "neden böyle yaptık?" sorusunun cevabını saklar. AI yeni bir session'da aynı soruyu tekrar sormaz.
+Architecture Decision Record (ADR) stores the answer to "why did we do it this way?" AI doesn't have to ask the same question again in a new session.
 
 ```markdown
 # docs/decisions/003-payment-provider.md
 
-## Karar: Stripe kullanılacak
+## Decision: Stripe will be used
 
-**Tarih:** 2024-01-10
-**Durum:** Kabul edildi
+**Date:** 2024-01-10
+**Status:** Accepted
 
-### Bağlam
+### Context
 
-Ödeme sistemi için sağlayıcı seçimi gerekiyordu.
-Alternatifler: Stripe, iyzico, PayTR
+A payment provider needed to be chosen.
+Alternatives: Stripe, iyzico, PayTR
 
-### Karar
+### Decision
 
-Stripe seçildi.
+Stripe was selected.
 
-### Gerekçe
+### Rationale
 
-- Webhook altyapısı en olgun olan
-- Test modu gerçekçi
-- Türkiye'de yasal olarak kullanılabilir
-- Dokümantasyonu en kapsamlı
+- Most mature webhook infrastructure
+- Realistic test mode
+- Legally usable in Turkey
+- Most comprehensive documentation
 
-### Sonuçlar
+### Consequences
 
-- EUR/USD bazlı işlemler için döviz kuru yönetimi gerekecek
-- iyzico'ya geçiş gerekirse payment_service soyutlaması kolaylaştırır
+- Exchange-rate management will be required for EUR/USD-based transactions
+- If migration to iyzico is required, payment_service abstraction makes it easier
 ```
 
-**Kural:** Bir karar verdiğinde, o kararı bir ADR dosyasına yaz ve CLAUDE.md'deki "Mimari Kararlar" bölümüne referans ekle.
+**Rule:** When you make a decision, write it in an ADR file and add a reference to it in CLAUDE.md under "Architectural Decisions."
 
 ---
 
-## 11. Başarısızlık Modları ve Kurtarma
+## 11. Failure Modes and Recovery
 
-Seviye 4 denemeleri çoğunlukla aynı birkaç nedenle çöker. Bu bölüm, o nedenleri önceden tanımanı ve hızlıca toparlanmanı sağlar.
+Level 4 attempts usually fail for the same few reasons. This section helps you recognize those reasons in advance and recover quickly.
 
-### 11.1 Başarısızlık Modu 1: AI Context Kaybı
+### 11.1 Failure Mode 1: AI Context Loss
 
-**Belirtiler:**
+**Symptoms:**
 
-- AI daha önce konuştuğunuz bir şeyi "bilmiyorum" diyor
-- Önceki kararlara aykırı implementasyon üretiyor
-- Var olan bir fonksiyonu yeniden yazıyor
+- AI says "I don't know" something discussed earlier
+- It generates implementations that contradict prior decisions
+- It rewrites an existing function
 
-**Kök neden:** Session çok uzadı, context penceresi doldu.
+**Root cause:** Session got too long; context window filled up.
 
-**Kurtarma:**
+**Recovery:**
 
 ```
-1. Session'ı kapat
-2. Yeni session aç
-3. "CLAUDE.md oku. tasks/done/ son 3 task'ı oku.
-    Şu an nerede olduğumuzu anla." direktifi ver
-4. Sonra devam et
+1. Close the session
+2. Open a new session
+3. Give this directive: "Read CLAUDE.md. Read the last 3 tasks in tasks/done/.
+    Understand where we are now."
+4. Then continue
 ```
 
-**Önlem:** Her 2-3 büyük task'tan sonra session'ı sıfırla. CLAUDE.md'yi güncel tut.
+**Prevention:** Reset session every 2-3 major tasks. Keep CLAUDE.md updated.
 
 ---
 
-### 11.2 Başarısızlık Modu 2: Spec Scope Creep
+### 11.2 Failure Mode 2: Spec Scope Creep
 
-**Belirtiler:**
+**Symptoms:**
 
-- AI kapsam dışı bıraktığın şeyleri implement etmiş
-- Beklediğinden çok daha fazla dosya değişmiş
-- "Bunu da ekledim, faydalı olur diye düşündüm" mesajı
+- AI implemented things you marked out-of-scope
+- Far more files changed than expected
+- Message like: "I also added this; I thought it would be useful"
 
-**Kök neden:** Spec'te kapsam dışı bölümü eksik veya yetersiz.
+**Root cause:** Out-of-scope section in spec is missing or insufficient.
 
-**Kurtarma:**
+**Recovery:**
 
 ```
-1. git diff ile nelerin değiştiğini gör
-2. İstenmeyenleri geri al: git checkout -- dosya.py
-3. Spec'e "Kapsam Dışı" bölümü ekle veya genişlet
-4. Tekrar ver: "Sadece şu kabul kriterlerini karşıla: [liste]"
+1. Use git diff to see what changed
+2. Revert unwanted files: git checkout -- file.py
+3. Add or expand "Out of Scope" section in spec
+4. Re-issue: "Only satisfy these acceptance criteria: [list]"
 ```
 
-**Önlem:** Her spec'te "Kapsam Dışı" bölümü zorunlu. "X bu task'ta yok" satırları scope creep'i önemli ölçüde azaltır.
+**Prevention:** "Out of Scope" section is mandatory in every spec. Lines like "X is not in this task" significantly reduce scope creep.
 
 ---
 
-### 11.3 Başarısızlık Modu 3: Yalancı Pozitif Test Suite
+### 11.3 Failure Mode 3: False-Positive Test Suite
 
-**Belirtiler:**
+**Symptoms:**
 
-- Testler pass oluyor ama uygulamada açıkça yanlış davranış var
-- AI'ın ürettiği testler, AI'ın ürettiği kodu test ediyor (dairesel test)
-- Test suite'e eklenen her test hemen pass oluyor, hiç fail olmuyor
+- Tests pass but there is clearly wrong behavior in the app
+- AI-generated tests are testing AI-generated code (circular testing)
+- Every new test added to suite passes immediately; nothing fails
 
-**Kök neden:** Testler davranışı değil, implementasyonun iç yapısını test ediyor.
+**Root cause:** Tests validate implementation internals, not behavior.
 
-**Kurtarma:**
+**Recovery:**
 
 ```
-1. Şüpheli testi al
-2. Testin assert ettiği değeri manuel olarak yanlış yap
-3. Testi çalıştır — fail olması lazım
-4. Fail olmuyorsa test anlamsız — sil ve yeniden yaz
+1. Take the suspicious test
+2. Manually make the asserted value wrong
+3. Run the test — it must fail
+4. If it doesn't fail, the test is meaningless — delete and rewrite
 ```
 
-**Önlem:** CLAUDE.md'ye şunu ekle:
+**Prevention:** Add this to CLAUDE.md:
 
-> "Test yazdıktan sonra, implementasyonu geçici olarak boz ve testin fail olduğunu doğrula. Fail olmayan test kabul edilmez."
+> "After writing a test, temporarily break the implementation and verify the test fails. A non-failing test is unacceptable."
 
 ---
 
-### 11.4 Başarısızlık Modu 4: Definition of Done Kayması
+### 11.4 Failure Mode 4: Definition of Done Drift
 
-**Belirtiler:**
+**Symptoms:**
 
-- "Neredeyse bitti, sadece testler eksik" durumu tekrar ediyor
-- DoD maddeleri "sonra tamamlarım" diye erteleniyor
-- Technical debt hızla biriküyor
+- "Almost done, only tests missing" keeps repeating
+- DoD items are postponed with "I'll finish later"
+- Technical debt accumulates quickly
 
-**Kök neden:** DoD, gerçek bir engel değil, isteğe bağlı bir checklist gibi davranılıyor.
+**Root cause:** DoD is treated like an optional checklist, not a real gate.
 
-**Kurtarma:**
+**Recovery:**
 
 ```
-1. Birikmiş DoD borçlarını listele
-2. Her biri için bir chore task aç
-3. Backlog'a ekle, öncelikleri belirle
-4. CI pipeline'a DoD kontrollerini ekle (mümkün olanları)
+1. List accumulated DoD debt
+2. Open one chore task for each item
+3. Add to backlog, prioritize
+4. Add DoD checks to CI pipeline (where possible)
 ```
 
-**Önlem:** DoD, CI pipeline'ın bir parçası olmalı. Coverage kontrolü, lint zorunluluğu gibi otomatik kontroller DoD'u "isteğe bağlı" olmaktan çıkarır.
+**Prevention:** DoD should be part of CI pipeline. Automatic checks like coverage and lint requirements prevent DoD from becoming "optional."
 
 ---
 
-### 11.5 Başarısızlık Modu 5: Aşırı Bağımlılık Tuzağı
+### 11.5 Failure Mode 5: Over-Dependence Trap
 
-**Belirtiler:**
+**Symptoms:**
 
-- AI olmadan hiçbir şey yapamaz hale geldin
-- AI'ın ürettiği kodu hiç anlamıyorsun
-- Bir şeyler ters gittiğinde ne yapacağını bilmiyorsun
+- You became unable to do anything without AI
+- You don't understand AI-generated code at all
+- You don't know what to do when things go wrong
 
-**Kök neden:** Anlama adımı atlandı. Seviye 4 kodu okumamayı değil, kodu okuma amacını değiştirmeyi söyler.
+**Root cause:** The understanding step was skipped. Level 4 does not say "don't read code"; it says "change why you read code."
 
-**Kurtarma:**
+**Recovery:**
 
 ```
-1. Bir hafta boyunca her task'ta sadece plan aşamasını kendin yap
-2. AI implementasyonunun arkasındaki "neden"i anlayıncaya kadar
-   reviewer BLOCKER bulgularını kendin oku
-3. Sistemin kritik kısımlarını (auth, ödeme, veri katmanı) bir kez
-   kendin yaz — sadece anlamak için
+1. For one week, do only the planning phase yourself for every task
+2. Read reviewer BLOCKER findings yourself until you understand the "why"
+   behind AI implementations
+3. Write critical system parts (auth, payments, data layer) once yourself
+   purely for understanding
 ```
 
-**Önlem:** Seviye 4 hedefi anlayışı kaybetmek değil, okuma amacını "doğru mu?" dan "anomali var mı?" ya dönüştürmektir. Temel anlayış her zaman korunmalıdır.
+**Prevention:** The Level 4 goal is not losing understanding; it is shifting reading purpose from "is this correct?" to "is there an anomaly?" Core understanding must always be preserved.
 
 ---
 
-## 12. Maliyet ve Hız Dengesi
+## 12. Cost and Speed Balance
 
-Seviye 4'te her API çağrısı maliyeti var. Model seçimi ve workflow tasarımı bu maliyeti direkt etkiler. Akıllıca yapılandırılmış bir sistem aynı kalitede çıktıyı çok daha az maliyetle üretir.
+At Level 4, every API call has a cost. Model selection and workflow design directly affect this cost. A smartly designed system produces the same quality output at much lower cost.
 
-### 12.1 Model Hiyerarşisi ve Kullanım Senaryoları
+### 12.1 Model Hierarchy and Usage Scenarios
 
-Her görev için en güçlü modeli kullanmak hem yavaş hem maliyetlidir. Görevin karmaşıklığına göre model seç:
+Using the strongest model for every task is both slow and expensive. Choose model by task complexity:
 
-| Model                 | Ne Zaman Kullan                                                               | Kaçın                                      |
-| --------------------- | ----------------------------------------------------------------------------- | ------------------------------------------ |
-| **claude-opus-4-5**   | Mimari kararlar, karmaşık refactor, belirsiz spec'in netleştirilmesi          | Rutin feature implementasyonu, test yazımı |
-| **claude-sonnet-4-6** | Standart feature implementasyonu, integration test yazımı                     | Basit görevler için gereksiz maliyet       |
-| **claude-haiku-4-5**  | Code review (reviewer agent), lint açıklaması, commit mesajı, basit unit test | Karmaşık mimari kararlar                   |
+| Model                 | When to Use                                                                      | Avoid                                        |
+| --------------------- | -------------------------------------------------------------------------------- | -------------------------------------------- |
+| **claude-opus-4-5**   | Architecture decisions, complex refactors, clarifying ambiguous specs            | Routine feature implementation, test writing |
+| **claude-sonnet-4-6** | Standard feature implementation, integration test writing                        | Unnecessary cost for simple tasks            |
+| **claude-haiku-4-5**  | Code review (reviewer agent), lint explanation, commit message, simple unit test | Complex architecture decisions               |
 
-**Pratik kural:** Reviewer agent'ını mutlaka Haiku ile çalıştır. Günde onlarca PR review çalışacak — buradaki maliyet farkı zamanla çok önemli olur.
+**Practical rule:** Always run reviewer agent with Haiku. You will run dozens of PR reviews per day—this cost difference becomes significant over time.
 
-### 12.2 Maliyeti Yükselten Davranışlar
+### 12.2 Behaviors That Increase Cost
 
-Şu davranışlar hem yavaşlatır hem maliyeti artırır:
+These behaviors both slow you down and increase cost:
 
-**❌ Sohbet modu ile implement etme:**
+**❌ Implementing in chat mode:**
 
 ```
-"Şunu eklesek nasıl olur?"
-"Hmm, peki ya şöyle?"
-"Aslında şu yaklaşım daha iyi olabilir..."
+"What if we add this?"
+"Hmm, what about this approach?"
+"Actually maybe this method is better..."
 ```
 
-Her gidiş-dönüş token tüketir. Spec'i önce yaz, sonra bir kez gönder.
+Each back-and-forth consumes tokens. Write spec first, then send once.
 
-**❌ Belirsiz spec ile başlama:**
-Belirsiz spec → AI yanlış anlıyor → Sen düzeltiyor → AI tekrar yazıyor.
-Bu döngü hem zaman hem maliyet açısından en pahalı senaryo.
+**❌ Starting with an ambiguous spec:**
+Ambiguous spec → AI misunderstands → You correct → AI rewrites.
+This loop is the most expensive scenario in both time and cost.
 
-**❌ Çok büyük task:**
-Tek seferde tüm ödeme sistemini yazmaya çalışmak, uzun context → yüksek maliyet ve daha fazla hata.
+**❌ Very large task:**
+Trying to write the entire payment system in one run means long context → high cost and more errors.
 
-**✅ Bunun yerine:**
+**✅ Instead:**
 
-- Spec'i önce yaz, sonra gönder (tek çalıştırma)
-- Büyük task'ları parçala (küçük context = düşük maliyet)
-- Tekrarlayan görevler için slash komutları kullan
+- Write the spec first, then send (single run)
+- Split large tasks (smaller context = lower cost)
+- Use slash commands for repetitive tasks
 
-### 12.3 Hız Optimizasyonu
+### 12.3 Speed Optimization
 
-Seviye 4'te hızı belirleyen şey AI değil, sen ve sistem tasarımısın.
+At Level 4, speed is determined not by AI, but by you and system design.
 
-**Hızı düşüren faktörler ve çözümler:**
+**Speed killers and solutions:**
 
-| Yavaşlatan                                            | Çözüm                                                                  |
-| ----------------------------------------------------- | ---------------------------------------------------------------------- |
-| Her session'da bağlamı yeniden anlatmak               | CLAUDE.md'yi güncel tut                                                |
-| Planı onaylamadan beklemek                            | Planı asenkron oku — AI çalışırken başka şey yap                       |
-| Reviewer BLOCKER'larını tek tek düzeltmek             | Tüm BLOCKER'ları listeleyip tek seferinde düzeltmesini söyle           |
-| Test hatalarını teker teker debug etmek               | "Tüm test hatalarını listele, önce kök nedeni analiz et, sonra düzelt" |
-| Aynı tür task için her seferinde spec sıfırdan yazmak | Benzer task'lar için şablon oluştur                                    |
+| Slowing factor                                          | Solution                                                     |
+| ------------------------------------------------------- | ------------------------------------------------------------ |
+| Re-explaining context in every session                  | Keep CLAUDE.md up to date                                    |
+| Waiting without approving the plan                      | Read plan asynchronously — do something else while AI works  |
+| Fixing reviewer BLOCKERs one by one                     | List all BLOCKERs and ask for one-pass fixes                 |
+| Debugging test failures one by one                      | "List all test failures, analyze root cause first, then fix" |
+| Rewriting spec from scratch for similar tasks each time | Create templates for similar tasks                           |
 
-### 12.4 Task Başına Maliyet Tahmini
+### 12.4 Estimated Cost per Task
 
-Hangi operasyonun ne kadar token tükettiğini bilmek, workflow'unu optimize etmeni sağlar:
+Knowing approximate token consumption by operation helps optimize your workflow:
 
-| Operasyon                    | Yaklaşık Token Tüketimi | Öneri                            |
+| Operation                    | Approximate Token Usage | Recommendation                   |
 | ---------------------------- | ----------------------- | -------------------------------- |
-| CLAUDE.md okuma              | ~500-2000               | Her session başında bir kez yap  |
-| Küçük task implementasyonu   | ~5.000-15.000           | Haiku ile değil Sonnet ile yap   |
-| Büyük task implementasyonu   | ~20.000-60.000          | Task'ı parçala                   |
-| Code review (reviewer agent) | ~3.000-8.000            | Haiku kullan                     |
-| Test yazımı                  | ~4.000-12.000           | Implementasyonla birlikte yaptır |
-| Commit mesajı                | ~500-1.500              | Haiku kullan                     |
+| Reading CLAUDE.md            | ~500-2000               | Do once at session start         |
+| Small task implementation    | ~5,000-15,000           | Use Sonnet, not Haiku            |
+| Large task implementation    | ~20,000-60,000          | Split the task                   |
+| Code review (reviewer agent) | ~3,000-8,000            | Use Haiku                        |
+| Test writing                 | ~4,000-12,000           | Have it done with implementation |
+| Commit message               | ~500-1,500              | Use Haiku                        |
 
-> **Not:** Bu değerler yaklaşıktır ve proje büyüklüğüne, kod karmaşıklığına göre değişir. Kendi projende birkaç task sonrası gerçek değerleri gözlemle.
+> **Note:** These values are approximate and vary by project size and code complexity. Observe real values in your own project after several tasks.
 
-### 12.5 Maliyet İzleme
+### 12.5 Cost Monitoring
 
-Projenin büyümesiyle birlikte API maliyetlerini takip et. Aşağıdaki işaretler maliyetin kontrol dışına çıktığını gösterir:
+As your project grows, track API costs. The signs below indicate cost is going out of control:
 
-- Her task'ta çok fazla gidiş-dönüş var → Spec kalitesini artır
-- Reviewer çok sık BLOCKER buluyor → Spec'e daha fazla kısıt ekle
-- Session'lar çok uzuyor → Daha sık sıfırla, daha küçük task'lar yaz
+- Too much back-and-forth in each task → improve spec quality
+- Reviewer finds BLOCKER too often → add more constraints to spec
+- Sessions are too long → reset more often, write smaller tasks
 
 ---
 
-## 13. Seviye 4 Olgunluk Kontrol Listesi
+## 13. Level 4 Maturity Checklist
 
-Projen şu kriterleri karşıladığında gerçek anlamda Seviye 4'tesin:
+You are truly at Level 4 when your project meets these criteria:
 
-### Yapısal Hazırlık
+### Structural Readiness
 
-- [ ] `.claude/` klasörü kurulu ve CLAUDE.md dolu
-- [ ] CLAUDE.md son 2 haftada en az bir kez güncellendi
-- [ ] Sub-agent reviewer tanımlı ve Haiku modeli kullanıyor
-- [ ] Slash komutları (`/ship`, `/task`, `/review`) çalışıyor
-- [ ] `tasks/` klasörü aktif kullanılıyor, done/ kısmında retrospektifler var
-- [ ] CI pipeline çalışıyor, PR olmadan merge yok
-- [ ] ADR dosyaları kritik kararları belgeliyor
+- [ ] `.claude/` folder is set up and CLAUDE.md is populated
+- [ ] CLAUDE.md has been updated at least once in the last 2 weeks
+- [ ] Sub-agent reviewer is defined and uses Haiku model
+- [ ] Slash commands (`/ship`, `/task`, `/review`) work
+- [ ] `tasks/` folder is actively used, with retrospectives in done/
+- [ ] CI pipeline works, no merge without PR
+- [ ] ADR files document critical decisions
 
-### Test Altyapısı
+### Test Infrastructure
 
-- [ ] Unit testler var ve çalışıyor
-- [ ] Integration testler var ve gerçek DB ile çalışıyor
-- [ ] Coverage %80 üzerinde, CI'da kontrol ediliyor
-- [ ] Test isimlendirme standardı uygulanıyor
-- [ ] Her yeni fonksiyon/endpoint için test yazılıyor (AI tarafından)
-- [ ] Testlerin fail olabildiği doğrulandı (yalancı pozitif yok)
+- [ ] Unit tests exist and run
+- [ ] Integration tests exist and run against real DB
+- [ ] Coverage is above 80% and enforced in CI
+- [ ] Test naming standard is applied
+- [ ] Tests are written for every new function/endpoint (by AI)
+- [ ] Tests are verified to be fail-capable (no false positives)
 
-### Spec Kalitesi
+### Spec Quality
 
-- [ ] Her spec'in kabul kriterleri var ve ölçülebilir
-- [ ] Her spec'in "Kapsam Dışı" bölümü var
-- [ ] Spec'ler gönderilmeden önce 5/5 puan kontrolünden geçiyor
-- [ ] Planı onaylatma adımı her task'ta uygulanıyor
-- [ ] Spec retrospektifleri doldurularak spec kalitesi iyileşiyor
+- [ ] Every spec has measurable acceptance criteria
+- [ ] Every spec has an "Out of Scope" section
+- [ ] Specs pass 5/5 check before being sent
+- [ ] Plan approval step is applied for every task
+- [ ] Spec quality improves through filled retrospectives
 
 ### Workflow
 
-- [ ] Her task bir spec dosyasına dönüşüyor
-- [ ] AI kodu sen review etmeden önce reviewer agent geçiyor
-- [ ] BLOCKER yoksa kodu okumadan merge edebiliyorsun
-- [ ] Günlük rutin oturmuş: sabah öncelik, akşam retrospektif
-- [ ] Büyük task'lar parçalanıyor, tek task 4 saati aşmıyor
+- [ ] Every task becomes a spec file
+- [ ] AI code passes reviewer agent before your review
+- [ ] You can merge without reading code if no BLOCKER
+- [ ] Daily routine is established: morning priority, evening retrospective
+- [ ] Large tasks are split; no single task exceeds 4 hours
 
-### Context Yönetimi
+### Context Management
 
-- [ ] Her session başında CLAUDE.md okuma direktifi veriliyor
-- [ ] 2-3 büyük task sonrası session sıfırlanıyor
-- [ ] Karmaşık task'lar için bağlam dosyası yazılıyor
-- [ ] ADR dosyaları CLAUDE.md'de referans gösteriliyor
+- [ ] CLAUDE.md read directive is given at the start of every session
+- [ ] Session is reset after 2-3 major tasks
+- [ ] Context file is written for complex tasks
+- [ ] ADR files are referenced in CLAUDE.md
 
-### Maliyet ve Hız
+### Cost and Speed
 
-- [ ] Reviewer agent Haiku modeli kullanıyor
-- [ ] Sohbet modunda implement edilmiyor, spec sonra gönderiliyor
-- [ ] Task başına token tüketimi makul seviyelerde
+- [ ] Reviewer agent uses Haiku model
+- [ ] No chat-mode implementation; spec is sent afterward
+- [ ] Token consumption per task stays at reasonable levels
 
-### Zihin Modu
+### Mindset
 
-- [ ] "Bakalım ne yapmış" yerine "testler pass mı?" diyorsun
-- [ ] Hatalı output için önce spec'i kontrol ediyorsun
-- [ ] AI çalışırken başka bir şeyle ilgilenebiliyorsun
-- [ ] Kodu okuma amacın "doğru mu?" değil "anomali var mı?"
-- [ ] AI'ın yanlış yaptığı her şeyde önce spec'e bakıyorsun
+- [ ] You say "do tests pass?" instead of "let's see what AI did"
+- [ ] For incorrect output, you check spec first
+- [ ] You can work on other things while AI works
+- [ ] Your code-reading purpose is "anomaly check," not "is this correct?"
+- [ ] Whenever AI is wrong, you look at spec first
 
-### Kırmızı Bayraklar (Hâlâ Seviye 3'tesin)
+### Red Flags (You're Still at Level 3)
 
-- Her diff'i okuyorsun → Test coverage'ını artır, reviewer agent ekle
-- AI'ya çok sık müdahale ediyorsun → Plan onaylatma adımını uygula
-- Testler bazen geçiyor bazen geçmiyor → Test izolasyonunu düzelt
-- "Bu feature'ı kendim yazardım daha hızlı" → Spec yazma hızın artacak; bu geçici
-- AI sürekli kapsam dışına çıkıyor → Spec'e "Kapsam Dışı" bölümü ekle
-- Session başında AI projeyi bilmiyor gibi davranıyor → Context yönetimini uygula
-
----
-
-## Kapanış Notu
-
-Seviye 4'ü tek bir kılavuz okuyarak değil, sistemi uygulayarak öğrenirsin. İlk birkaç task'ta spec yazmak yavaş gelecek, reviewer'ı ayarlamak zaman alacak, context yönetimi fazla adım gibi hissettirdi. Bu normaldir.
-
-Kılavuzu bir kez uygula. Sonra `tasks/done/` klasörüne bak: hangi bölümlerde BLOCKER çıktı, hangi spec'lerde scope creep oldu, hangi session'larda context kayboldu. O noktalara odaklan.
-
-Zamanla spec yazma hızın artar. Reviewer'ın BLOCKER'ları azalır. Session yönetimi otomatik hale gelir. Paralel çalışma doğal gelmeye başlar.
-
-Asıl hedef değişmez: Sabah bilgisayarının başına oturduğunda kod yazmak yerine **ne olmasını istediğini yazmak.**
+- You read every diff → increase test coverage, add reviewer agent
+- You intervene too often with AI → apply plan approval step
+- Tests sometimes pass, sometimes fail → fix test isolation
+- "I'd write this feature faster myself" → spec-writing speed will improve; this is temporary
+- AI keeps going out of scope → add "Out of Scope" section to spec
+- AI acts like it doesn't know the project at session start → apply context management
 
 ---
 
-_Dan Shapiro'nun "5 Levels" çerçevesi baz alınarak hazırlanmıştır._
-_Versiyon 2.0 — Spec kalitesi, context yönetimi, başarısızlık modları ve maliyet dengesi eklendi._
+## Closing Note
+
+You don't learn Level 4 by reading one guide; you learn it by applying the system. In the first few tasks, spec writing will feel slow, setting up reviewer will take time, and context management may feel like extra steps. This is normal.
+
+Apply the guide once. Then look at `tasks/done/`: where BLOCKERs occurred, where specs had scope creep, and which sessions lost context. Focus on those points.
+
+Over time, your spec-writing speed increases. Reviewer BLOCKERs decrease. Session management becomes automatic. Parallel work starts to feel natural.
+
+The core goal does not change: when you sit at your computer in the morning, instead of writing code, **write what you want to exist.**
+
+---
+
+_Based on Dan Shapiro's "5 Levels" framework._
+_Version 2.0 — Added spec quality, context management, failure modes, and cost balance._

@@ -1,245 +1,245 @@
-# Seviye 2 AI Destekli Geliştirme Kılavuzu
+# Level 2 AI-Assisted Development Guide
 
-### Spicy Autocomplete'ten Junior Geliştirici Ortaklığına
+### From Spicy Autocomplete to Junior Developer Partnership
 
-> **Bu kılavuz, Dan Shapiro'nun 5 Seviye serisinin birinci kitabıdır.**
-> Diğer kılavuzlarla birlikte okunmak üzere tasarlanmıştır.
+> **This guide is the first book in Dan Shapiro’s 5 Level series.**
+> It is designed to be read together with the other guides.
 >
-> **Seviye 2'nin özü:** AI artık satır tamamlamıyor —
-> senin yerine düşünüyor. Sen hâlâ her satırı yazıyor gibi
-> hissediyorsun, ama aslında AI ile birlikte yazıyorsun.
-> Rol değişmedi, hız değişti.
+> **The essence of Level 2:** AI no longer just completes lines —
+> it thinks on your behalf. You still feel like
+> you’re writing every line, but in reality you are writing with AI.
+> The role didn’t change, the speed did.
 
 ---
 
-## Bu Seri Hakkında
+## About This Series
 
-| Kılavuz                                               | Seviye       | Rol                    | Bottleneck        |
-| ----------------------------------------------------- | ------------ | ---------------------- | ----------------- |
-| **Bu kılavuz**                                        | **Seviye 2** | **Geliştirici + AI**   | **Yazma hızı**    |
-| [Seviye 3 Kılavuzu](../guides/level3-ai-guideline.md) | Seviye 3     | Geliştirici → Yönetici | Review kapasitesi |
-| [Seviye 4 Kılavuzu](../guides/level4-ai-guideline.md) | Seviye 4     | Yönetici → PM          | Spec netliği      |
-| [Seviye 5 Kılavuzu](../guides/level5-ai-guideline.md) | Seviye 5     | PM → Executive         | Doğrulama sistemi |
-
----
-
-## Nerede Duruyorsun?
-
-**Seviye 2'desin eğer:**
-
-- Cursor, Claude veya GitHub Copilot'u aktif kullanıyorsun
-- AI'ın önerilerini sık sık kabul ediyorsun ama her satırı sen yönlendiriyorsun
-- AI olmadan da aynı şeyi yapabilirsin — sadece daha yavaş
-- "AI bana yardım ediyor" diyorsun, "AI yazıyor" değil
-
-**Seviye 1'den geliyorsun eğer:**
-
-- Şimdiye kadar AI'ı arama motoru gibi kullandın
-- Bazen AI'dan kod snippet'i alıp yapıştırdın
-- AI'ın önerilerini çoğunlukla reddettin veya küçük düzeltmelerle kabul ettin
-
-**Seviye 3'e geçmeye hazırsın eğer:**
-
-- AI'a tek satır değil, tüm fonksiyon yazdırabiliyorsun
-- AI'ın ürettiği kodu okuyup anlıyorsun, satır satır izlemiyorsun
-- "AI yanlış yazdı" yerine "AI'ya yanlış anlattım" demeye başladın
-- Büyük bir özelliği parçalara bölebiliyorsun
+| Guide                                                | Level       | Role                | Bottleneck          |
+| ---------------------------------------------------- | ----------- | ------------------- | ------------------- |
+| **This guide**                                       | **Level 2** | **Developer + AI**  | **Writing speed**   |
+| [Level 3 Guide](../guides/level3-ai-guideline.en.md) | Level 3     | Developer → Manager | Review capacity     |
+| [Level 4 Guide](../guides/level4-ai-guideline.en.md) | Level 4     | Manager → PM        | Spec clarity        |
+| [Level 5 Guide](../guides/level5-ai-guideline.en.md) | Level 5     | PM → Executive      | Verification system |
 
 ---
 
-## İçindekiler
+## Where Do You Stand?
 
-1. [Zihin Modu: Seviye 2 Nasıl Düşünür](#1-zihin-modu)
-2. [Araç Seçimi ve Kurulum](#2-araç-seçimi-ve-kurulum)
-3. [Temel Kullanım Kalıpları](#3-temel-kullanım-kalıpları)
-4. [Bağlam Yönetimi](#4-bağlam-yönetimi)
-5. [Kod Tamamlama ve İnline Üretim](#5-kod-tamamlama-ve-inline-üretim)
-6. [Chat Tabanlı Geliştirme](#6-chat-tabanlı-geliştirme)
-7. [Hata Ayıklama ve Debug](#7-hata-ayıklama-ve-debug)
-8. [Refactor ve İyileştirme](#8-refactor-ve-iyileştirme)
-9. [AI ile Etkili İletişim](#9-ai-ile-etkili-iletişim)
-10. [Seviye 2'nin Tuzakları](#10-seviye-2nin-tuzakları)
-11. [Başarısızlık Modları ve Kurtarma](#11-başarısızlık-modları-ve-kurtarma)
-12. [Seviye 3'e Geçiş Hazırlığı](#12-seviye-3e-geçiş-hazırlığı)
-13. [Seviye 2 Olgunluk Kontrol Listesi](#13-seviye-2-olgunluk-kontrol-listesi)
+**You are at Level 2 if:**
+
+- You actively use Cursor, Claude, or GitHub Copilot
+- You often accept AI suggestions, but you still guide every line
+- You could do the same work without AI — just more slowly
+- You say “AI is helping me,” not “AI is writing”
+
+**You’re coming from Level 1 if:**
+
+- Until now, you used AI like a search engine
+- Sometimes you copied and pasted code snippets from AI
+- You mostly rejected AI suggestions, or accepted them with minor edits
+
+**You’re ready to move to Level 3 if:**
+
+- You can have AI write whole functions, not just single lines
+- You can read and understand AI-generated code without tracing line by line
+- You have started saying “I explained it wrong to AI” instead of “AI wrote it wrong”
+- You can break a large feature into parts
 
 ---
 
-## 1. Zihin Modu
+## Table of Contents
 
-### Seviye 1'den Seviye 2'ye Geçişin Özü
+1. [Mindset: How Level 2 Thinks](#1-mindset)
+2. [Tool Selection and Setup](#2-tool-selection-and-setup)
+3. [Core Usage Patterns](#3-core-usage-patterns)
+4. [Context Management](#4-context-management)
+5. [Code Completion and Inline Generation](#5-code-completion-and-inline-generation)
+6. [Chat-Based Development](#6-chat-based-development)
+7. [Troubleshooting and Debugging](#7-troubleshooting-and-debugging)
+8. [Refactoring and Improvement](#8-refactoring-and-improvement)
+9. [Effective Communication with AI](#9-effective-communication-with-ai)
+10. [Level 2 Pitfalls](#10-level-2-pitfalls)
+11. [Failure Modes and Recovery](#11-failure-modes-and-recovery)
+12. [Preparing for Transition to Level 3](#12-preparing-for-transition-to-level-3)
+13. [Level 2 Maturity Checklist](#13-level-2-maturity-checklist)
 
-Seviye 1'de AI bir araçtı — ihtiyaç duyunca başvurduğun, sonra kapattığın.
-Seviye 2'de AI bir ortak — her zaman açık, her zaman düşünen.
+---
 
-|                          | Seviye 1             | Seviye 2                         |
-| ------------------------ | -------------------- | -------------------------------- |
-| **AI ne zaman açık**     | İhtiyaç duyunca      | Her zaman                        |
-| **Ne için kullanılır**   | Arama, snippet       | Birlikte yazma                   |
-| **Direktif tarzı**       | "Şu regex ne demek?" | "Bu fonksiyonu birlikte yazalım" |
-| **Kodu kim yazar**       | Sen                  | Sen + AI, birlikte               |
-| **AI öneri kabul oranı** | Düşük                | Yüksek                           |
-| **Kod sahipliği**        | Tamamen seninki      | Ortak üretim                     |
+## 1. Mindset
 
-### Seviye 2'nin Temel Gerçeği
+### The Core of Moving from Level 1 to Level 2
 
-Seviye 2'de hız kazancı gerçektir — ama neden kazandığını doğru anlamak önemlidir.
+At Level 1, AI was a tool — you used it when needed, then closed it.
+At Level 2, AI is a partner — always on, always thinking.
+
+|                                   | Level 1                      | Level 2                              |
+| --------------------------------- | ---------------------------- | ------------------------------------ |
+| **When AI is active**             | When needed                  | Always                               |
+| **What it’s used for**            | Search, snippets             | Writing together                     |
+| **Directive style**               | “What does this regex mean?” | “Let’s write this function together” |
+| **Who writes the code**           | You                          | You + AI, together                   |
+| **AI suggestion acceptance rate** | Low                          | High                                 |
+| **Code ownership**                | Fully yours                  | Shared production                    |
+
+### The Fundamental Truth of Level 2
+
+The speed gain at Level 2 is real — but understanding why you gain it is important.
 
 ```
 ┌──────────────────────────────────────────────────┐
-│             SEVİYE 2 DENKLEMİ                    │
+│               LEVEL 2 EQUATION                  │
 │                                                  │
-│   Sen Yönlendir  +  AI Tamamlasın  =  Hız        │
+│   You Direct  +  AI Completes  =  Speed          │
 │                                                  │
-│   Yönlendirme olmadan AI rastgele üretir.        │
-│   Kontrol kaybetmeden hız kazanırsın.            │
+│   Without direction, AI generates randomly.      │
+│   You gain speed without losing control.         │
 └──────────────────────────────────────────────────┘
 ```
 
-**Hız nereden geliyor?**
+**Where the speed comes from:**
 
-- Boilerplate kodu artık yazmıyorsun
-- Syntax'ı hatırlamak için durmuyorsun
-- Tekrarlayan pattern'ları bir kez gösterip devamını AI'a bırakıyorsun
-- Test ve dokümantasyon için zaman harcamıyorsun
+- You no longer write boilerplate code
+- You no longer stop to remember syntax
+- You show repetitive patterns once, then let AI continue
+- You spend less time on tests and documentation
 
-**Hız nereden gelmiyor?**
+**Where the speed does not come from:**
 
-- Düşünme sürecin hızlanmadı — bu Seviye 2'de değişmez
-- Mimari kararlar hâlâ sana ait
-- Kod doğruluğunu kontrol etmek hâlâ sana ait
+- Your thinking process did not speed up — this does not change at Level 2
+- Architectural decisions are still yours
+- Verifying code correctness is still yours
 
-### Shapiro'nun Uyarısı
+### Shapiro’s Warning
 
-Shapiro'nun çerçevesindeki en kritik noktalardan biri Seviye 2 için söylediğidir:
+One of the most critical points in Shapiro’s framework for Level 2 is this:
 
-> _"Çoğu 'AI-native' geliştirici burada. Ve burada bitirdiklerini sanıyorlar. Bitirmediler."_
+> _“Most ‘AI-native’ developers are here. And they think they’re done here. They are not.”_
 
-Seviye 2 iyi hissettiriyor. Hızlanıyorsun, verimlisin, "AI kullanıyorum" diyebiliyorsun. Bu his yanıltıcıdır — çünkü gerçek kazanım Seviye 3 ve ötesindedir. Seviye 2, geçiş noktasıdır; son durak değil.
+Level 2 feels good. You’re faster, efficient, and can say “I use AI.” That feeling is misleading — because the real gain is in Level 3 and beyond. Level 2 is a transition point, not the final stop.
 
 ---
 
-## 2. Araç Seçimi ve Kurulum
+## 2. Tool Selection and Setup
 
-### 2.1 Seviye 2 İçin Doğru Araç
+### 2.1 The Right Tool for Level 2
 
-Tüm AI kodlama araçları Seviye 2 için aynı değildir. İki temel kategori vardır:
+Not all AI coding tools are the same for Level 2. There are two basic categories:
 
-**Satır tamamlama araçları (Seviye 1-2 arası):**
+**Line completion tools (between Level 1 and 2):**
 
-- GitHub Copilot (temel mod)
+- GitHub Copilot (basic mode)
 - Tabnine
 - Codeium
 
-Bu araçlar yazdıkça tamamlar. Seviye 2 için kullanılabilir ama sınırlıdır.
+These tools complete as you type. They are usable for Level 2 but limited.
 
-**Chat + tamamlama araçları (Seviye 2 için ideal):**
+**Chat + completion tools (ideal for Level 2):**
 
 - Cursor
 - Windsurf
-- Claude (web/API) + herhangi bir editör
+- Claude (web/API) + any editor
 - GitHub Copilot Chat
 
-Bu araçlar hem satır tamamlar hem de sohbet ederek büyük bloklar üretir. Seviye 2'nin tam potansiyelini bunlarla elde edersin.
+These tools both complete lines and generate large blocks through chat. You get the full potential of Level 2 with them.
 
-**Öneri:** Cursor veya Windsurf ile başla. Her ikisi de chat + tamamlama + dosya bazında anlayışı tek arayüzde sunuyor.
+**Recommendation:** Start with Cursor or Windsurf. Both offer chat + completion + file-level understanding in one interface.
 
-### 2.2 Cursor Kurulumu
+### 2.2 Cursor Setup
 
 ```bash
-# cursor.com'dan indir ve kur
+# Download and install from cursor.com
 
-# İlk açılışta:
-# 1. OpenAI veya Anthropic API key gir (veya Cursor Pro'ya abone ol)
-# 2. VS Code ayarlarını import et (varsa)
-# 3. Tercih ettiğin modeli seç: claude-sonnet-4-6 önerilir
+# At first launch:
+# 1. Enter your OpenAI or Anthropic API key (or subscribe to Cursor Pro)
+# 2. Import VS Code settings (if any)
+# 3. Choose your preferred model: claude-sonnet-4-6 is recommended
 ```
 
-**Cursor'da temel kısayollar:**
+**Core shortcuts in Cursor:**
 
-| Kısayol                        | İşlev                                          |
-| ------------------------------ | ---------------------------------------------- |
-| `Tab`                          | Satır tamamlamayı kabul et                     |
-| `Esc`                          | Tamamlamayı reddet                             |
-| `Ctrl+K` (Win) / `Cmd+K` (Mac) | Inline düzenleme — seçili kodu AI ile değiştir |
-| `Ctrl+L` / `Cmd+L`             | Chat panelini aç                               |
-| `Ctrl+I` / `Cmd+I`             | Composer — çok dosyalı değişiklik              |
-| `@` (chat içinde)              | Dosya, klasör veya dokümana referans ver       |
+| Shortcut                       | Function                                      |
+| ------------------------------ | --------------------------------------------- |
+| `Tab`                          | Accept line completion                        |
+| `Esc`                          | Reject completion                             |
+| `Ctrl+K` (Win) / `Cmd+K` (Mac) | Inline editing — change selected code with AI |
+| `Ctrl+L` / `Cmd+L`             | Open chat panel                               |
+| `Ctrl+I` / `Cmd+I`             | Composer — multi-file change                  |
+| `@` (inside chat)              | Reference file, folder, or document           |
 
-### 2.3 GitHub Copilot Kurulumu
+### 2.3 GitHub Copilot Setup
 
 ```bash
-# VS Code eklentisini yükle
+# Install the VS Code extension
 code --install-extension GitHub.copilot
 code --install-extension GitHub.copilot-chat
 
-# Oturum aç
-# VS Code komut paleti → "GitHub Copilot: Sign In"
+# Sign in
+# VS Code command palette → "GitHub Copilot: Sign In"
 ```
 
-**Copilot Chat kısayolları:**
+**Copilot Chat shortcuts:**
 
-| Kısayol            | İşlev                             |
-| ------------------ | --------------------------------- |
-| `Ctrl+I` / `Cmd+I` | Inline chat — seçili kod üzerinde |
-| `Ctrl+Shift+I`     | Chat paneli                       |
-| `/explain`         | Seçili kodu açıkla                |
-| `/fix`             | Hatayı düzelt                     |
-| `/tests`           | Test yaz                          |
-| `/doc`             | Dokümantasyon yaz                 |
+| Shortcut           | Function                       |
+| ------------------ | ------------------------------ |
+| `Ctrl+I` / `Cmd+I` | Inline chat — on selected code |
+| `Ctrl+Shift+I`     | Chat panel                     |
+| `/explain`         | Explain selected code          |
+| `/fix`             | Fix the error                  |
+| `/tests`           | Write tests                    |
+| `/doc`             | Write documentation            |
 
-### 2.4 Temel Yapılandırma
+### 2.4 Core Configuration
 
-AI aracını kullanmadan önce şu yapılandırmaları yap. Bu adımlar Seviye 2'nin kalitesini direkt etkiler:
+Before using your AI tool, apply these configurations. These steps directly affect quality at Level 2:
 
-**Editörde dosya dışlama:**
+**Exclude files in editor:**
 
 ```
-# .gitignore ve .cursorignore / .copilotignore
+# .gitignore and .cursorignore / .copilotignore
 .env
 .env.local
 *.secret
 credentials/
 ```
 
-AI'ın hassas dosyalara erişimini engelle.
+Prevent AI from accessing sensitive files.
 
-**Proje bazında AI direktifi:**
-Seviye 2'de CLAUDE.md gibi formal bir dosyaya gerek yok ama bir `.cursorrules` veya `copilot-instructions.md` dosyası oluşturmak bile output kalitesini artırır:
+**Project-level AI directive:**
+At Level 2, you don’t need a formal file like CLAUDE.md yet, but even creating a `.cursorrules` or `copilot-instructions.md` file improves output quality:
 
 ```markdown
-# .cursorrules (Cursor için) veya
+# .cursorrules (for Cursor) or
 
-# .github/copilot-instructions.md (Copilot için)
+# .github/copilot-instructions.md (for Copilot)
 
-Bu proje [Python/TypeScript/vb.] kullanıyor.
-Kod stili: [snake_case/camelCase]
-Test framework: [pytest/Jest/vb.]
-Her fonksiyon için kısa yorum satırı yaz.
-Hata durumlarını sessizce yutma.
+This project uses [Python/TypeScript/etc.].
+Code style: [snake_case/camelCase]
+Test framework: [pytest/Jest/etc.]
+Write a short comment line for every function.
+Do not silently swallow error cases.
 ```
 
 ---
 
-## 3. Temel Kullanım Kalıpları
+## 3. Core Usage Patterns
 
-Seviye 2'de AI'ı ne için, nasıl kullandığın verimliliğini belirler. Şu beş temel kalıp Seviye 2'nin omurgasını oluşturur.
+At Level 2, what you use AI for and how you use it determines your productivity. These five core patterns form the backbone of Level 2.
 
-### 3.1 Kalıp 1: Boilerplate Üretimi
+### 3.1 Pattern 1: Boilerplate Generation
 
-En basit ve en hızlı kazanç. Tekrarlayan yapıları AI'a yaz:
+The simplest and fastest gain. Have AI write repetitive structures:
 
 ```python
-# Sen yaz:
+# You write:
 # FastAPI endpoint for creating a user
 
-# AI tamamlar:
+# AI completes:
 @router.post("/users", response_model=UserResponse, status_code=201)
 async def create_user(
     user_data: UserCreate,
     db: AsyncSession = Depends(get_db)
 ) -> UserResponse:
-    """Yeni kullanıcı oluştur."""
+    """Create a new user."""
     existing = await user_repo.get_by_email(db, user_data.email)
     if existing:
         raise HTTPException(status_code=409, detail="Email already exists")
@@ -247,813 +247,813 @@ async def create_user(
     return UserResponse.from_orm(user)
 ```
 
-**Ne zaman kullan:** Her yeni endpoint, model, component, servis dosyası açarken.
+**When to use:** Whenever opening each new endpoint, model, component, or service file.
 
-### 3.2 Kalıp 2: Pattern Devamı
+### 3.2 Pattern 2: Pattern Continuation
 
-Bir şeyi bir kez yaz, AI devamını getirir:
+Write something once, AI continues the rest:
 
 ```python
-# Sen yazdın:
+# You wrote:
 def validate_email(email: str) -> bool:
-    """Email formatını doğrula."""
+    """Validate email format."""
     pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
     return bool(re.match(pattern, email))
 
 def validate_phone(phone: str) -> bool:
-    # AI buradan devam eder — aynı pattern'ı takip ederek
+    # AI continues from here — following the same pattern
 ```
 
-**Ne zaman kullan:** Seriler halinde benzer fonksiyonlar yazarken, bir dosyaya birden fazla aynı tür şey eklerken.
+**When to use:** While writing similar functions in series, or adding multiple items of the same kind into one file.
 
-### 3.3 Kalıp 3: Dönüşüm
+### 3.3 Pattern 3: Transformation
 
-Mevcut bir şeyi başka bir forma çevir:
+Convert an existing thing into another form:
 
 ```
-# Chat'te:
-"Bu Python fonksiyonunu async hale getir:
-[fonksiyon kodu]"
+# In chat:
+"Make this Python function async:
+[function code]"
 
-"Bu REST endpoint'i GraphQL resolver'a dönüştür"
+"Convert this REST endpoint into a GraphQL resolver"
 
-"Bu class-based component'i functional component'e dönüştür"
+"Convert this class-based component into a functional component"
 ```
 
-**Ne zaman kullan:** Migrasyon işlemlerinde, format değiştirirken, framework değiştirirken.
+**When to use:** During migrations, format changes, or framework changes.
 
-### 3.4 Kalıp 4: Tamamlama ve Genişletme
+### 3.4 Pattern 4: Completion and Expansion
 
-Yarım bıraktığın bir şeyi AI tamamlasın:
+Let AI complete what you left unfinished:
 
 ```typescript
-// Sen başladın:
+// You started:
 interface UserProfile {
   id: string;
   email: string;
-  // AI devam eder: createdAt, updatedAt, role, displayName vb.
+  // AI continues: createdAt, updatedAt, role, displayName, etc.
 }
 
-// Veya chat'te:
-("Bu interface'e CRUD operasyonları için gerekli tüm alanları ekle");
+// Or in chat:
+("Add all fields needed for CRUD operations to this interface");
 ```
 
-### 3.5 Kalıp 5: Açıklama ve Anlama
+### 3.5 Pattern 5: Explanation and Understanding
 
-Anlamadığın kodu AI'a açıklat:
+Have AI explain code you don’t understand:
 
 ```
-"Bu regex ne yapıyor: /^(?=.*[A-Z])(?=.*[0-9]).{8,}$/"
+"What does this regex do: /^(?=.*[A-Z])(?=.*[0-9]).{8,}$/"
 
-"Bu SQL sorgusunu plain English'e çevir"
+"Translate this SQL query into plain English"
 
-"Bu fonksiyonun zaman karmaşıklığını analiz et"
+"Analyze the time complexity of this function"
 ```
 
-**Ne zaman kullan:** Karşılaştığın yabancı kod, kütüphane, veya pattern'ı anlamak için.
+**When to use:** To understand unfamiliar code, library behavior, or pattern you encounter.
 
 ---
 
-## 4. Bağlam Yönetimi
+## 4. Context Management
 
-Seviye 2'de AI'ın en önemli kısıtı: ne kadar bağlam varsa o kadar iyi çalışır. Bağlamı iyi yönetmek, Seviye 2'deki en kritik beceridir.
+The most important limitation of AI at Level 2: the more context it has, the better it works. Managing context well is the most critical skill at Level 2.
 
-### 4.1 Bağlam Nedir
+### 4.1 What Context Is
 
-AI her mesajı bağımsız değerlendirmez — önceki mesajlar, açık dosyalar, ve verilen referanslar onun "bağlamı"dır. Bu bağlam ne kadar zenginse output o kadar isabetli olur.
-
-```
-Az bağlam:
-"Bir validation fonksiyonu yaz"
-→ AI genel bir şey üretir, projeyle alakasız olabilir
-
-Zengin bağlam:
-"Bu projedeki User modelini (src/models/user.py) ve
-mevcut validate_email fonksiyonunu (src/utils/validators.py)
-incele. Aynı pattern'ı kullanarak validate_username fonksiyonu yaz.
-Username: 3-30 karakter, sadece harf/rakam/alt çizgi."
-→ AI projeye uygun, tutarlı bir şey üretir
-```
-
-### 4.2 Cursor'da Bağlam Verme
-
-Cursor'da `@` sembolü bağlam eklemenin en hızlı yoludur:
+AI does not evaluate each message independently — previous messages, open files, and provided references are its “context.” The richer this context is, the more accurate the output becomes.
 
 ```
-# Chat'te:
-"@user_service.py dosyasını incele, aynı pattern'ı kullanarak
-order_service.py dosyasına create_order fonksiyonu ekle"
+Little context:
+"Write a validation function"
+→ AI generates something generic, may be unrelated to the project
 
-"@src/models/ klasörüne bak, yeni bir Payment modeli yaz"
-
-"@README.md dosyasına göre projeyi tanı, sonra şunu yap..."
+Rich context:
+"Review the User model in this project (src/models/user.py) and
+existing validate_email function (src/utils/validators.py).
+Write validate_username function using the same pattern.
+Username: 3-30 characters, letters/numbers/underscore only."
+→ AI generates something project-appropriate and consistent
 ```
 
-**Bağlam türleri:**
+### 4.2 Providing Context in Cursor
 
-| Sembol      | Ne Ekler                             |
-| ----------- | ------------------------------------ |
-| `@dosya.py` | Belirli bir dosyanın içeriği         |
-| `@klasor/`  | Klasördeki tüm dosyalar              |
-| `@web`      | Web'den arama sonucu                 |
-| `#codebase` | Tüm proje (dikkatli kullan — pahalı) |
-
-### 4.3 Bağlam Miktarını Dengeleme
-
-Çok az bağlam → AI projeye uymayan şey üretir
-Çok fazla bağlam → Yavaş, pahalı, AI odaklanır
-
-**Pratik kural:** İlgili 1-3 dosyayı bağlam olarak ver. Tüm projeyi verme.
-
-### 4.4 Oturum Başında Bağlam Kurma
-
-Uzun bir çalışma seansına başlarken AI'ı projeye oriente et:
+In Cursor, the `@` symbol is the fastest way to add context:
 
 ```
-"Şu an [proje adı] üzerinde çalışıyorum.
-Stack: [Python/FastAPI veya TypeScript/Next.js vb.]
-Şu an ne yapıyorum: [kısa açıklama]
-İlgili dosyalar: @ilgili_dosya.py
+# In chat:
+"Review @user_service.py and add create_order function to
+order_service.py using the same pattern"
 
-[Görev]"
+"Look at @src/models/ folder and write a new Payment model"
+
+"Learn the project based on @README.md, then do this..."
 ```
 
-Bu 3-4 satır, tüm seansın kalitesini artırır.
+**Context types:**
+
+| Symbol      | What It Adds                            |
+| ----------- | --------------------------------------- |
+| `@file.py`  | Contents of a specific file             |
+| `@folder/`  | All files in the folder                 |
+| `@web`      | Web search result                       |
+| `#codebase` | Entire project (use carefully — costly) |
+
+### 4.3 Balancing Context Amount
+
+Too little context → AI generates things that don’t fit the project
+Too much context → Slow, expensive, AI loses focus
+
+**Practical rule:** Provide 1-3 relevant files as context. Do not provide the whole project.
+
+### 4.4 Establishing Context at Session Start
+
+When starting a long work session, orient AI to the project:
+
+```
+"I’m currently working on [project name].
+Stack: [Python/FastAPI or TypeScript/Next.js etc.]
+What I’m doing now: [short explanation]
+Relevant files: @relevant_file.py
+
+[Task]"
+```
+
+These 3-4 lines increase quality across the entire session.
 
 ---
 
-## 5. Kod Tamamlama ve Inline Üretim
+## 5. Code Completion and Inline Generation
 
-### 5.1 Satır Tamamlamayı Verimli Kullanmak
+### 5.1 Using Line Completion Efficiently
 
-Satır tamamlama en basit Seviye 2 özelliğidir ama doğru kullanılmazsa zaman kaybına dönüşür.
+Line completion is the simplest Level 2 feature, but if used poorly it turns into time loss.
 
-**Tamamlamayı kabul etme kararı:**
+**Decision to accept completion:**
 
-Tamamlamayı _hemen_ kabul etme. Okuyup karar ver:
+Don’t accept completion _immediately_. Read and decide:
 
 ```
-✅ Kabul et:
-- Ne yapacağını bildiğin bir şeyi doğru üretiyor
-- Projenin geri kalanıyla tutarlı
-- Güvenlik açığı veya hata yok
+✅ Accept:
+- It correctly generates something you already know how to do
+- It is consistent with the rest of the project
+- No security vulnerability or error
 
-❌ Reddet:
-- Yanlış bir şey yapıyor
-- Projeye uymayan pattern kullanıyor
-- Anlamadığın bir şey üretiyor (önce anla, sonra karar ver)
+❌ Reject:
+- It does something wrong
+- It uses patterns that don’t fit the project
+- It generates something you don’t understand (understand first, then decide)
 ```
 
-**Kısmen kabul etme:**
+**Accept partially:**
 
-Cursor'da `Ctrl+→` (kelime kelime kabul) ile tamamlamanın bir bölümünü alabilirsin. Önerinin başı doğru ama sonu yanlışsa bütünü reddetmek zorunda değilsin.
+In Cursor, with `Ctrl+→` (accept word by word), you can take part of a completion. If the beginning is correct but the ending is wrong, you don’t have to reject everything.
 
-### 5.2 Inline Düzenleme (Cmd+K / Ctrl+K)
+### 5.2 Inline Editing (Cmd+K / Ctrl+K)
 
-Seçili kodu doğrudan AI ile dönüştür — chat'e geçmeden:
+Transform selected code directly with AI — without switching to chat:
 
 ```python
-# Şu kodu seç:
+# Select this code:
 for i in range(len(items)):
     process(items[i])
 
-# Cmd+K → "Bu döngüyü Pythonic yap"
-# AI dönüştürür:
+# Cmd+K → "Make this loop Pythonic"
+# AI transforms:
 for item in items:
     process(item)
 ```
 
-**Güçlü kullanım alanları:**
+**Strong use cases:**
 
 ```
-# Seçili kod üzerinde:
-"Bu fonksiyona type hints ekle"
-"Bu bloğu try-except ile sar"
-"Bu SQL sorgusunu parametreli hale getir"
-"Türkçe yorumları İngilizce'ye çevir"
-"Bu kodu daha okunabilir hale getir"
+# On selected code:
+"Add type hints to this function"
+"Wrap this block with try-except"
+"Make this SQL query parameterized"
+"Translate Turkish comments to English"
+"Make this code more readable"
 ```
 
-### 5.3 Çok Satırlı Inline Üretim
+### 5.3 Multi-Line Inline Generation
 
-Cursor'un Composer özelliği (Cmd+I) ile çok dosyalı değişiklik:
+With Cursor’s Composer feature (Cmd+I), make multi-file changes:
 
 ```
-# Composer'da:
-"src/models/order.py dosyasına Order modeli ekle.
-src/repositories/order_repo.py oluştur, CRUD operasyonlarıyla.
-Mevcut user_repo.py ile aynı pattern'ı kullan."
+# In Composer:
+"Add Order model to src/models/order.py.
+Create src/repositories/order_repo.py with CRUD operations.
+Use the same pattern as existing user_repo.py."
 ```
 
-Bu tek komutla iki dosyada değişiklik yapılır — ama her ikisini de review et.
+This single command changes two files — but review both.
 
 ---
 
-## 6. Chat Tabanlı Geliştirme
+## 6. Chat-Based Development
 
-Chat, Seviye 2'de inline tamamlamadan daha güçlü bir araçtır. Bağlamı daha zengin, direktifi daha esnek.
+Chat is a more powerful tool than inline completion at Level 2. Its context is richer and directives are more flexible.
 
-### 6.1 Chat Kullanım Zamanları
+### 6.1 When to Use Chat
 
-| Inline tamamlama           | Chat                         |
-| -------------------------- | ---------------------------- |
-| Kısa tamamlamalar          | Yeni fonksiyon/sınıf üretimi |
-| Tahmin edilebilir devamlar | Karmaşık açıklamalar         |
-| Pattern takibi             | Birden fazla dosya ilgili    |
-| Hız öncelikli              | Kalite öncelikli             |
+| Inline completion         | Chat                          |
+| ------------------------- | ----------------------------- |
+| Short completions         | New function/class generation |
+| Predictable continuations | Complex explanations          |
+| Pattern tracking          | Multiple related files        |
+| Speed-first               | Quality-first                 |
 
-### 6.2 Etkili Chat Mesajı Formatı
-
-```
-[Bağlam] + [Ne istiyorsun] + [Kısıtlar]
-```
-
-**Örnekler:**
+### 6.2 Effective Chat Message Format
 
 ```
-# Zayıf:
-"Bir cache sistemi yaz"
+[Context] + [What you want] + [Constraints]
+```
 
-# Güçlü:
-"@config.py ve @database.py dosyalarına bak.
-Redis kullanarak sorgu cache sistemi ekle.
-Cache süresi: 5 dakika.
-Sadece GET endpoint'lerini cache'le.
-Mevcut dependency injection pattern'ını kullan."
+**Examples:**
+
+```
+# Weak:
+"Write a cache system"
+
+# Strong:
+"Look at @config.py and @database.py.
+Add a query cache system using Redis.
+Cache duration: 5 minutes.
+Cache only GET endpoints.
+Use the existing dependency injection pattern."
 ```
 
 ```
-# Zayıf:
-"Bu kodu düzelt"
+# Weak:
+"Fix this code"
 
-# Güçlü:
-"@payment_service.py dosyasının 45-67. satırlarında
-race condition riski var. Lock mekanizması ekle.
-Mevcut async yapısını bozmadan."
+# Strong:
+"There is race condition risk in lines 45-67 of
+@payment_service.py. Add lock mechanism.
+Without breaking existing async structure."
 ```
 
-### 6.3 Chat Geçmişini Kullanmak
+### 6.3 Using Chat History
 
-Uzun bir chat seansında AI önceki mesajları hatırlar. Bunu avantaja çevir:
-
-```
-Mesaj 1: "User modelini incele @user.py"
-Mesaj 2: "Şimdi bu modele subscription alanı ekle"  ← referans vermene gerek yok
-Mesaj 3: "Subscription için validation fonksiyonu yaz" ← bağlam hâlâ var
-```
-
-Ama yeni bir konuya geçerken yeni chat aç — eski bağlam yeni konuyu karıştırır.
-
-### 6.4 Slash Komutları
-
-Cursor ve Copilot'ta slash komutları yaygın görevleri hızlandırır:
+In a long chat session, AI remembers previous messages. Turn that into an advantage:
 
 ```
-/explain   → Seçili kodu açıkla
-/fix       → Hatayı düzelt
-/tests     → Test yaz
-/doc       → Dokümantasyon yaz
-/optimize  → Performans iyileştir
+Message 1: "Review User model @user.py"
+Message 2: "Now add subscription field to this model"  ← no need to reference again
+Message 3: "Write validation function for subscription" ← context is still there
+```
+
+But when switching to a new topic, open a new chat — old context will mix with the new topic.
+
+### 6.4 Slash Commands
+
+In Cursor and Copilot, slash commands speed up common tasks:
+
+```
+/explain   → Explain selected code
+/fix       → Fix the error
+/tests     → Write tests
+/doc       → Write documentation
+/optimize  → Improve performance
 ```
 
 ---
 
-## 7. Hata Ayıklama ve Debug
+## 7. Troubleshooting and Debugging
 
-### 7.1 Hata Mesajını Doğru Sunmak
+### 7.1 Presenting Error Messages Correctly
 
-AI'a sadece hata mesajını vermek yeterli değildir. Şu formatı kullan:
+Giving only the error message to AI is not enough. Use this format:
 
 ```
-Hata:
-[tam hata mesajı ve stack trace]
+Error:
+[full error message and stack trace]
 
-Bağlam:
-- Ne yapmaya çalışıyordum: [kısa açıklama]
-- İlgili dosya: @ilgili_dosya.py
-- Son değişiklik: [ne değiştirdin]
+Context:
+- What I was trying to do: [short explanation]
+- Relevant file: @relevant_file.py
+- Last change: [what you changed]
 
-Ne istiyorum:
-1. Hatanın nedenini açıkla
-2. Düzeltme öner
+What I want:
+1. Explain the cause of the error
+2. Suggest a fix
 ```
 
-**Stack trace'i kesmeme.** AI'a tam stack trace ver — hangi satırın hataya yol açtığını görmek için tüm trace gereklidir.
+**Do not cut stack trace.** Give the full stack trace to AI — it needs the whole trace to see which line caused the error.
 
-### 7.2 AI'ın Açıklayamadığı Hatalar
+### 7.2 Errors AI Cannot Explain
 
-Bazı hata türleri AI için zordur çünkü çalışma zamanı bilgisi gerektirirler:
+Some error types are hard for AI because they require runtime information:
 
-- Race condition ve timing sorunları
-- Memory leak'ler
-- Ortam farkından kaynaklanan hatalar (lokal vs. production)
-- Veri tabanı durumuna bağlı hatalar
+- Race conditions and timing issues
+- Memory leaks
+- Environment-difference errors (local vs. production)
+- Database-state-dependent errors
 
-Bu durumlarda önce loglara bak, durumu topla:
+In these cases, first inspect logs and gather the situation:
 
 ```bash
-# Logları incele
+# Review logs
 tail -100 logs/app.log | grep ERROR
 
-# Çalışma zamanı durumunu gör
-# Veritabanını sorgula
-# Network trafiğini incele
+# See runtime state
+# Query the database
+# Inspect network traffic
 ```
 
-Topladığın bilgiyi AI'a ver:
+Provide gathered information to AI:
 
 ```
-"Şu hata sadece şu koşulda oluşuyor: [koşul]
-Log çıktısı: [log]
-Veritabanı durumu o an: [durum]
-Nedenini analiz et."
+"This error occurs only under this condition: [condition]
+Log output: [log]
+Database state at that moment: [state]
+Analyze the cause."
 ```
 
-### 7.3 AI'ın Verdiği Düzeltmeyi Körce Uygulamama
+### 7.3 Don’t Apply AI Fixes Blindly
 
-AI bir düzeltme önerdi — uygulamadan önce şunu kontrol et:
-
-```
-□ Düzeltme mantıklı mı? (Anlıyor musun?)
-□ Başka bir şeyi bozuyor mu?
-□ Geçici bir patch mi, gerçek bir çözüm mü?
-□ Benzer yerlerde de aynı sorun var mı?
-```
-
-Eğer AI'ın önerisini anlamıyorsan, uygulama — önce açıklat:
+AI suggested a fix — before applying, check this:
 
 ```
-"Bu düzeltmeyi uygulamadan önce açıkla:
-- Neden bu çözüm işe yarayacak?
-- Önceki kodun sorunu tam olarak ne?"
+□ Does the fix make sense? (Do you understand it?)
+□ Does it break something else?
+□ Is it a temporary patch or a real solution?
+□ Is the same issue present in similar places?
 ```
 
-### 7.4 Hata Çözme Döngüsü
+If you don’t understand AI’s suggestion, don’t apply — ask for explanation first:
 
 ```
-Hata oluştu
+"Before I apply this fix, explain:
+- Why will this solution work?
+- What exactly was wrong with the previous code?"
+```
+
+### 7.4 Error Resolution Loop
+
+```
+Error occurred
      │
      ▼
-AI'ya tam bağlamla ver
+Give full context to AI
      │
      ▼
-AI düzeltme önerdi
+AI suggested a fix
      │
      ▼
-Düzeltmeyi anlıyor musun?
+Do you understand the fix?
   ┌──┴──┐
- Evet   Hayır
+ Yes    No
   │       │
   ▼       ▼
-Uygula  Açıklat, sonra uygula
+Apply   Ask explanation, then apply
   │
   ▼
-Test et — düzeldi mi?
+Test — fixed?
   ┌──┴──┐
- Evet   Hayır
+ Yes    No
   │       │
   ▼       ▼
-Devam   Yeni bilgiyle tekrar ver
+Continue Give again with new information
 ```
 
 ---
 
-## 8. Refactor ve İyileştirme
+## 8. Refactoring and Improvement
 
-### 8.1 Küçük Refactor'lar
+### 8.1 Small Refactors
 
-Seviye 2'de refactor'ın en verimli kullanım alanı küçük, odaklı iyileştirmelerdir:
+At Level 2, the most efficient use of refactoring is small, focused improvements:
 
 ```python
-# Seçili kodu işaret et, Cmd+K:
-"Bu fonksiyonu DRY prensibine göre iyileştir"
-"Bu if-else zincirini daha okunabilir yap"
-"Bu magic number'ları sabit olarak tanımla"
-"Bu döngüyü list comprehension'a çevir"
+# Mark selected code, Cmd+K:
+"Improve this function according to DRY principle"
+"Make this if-else chain more readable"
+"Define these magic numbers as constants"
+"Convert this loop to list comprehension"
 ```
 
-### 8.2 İsimlendirme İyileştirmesi
+### 8.2 Naming Improvement
 
 ```
-# Chat'te:
-"@utils.py dosyasındaki fonksiyon isimlerini gözden geçir.
-Ne yaptıklarını açık ifade eden isimler öner.
-Değişiklik yapma — sadece önerileri listele."
+# In chat:
+"Review function names in @utils.py.
+Suggest names that clearly express what they do.
+Do not make changes — only list suggestions."
 ```
 
-AI önce liste sunsun, sen onaylayacaklarını seç, sonra uygulasın.
+Let AI present a list first, choose what you approve, then apply.
 
-### 8.3 Dokümantasyon Ekleme
+### 8.3 Adding Documentation
 
 ```
-# Seçili fonksiyon üzerinde:
-"Bu fonksiyona docstring ekle:
-- Ne yapıyor
-- Parametreler ve tipleri
-- Return değeri
-- Hata durumları"
+# On selected function:
+"Add a docstring to this function:
+- What it does
+- Parameters and types
+- Return value
+- Error cases"
 ```
 
-### 8.4 Büyük Refactor'lardan Kaçın
+### 8.4 Avoid Large Refactors
 
-Seviye 2'de büyük refactor işlemleri (tüm modülü yeniden yaz, mimariyi değiştir) risklidir. AI büyük değişikliği doğru başlatır ama yanlış yöne gidince geri dönmek zordur.
+At Level 2, large refactor operations (rewriting an entire module, changing architecture) are risky. AI starts large changes correctly, but when it goes in the wrong direction, it is hard to return.
 
-**Kural:** Seviye 2'de bir refactor 30 dakikadan uzun sürecekse, parçalara böl. Her parça ayrı onaylansın.
+**Rule:** If a refactor will take longer than 30 minutes at Level 2, split it into parts. Each part should be approved separately.
 
 ---
 
-## 9. AI ile Etkili İletişim
+## 9. Effective Communication with AI
 
-Seviye 2'de AI'ın ne kadar iyi çalıştığını büyük ölçüde onunla nasıl konuştuğun belirler.
+At Level 2, how well AI works is largely determined by how you talk to it.
 
-### 9.1 Netlik Piramidi
+### 9.1 Clarity Pyramid
 
 ```
                 ┌────────────┐
-                │  Kısıtlar  │  ← En çok etkileyen
+                │ Constraints│  ← Most influential
                 └────────────┘
            ┌──────────────────────┐
-           │  Beklenen çıktı      │
+           │  Expected output     │
            └──────────────────────┘
       ┌──────────────────────────────┐
-      │  Bağlam (dosya/proje/durum) │
+      │  Context (file/project/state)│
       └──────────────────────────────┘
   ┌──────────────────────────────────────┐
-  │  Ne istiyorsun (görev tanımı)        │
+  │  What you want (task definition)     │
   └──────────────────────────────────────┘
 ```
 
-Kısıtlar ne kadar net olursa output o kadar isabetli olur.
+The clearer your constraints are, the more accurate the output.
 
-### 9.2 Kötü ve İyi Direktif Örnekleri
+### 9.2 Bad and Good Directive Examples
 
-**Genel görev:**
-
-```
-❌ "Bir login sistemi yaz"
-
-✅ "Email + şifre ile login endpoint'i yaz.
-Başarılı girişte JWT token dönsün.
-Şifreyi bcrypt ile karşılaştır.
-Hatalı girişte 401 dönsün.
-@auth_utils.py dosyasındaki mevcut JWT helper'ı kullan."
-```
-
-**Düzeltme:**
+**General task:**
 
 ```
-❌ "Bu kodu düzelt"
+❌ "Write a login system"
 
-✅ "@payment.py dosyasının 34. satırında None check eksik.
-amount parametresi None gelirse ValueError fırlat.
-Sadece bu satırı düzelt."
+✅ "Write an email + password login endpoint.
+Return JWT token on successful login.
+Compare password with bcrypt.
+Return 401 on failed login.
+Use existing JWT helper in @auth_utils.py."
 ```
 
-**Açıklama:**
+**Fix:**
 
 ```
-❌ "Bu ne yapıyor?"
+❌ "Fix this code"
 
-✅ "Bu decorator'ın işlevini açıkla ve gerçek bir kullanım
-örneği ver: @cache(ttl=300)"
+✅ "There is a missing None check in line 34 of @payment.py.
+If amount parameter is None, raise ValueError.
+Fix only this line."
 ```
 
-### 9.3 Yinelemeli İyileştirme
-
-AI ilk seferinde mükemmel üretmeyebilir. Yinelemeli iyileştirme yapabilirsin — ama her adım net bir direktifle olmalı:
+**Explanation:**
 
 ```
-# İlk üretim sonrası:
-"İyi ama şu sorunlar var:
-1. Error handling eksik — ValueError durumunu ekle
-2. Return type hint yok — ekle
-Sadece bunları düzelt, başka bir şeye dokunma."
+❌ "What does this do?"
 
-# Sonraki turda:
-"Şimdi bu fonksiyon için unit test yaz."
+✅ "Explain this decorator’s function and give a real usage
+example: @cache(ttl=300)"
 ```
 
-### 9.4 "Bilmiyorum" Demesine İzin Ver
+### 9.3 Iterative Improvement
 
-AI bazen yanlış bir şey üretmek yerine belirsizliği kabul etmeli. Bunu teşvik et:
+AI may not produce perfect output on first try. You can improve iteratively — but each step must use a clear directive:
 
 ```
-"Eğer bu konuda emin değilsen veya birden fazla geçerli
-yaklaşım varsa, alternatifleri listele ve tradeoff'larını açıkla.
-Rastgele bir seçim yapma."
+# After first generation:
+"Good, but there are these issues:
+1. Missing error handling — add ValueError case
+2. Missing return type hint — add it
+Fix only these, don’t touch anything else."
+
+# In next round:
+"Now write unit tests for this function."
+```
+
+### 9.4 Let It Say “I Don’t Know”
+
+AI should sometimes acknowledge uncertainty instead of generating something wrong. Encourage this:
+
+```
+"If you are unsure on this topic or if there are multiple valid
+approaches, list alternatives and explain their tradeoffs.
+Do not make a random choice."
 ```
 
 ---
 
-## 10. Seviye 2'nin Tuzakları
+## 10. Level 2 Pitfalls
 
-Seviye 2'ye geçen geliştiricilerin büyük çoğunluğu aynı tuzaklara düşer.
+The vast majority of developers moving to Level 2 fall into the same traps.
 
-### 10.1 Tuzak: Anlamadan Kabul Etmek
+### 10.1 Trap: Accepting Without Understanding
 
-**Belirti:** AI bir şey üretiyor, çalışıyor gibi görünüyor, merge ediyorsun. Ne yaptığını bilmiyorsun.
+**Symptom:** AI generates something, it seems to work, you merge it. You don’t know what it does.
 
-**Neden tehlikeli:** Hata oluştuğunda ne yapacağını bilmiyorsun. Zamanla sistemin kendi yazdığın değil, anlamadığın koddan oluşuyor.
+**Why it’s dangerous:** When an error occurs, you don’t know what to do. Over time, your system becomes code you don’t understand, not code you wrote.
 
-**Çözüm:**
+**Solution:**
 
 ```
-Anlamadığın her kod bloğu için önce sor:
-"Bu kısımda ne yapıyor ve neden bu yaklaşımı kullandın?
-[kod bloğu]"
+For every code block you don’t understand, ask first:
+"What is this part doing and why did you use this approach?
+[code block]"
 ```
 
-Anlayıncaya kadar merge etme.
+Don’t merge until you understand.
 
 ---
 
-### 10.2 Tuzak: Her Şeyi AI'ya Sormak
+### 10.2 Trap: Asking AI for Everything
 
-**Belirti:** 5 dakika çözebileceğin basit bir problemi bile AI'ya götürüyorsun. AI olmadan hiçbir şey yapamaz hale geliyorsun.
+**Symptom:** You bring even a simple problem you could solve in 5 minutes to AI. You become unable to do anything without AI.
 
-**Neden tehlikeli:** Beceriler köreliyor. AI erişimin olmadığı bir durumda çaresiz kalıyorsun.
+**Why it’s dangerous:** Skills get dull. In a situation where AI access is unavailable, you are helpless.
 
-**Çözüm:** 10 dakika kendin dene, çözemezsen AI'ya sor. Bu sınır yapay ama etkili.
-
----
-
-### 10.3 Tuzak: Bağlam Vermeden Üretim Beklemek
-
-**Belirti:** "Bir authentication sistemi yaz" deyip projeye uymayan generic bir şey alıyorsun, sonra "AI iyi değil" diyorsun.
-
-**Gerçek:** AI bağlam olmadan tahmin eder. Yanlış tahmin → kötü output.
-
-**Çözüm:** Bağlam verme alışkanlığını edinene kadar her direktifin başına şunu ekle: "Bu projedeki [ilgili dosya]'ya bak. Aynı pattern'ı kullanarak..."
+**Solution:** Try on your own for 10 minutes; if you can’t solve it, ask AI. This limit is artificial but effective.
 
 ---
 
-### 10.4 Tuzak: Sonsuz Düzeltme Döngüsü
+### 10.3 Trap: Expecting Generation Without Context
 
-**Belirti:** AI bir şey üretiyor → sen düzeltiyorsun → AI tekrar üretiyor → sen tekrar düzeltiyorsun. 6 tur sonra hâlâ bitmedi.
+**Symptom:** You say “write an authentication system” and get something generic that does not fit the project, then say “AI is not good.”
 
-**Neden oluşur:** İlk direktif yeterince net değildi. Her düzeltme yeni bir belirsizlik açıyor.
+**Reality:** AI guesses without context. Wrong guess → bad output.
 
-**Çözüm:** 3 turdan sonra dur. Direktifi sıfırdan, daha net yaz:
+**Solution:** Until giving context becomes a habit, add this at the start of every directive: “Look at [relevant file] in this project. Using the same pattern...”
+
+---
+
+### 10.4 Trap: Endless Correction Loop
+
+**Symptom:** AI generates something → you fix it → AI regenerates → you fix again. After 6 rounds it’s still not done.
+
+**Why it happens:** Initial directive was not clear enough. Each correction opens a new ambiguity.
+
+**Solution:** Stop after 3 rounds. Rewrite the directive from scratch, more clearly:
 
 ```bash
-# Chat geçmişini temizle (yeni chat aç)
-# Öğrendiklerini kısıtlar olarak ekleyerek yeniden yaz:
+# Clear chat history (open new chat)
+# Rewrite by adding what you learned as constraints:
 
-"Şu kısıtlarla [görev]:
-- [Öğrenilen kısıt 1]
-- [Öğrenilen kısıt 2]
-- [Öğrenilen kısıt 3]"
+"[Task] with these constraints:
+- [Learned constraint 1]
+- [Learned constraint 2]
+- [Learned constraint 3]"
 ```
 
 ---
 
-### 10.5 Tuzak: Güvenlik Körlüğü
+### 10.5 Trap: Security Blindness
 
-**Belirti:** AI'ın ürettiği kodda güvenlik açıkları var ama fark etmiyorsun.
+**Symptom:** There are security vulnerabilities in AI-generated code, but you don’t notice.
 
-**Yaygın güvenlik hataları AI üretiminde:**
+**Common security mistakes in AI-generated output:**
 
-- SQL injection — raw string kullanımı
-- Hardcoded secret — API key veya şifre kod içinde
-- Validate edilmemiş kullanıcı girdisi
-- Hatalı authentication kontrolü
+- SQL injection — raw string usage
+- Hardcoded secret — API key or password in code
+- Unvalidated user input
+- Faulty authentication control
 
-**Kontrol listesi — her AI üretiminde:**
-
-```
-□ Kullanıcı girdisi validate ediliyor mu?
-□ SQL sorguları parametreli mi?
-□ Hardcoded secret var mı?
-□ Authentication/authorization kontrolü yapılıyor mu?
-□ Hata mesajları hassas bilgi sızdırıyor mu?
-```
-
----
-
-### 10.6 Tuzak: Kötü Commit Geçmişi
-
-**Belirti:** "AI ile düzelttim", "AI yardımıyla refactor" gibi anlamsız commit mesajları birikiyor.
-
-**Sonuç:** Git geçmişi okunamaz hale geliyor. 3 ay sonra ne değiştiğini anlamak imkansız.
-
-**Çözüm:** AI kodu yazmış olsa da commit mesajını sen yaz. Conventional Commits formatını kullan:
+**Checklist — for every AI generation:**
 
 ```
-feat(auth): JWT refresh token implementasyonu ekle
-fix(payment): None amount durumunda hata düzeltildi
-refactor(user): Repository pattern'a geçiş
+□ Is user input validated?
+□ Are SQL queries parameterized?
+□ Is there any hardcoded secret?
+□ Is authentication/authorization control implemented?
+□ Do error messages leak sensitive information?
 ```
 
 ---
 
-## 11. Başarısızlık Modları ve Kurtarma
+### 10.6 Trap: Poor Commit History
 
-### 11.1 Başarısızlık Modu: Halüsinasyon
+**Symptom:** Meaningless commit messages like “fixed with AI”, “refactor with AI help” accumulate.
 
-**Belirti:** AI var olmayan bir kütüphane fonksiyonu kullandı, yanlış API endpoint'i referans aldı, veya gerçekte olmayan bir davranışı açıkladı.
+**Result:** Git history becomes unreadable. After 3 months, understanding what changed becomes impossible.
 
-**Belirti işaretleri:**
-
-- Import edilen modül bulunamıyor
-- Çağrılan fonksiyon mevcut değil
-- Açıklama dökümantasyonla çelişiyor
-
-**Kurtarma:**
+**Solution:** Even if AI wrote the code, you write the commit message. Use Conventional Commits format:
 
 ```
-1. Resmi dökümantasyonu kontrol et
-2. AI'a bildir: "Bu fonksiyon mevcut değil.
-   [kütüphane] için doğru API'yi bul ve kullan."
-3. AI'ın önerdiği çözümü dökümantasyonla doğrula
+feat(auth): add JWT refresh token implementation
+fix(payment): fixed error when amount is None
+refactor(user): migrate to repository pattern
 ```
-
-**Önlem:** Önemli kütüphane API'lerini AI'a sormak yerine resmi dökümantasyondan doğrula. AI doğrulama için değil, üretim için kullan.
 
 ---
 
-### 11.2 Başarısızlık Modu: Bağlam Kayması
+## 11. Failure Modes and Recovery
 
-**Belirti:** Uzun bir chat seansında AI projenin başında verdiğin bilgileri "unuttu". Daha önce konuştuğun bir şeyi bilmiyormuş gibi davranıyor.
+### 11.1 Failure Mode: Hallucination
 
-**Kurtarma:**
+**Symptom:** AI used a non-existent library function, referenced the wrong API endpoint, or explained behavior that does not actually exist.
+
+**Symptom indicators:**
+
+- Imported module cannot be found
+- Called function does not exist
+- Explanation contradicts documentation
+
+**Recovery:**
 
 ```
-1. Yeni chat aç
-2. Bağlamı tekrar ver: @ilgili_dosyalar
-3. Devam et
+1. Check official documentation
+2. Tell AI: "This function does not exist.
+   Find and use the correct API for [library]."
+3. Verify AI’s suggested solution with documentation
 ```
 
-**Önlem:** Uzun seansları kısa tut. Bir konu bittiğinde yeni chat aç. Context penceresinin sınırlı olduğunu unutma.
+**Prevention:** Instead of asking AI for important library APIs, verify from official documentation. Use AI for generation, not verification.
 
 ---
 
-### 11.3 Başarısızlık Modu: Kapsam Sürünmesi
+### 11.2 Failure Mode: Context Drift
 
-**Belirti:** Bir şey istedin, AI onu yaptı ama yanında başka dosyalara da dokundu, eklediğin şeyler olmadan da iyi çalışıyordu.
+**Symptom:** In a long chat session, AI “forgets” information you gave at the beginning of the project. It behaves as if it doesn’t know what you discussed earlier.
 
-**Kurtarma:**
+**Recovery:**
+
+```
+1. Open a new chat
+2. Provide context again: @relevant_files
+3. Continue
+```
+
+**Prevention:** Keep long sessions short. Open a new chat when one topic is done. Remember that the context window is limited.
+
+---
+
+### 11.3 Failure Mode: Scope Creep
+
+**Symptom:** You asked for one thing, AI did it but also touched other files; things you added worked fine even without those changes.
+
+**Recovery:**
 
 ```bash
-# Hangi dosyalar değişti?
+# Which files changed?
 git diff --stat
 
-# İstemediğin değişiklikleri geri al
-git checkout -- istenmeyen_dosya.py
+# Revert unwanted changes
+git checkout -- unwanted_file.py
 ```
 
-**Önlem:** Her direktife ekle: "Sadece [X dosyası]'nı değiştir. Başka hiçbir dosyaya dokunma."
+**Prevention:** Add this to every directive: “Only change [X file]. Do not touch any other file.”
 
 ---
 
-### 11.4 Başarısızlık Modu: Test Yok, Hata Birikmesi
+### 11.4 Failure Mode: No Tests, Error Accumulation
 
-**Belirti:** AI hızlı üretiyor, her şey çalışıyor gibi görünüyor, ama zamanla sistemde birikmiş hatalar çıkmaya başlıyor. Testsiz kod tabanı kırılgan.
+**Symptom:** AI generates quickly, everything seems to work, but over time accumulated errors begin appearing in the system. A testless codebase is fragile.
 
-**Kurtarma:**
+**Recovery:**
 
 ```
-1. Sorunlu modülü tespit et
-2. AI'a test yazdır:
-   "src/services/order_service.py için unit testler yaz.
-   Özellikle edge case'lere odaklan."
-3. Testleri çalıştır, kaç tanesi fail ediyor?
-4. Fail olan testleri AI ile düzelt
+1. Identify the problematic module
+2. Ask AI to write tests:
+   "Write unit tests for src/services/order_service.py.
+   Focus especially on edge cases."
+3. Run tests, how many fail?
+4. Fix failing tests with AI
 ```
 
-**Önlem:** Seviye 2'de test zorunlu değil ama Seviye 3'e geçişin önündeki en büyük engeldir. Alışkanlığı şimdi başlat: her yeni fonksiyon için basit bir test.
+**Prevention:** Testing is not mandatory at Level 2, but it is the biggest obstacle to moving to Level 3. Start the habit now: one simple test for each new function.
 
 ---
 
-## 12. Seviye 3'e Geçiş Hazırlığı
+## 12. Preparing for Transition to Level 3
 
-### 12.1 Seviye 3 Nedir, Neden Farklı
+### 12.1 What Level 3 Is, Why It’s Different
 
-Seviye 2'de AI yardımcın. Sen yönetiyorsun, AI tamamlıyor.
-Seviye 3'te AI geliştirici. AI yazıyor, sen yönetiyorsun.
+At Level 2, AI is your assistant. You manage, AI completes.
+At Level 3, AI is the developer. AI writes, you manage.
 
-Bu fark küçük gibi görünse de pratik sonuçları büyüktür:
+Though this difference seems small, practical outcomes are significant:
 
-|                     | Seviye 2         | Seviye 3                            |
-| ------------------- | ---------------- | ----------------------------------- |
-| **Araç**            | Chat + tamamlama | Agentic (Claude Code, Cursor Agent) |
-| **Görev büyüklüğü** | Satır, fonksiyon | Feature, modül                      |
-| **Review**          | Kabul/reddet     | Her diff'i oku                      |
-| **Test**            | Opsiyonel        | Başlamak gerekiyor                  |
-| **Rol**             | Geliştirici      | Yönetici                            |
+|               | Level 2           | Level 3                             |
+| ------------- | ----------------- | ----------------------------------- |
+| **Tool**      | Chat + completion | Agentic (Claude Code, Cursor Agent) |
+| **Task size** | Line, function    | Feature, module                     |
+| **Review**    | Accept/reject     | Read every diff                     |
+| **Testing**   | Optional          | Must start                          |
+| **Role**      | Developer         | Manager                             |
 
-### 12.2 Seviye 3 İçin Hazırlık Adımları
+### 12.2 Preparation Steps for Level 3
 
-**Adım 1 — Claude Code veya Cursor Agent moduna geç:**
+**Step 1 — Switch to Claude Code or Cursor Agent mode:**
 
 ```bash
 npm install -g @anthropic-ai/claude-code
 claude
 ```
 
-Tek satır tamamlama değil, "bu feature'ı implement et" komutlarını vermeye başla.
+Move beyond single-line completion and start giving commands like “implement this feature.”
 
-**Adım 2 — CLAUDE.md oluştur:**
-Şu an `.cursorrules` veya `copilot-instructions.md` kullanıyorsan, bunu `CLAUDE.md` olarak genişlet. Seviye 3 kılavuzundaki şablonu kullan.
+**Step 2 — Create CLAUDE.md:**
+If you currently use `.cursorrules` or `copilot-instructions.md`, expand it into `CLAUDE.md`. Use the template in the Level 3 guide.
 
-**Adım 3 — İlk test altyapısını kur:**
-Test coverage olmadan Seviye 3'e geçmek, review yükünü kaldırılamaz hale getirir. Şimdiden başla:
+**Step 3 — Set up initial testing infrastructure:**
+Moving to Level 3 without test coverage makes review load unbearable. Start now:
 
 ```bash
-# Python için
+# For Python
 pytest tests/ -v
 
-# JavaScript için
+# For JavaScript
 npm test
 ```
 
-**Adım 4 — Büyük görev vermeyi dene:**
-Seviye 2'de "bu fonksiyonu yaz" diyorsun. Şimdi "bu modülü yaz" demeyi dene:
+**Step 4 — Try giving larger tasks:**
+At Level 2 you say “write this function.” Now try saying “write this module”:
 
 ```
-"src/services/ klasörüne notification_service.py ekle.
-Email ve SMS bildirimi gönderebilmeli.
-Mevcut user_service.py ile aynı pattern'ı kullan."
+"Add notification_service.py to src/services/ folder.
+It should be able to send email and SMS notifications.
+Use the same pattern as existing user_service.py."
 ```
 
-AI bunu tek seferde üretebiliyorsa ve sen review edebiliyorsan, Seviye 3'e hazırsın.
+If AI can generate this in one go and you can review it, you’re ready for Level 3.
 
-### 12.3 Seviye 3 Kılavuzuna Geçiş
+### 12.3 Transition to the Level 3 Guide
 
-Seviye 3 kılavuzu şunları kapsar:
+The Level 3 guide covers:
 
-- Agentic araç kurulumu ve CLAUDE.md yapılandırması
-- Diff review sistemi — yöneticinin gözü
-- Büyük görevleri parçalama
-- Hata yönetimi ve debug Seviye 3'te
-- Seviye 3'ün tuzakları ve başarısızlık modları
-- Seviye 4'e geçiş kriterleri
+- Agentic tool setup and CLAUDE.md configuration
+- Diff review system — the manager’s eye
+- Breaking large tasks into parts
+- Error management and debugging at Level 3
+- Level 3 pitfalls and failure modes
+- Criteria for moving to Level 4
 
-**[→ Seviye 3 Kılavuzuna Geç](../guides/level3-ai-guideline.md)**
-
----
-
-## 13. Seviye 2 Olgunluk Kontrol Listesi
-
-### Araç ve Kurulum
-
-- [ ] Chat + tamamlama aracı aktif kullanılıyor (Cursor, Windsurf veya Copilot Chat)
-- [ ] Temel kısayollar ezberlenmiş (tamamla, reddet, inline düzenle, chat aç)
-- [ ] `.cursorrules` veya `copilot-instructions.md` oluşturuldu
-- [ ] Hassas dosyalar AI bağlamından dışlandı (`.env`, secrets)
-
-### Temel Kullanım
-
-- [ ] 5 temel kalıp uygulanıyor (boilerplate, pattern devamı, dönüşüm, tamamlama, açıklama)
-- [ ] Her direktife bağlam ekleniyor (`@dosya`, proje bilgisi)
-- [ ] Kısıt verme alışkanlığı oturdu
-- [ ] Yinelemeli iyileştirme yapılıyor, 3 turdan fazla sürünce direktif sıfırlanıyor
-
-### Kalite Kontrolü
-
-- [ ] Anlamadan hiçbir kod merge edilmiyor
-- [ ] Güvenlik kontrol listesi her AI üretiminde gözden geçiriliyor
-- [ ] Commit mesajları anlamlı (AI yazdı diye atlanmıyor)
-- [ ] Git branch stratejisi uygulanıyor
-
-### Seviye 3 Hazırlığı
-
-- [ ] Büyük görevler (modül bazında) verilebiliyor
-- [ ] Temel test altyapısı kuruldu
-- [ ] CLAUDE.md veya eşdeğeri oluşturuldu
-- [ ] Agentic araç (Claude Code veya Cursor Agent modu) denendi
-
-### Kırmızı Bayraklar (Hâlâ Seviye 1'desin)
-
-- AI'ı sadece arama motoru gibi kullanıyorsun → Chat'i aktif kullan
-- Önerilerin %80'ini reddediyorsun → Daha iyi bağlam ver
-- AI olmadan çalışman hiç değişmedi → Boilerplate için AI'ı zorunlu kullan
-
-### Kırmızı Bayraklar (Seviye 2'de Sorun Var)
-
-- Anlamadan merge ediyorsun → Açıklat, sonra uygula
-- Güvenlik hataları çıkıyor → Kontrol listesini uygula
-- AI olmadan hiçbir şey yapamıyorsun → 10 dakika kendin dene kuralı
-
-### Kırmızı Bayraklar (Seviye 3'e Geçebilirsin)
-
-- Modül bazında görev verebiliyorsun → Seviye 3 zamanı
-- AI'ın ürettiğini hızlıca okuyup anlıyorsun → Seviye 3 zamanı
-- Test altyapın var ve kullanıyorsun → Seviye 3 zamanı
+**[→ Move to Level 3 Guide](../guides/level3-ai-guideline.en.md)**
 
 ---
 
-## Kapanış Notu
+## 13. Level 2 Maturity Checklist
 
-Seviye 2, birçok geliştirici için yeterince iyi hissettiriyor. Hızlısın, verimlisin, AI kullanıyorsun. Bu his gerçektir — ama yanıltıcıdır.
+### Tooling and Setup
 
-Shapiro'nun gözlemi nettir: _"Çoğu AI-native geliştirici burada. Ve burada bitirdiklerini sanıyorlar."_
+- [ ] Chat + completion tool is actively used (Cursor, Windsurf, or Copilot Chat)
+- [ ] Core shortcuts are memorized (complete, reject, inline edit, open chat)
+- [ ] `.cursorrules` or `copilot-instructions.md` is created
+- [ ] Sensitive files are excluded from AI context (`.env`, secrets)
 
-Seviye 2, AI'ın gerçek potansiyelinin kapısındaki bekleme odasıdır. İçeri girmek için tek şey gerekli: büyük görevler vermeye başlamak ve onları review etmeye hazır olmak.
+### Core Usage
 
-Asıl kazanım önde.
+- [ ] 5 core patterns are applied (boilerplate, pattern continuation, transformation, completion, explanation)
+- [ ] Context is added to every directive (`@file`, project info)
+- [ ] Constraint-setting habit is established
+- [ ] Iterative improvement is used; if it takes more than 3 rounds, directive is reset
+
+### Quality Control
+
+- [ ] No code is merged without understanding
+- [ ] Security checklist is reviewed for every AI generation
+- [ ] Commit messages are meaningful (not skipped because AI wrote it)
+- [ ] Git branch strategy is applied
+
+### Level 3 Preparation
+
+- [ ] Large tasks (module-level) can be assigned
+- [ ] Basic testing infrastructure is set up
+- [ ] CLAUDE.md or equivalent is created
+- [ ] Agentic tool (Claude Code or Cursor Agent mode) is tried
+
+### Red Flags (You’re Still at Level 1)
+
+- You use AI only like a search engine → Use Chat actively
+- You reject 80% of suggestions → Give better context
+- Your workflow hasn’t changed at all without AI → Make AI mandatory for boilerplate
+
+### Red Flags (There’s a Problem at Level 2)
+
+- You merge without understanding → Ask for explanation, then apply
+- Security issues appear → Apply the checklist
+- You cannot do anything without AI → 10-minute self-try rule
+
+### Red Flags (You Can Move to Level 3)
+
+- You can assign module-level tasks → Time for Level 3
+- You can quickly read and understand AI output → Time for Level 3
+- You have test infrastructure and use it → Time for Level 3
 
 ---
 
-_Dan Shapiro'nun "5 Levels" çerçevesi baz alınarak hazırlanmıştır._
-_Seviye 3, 4 ve 5 kılavuzlarıyla birlikte dörtlü seri oluşturur._
-_Versiyon 1.0_
+## Closing Note
+
+Level 2 feels good enough for many developers. You’re fast, efficient, and using AI. This feeling is real — but misleading.
+
+Shapiro’s observation is clear: _“Most AI-native developers are here. And they think they are done here.”_
+
+Level 2 is the waiting room at the door of AI’s real potential. Only one thing is needed to go inside: start giving larger tasks and be ready to review them.
+
+The real gain is ahead.
+
+---
+
+_Prepared based on Dan Shapiro’s “5 Levels” framework._
+_Together with Levels 3, 4, and 5 guides, it forms a four-part series._
+_Version 1.0_

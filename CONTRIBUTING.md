@@ -42,9 +42,27 @@ Do not rename existing files — external links may depend on them.
 
 ## Language
 
-- `README.md` — English
+English is the primary language of this repository.
+
+- `README.md` — English (primary)
 - `README.tr.md` — Turkish
-- Guides are currently in Turkish; English translations are welcome
+- Guides: `level[N]-ai-guideline.md` → English, `level[N]-ai-guideline.tr.md` → Turkish
+- When updating an English guide, update the corresponding Turkish guide or note in the PR why it was not updated
+
+## Commit Messages
+
+Follow [Conventional Commits](https://www.conventionalcommits.org/) format:
+
+```
+type(scope): description
+```
+
+Common types for this repo:
+- `docs` — content changes to guides or documentation files
+- `fix` — corrections to broken links, typos, or inaccurate information
+- `chore` — maintenance, governance files, CI configuration
+
+Examples: `docs(guides): add failure mode for level 3`, `fix(level2): correct broken link`
 
 ## Questions
 
