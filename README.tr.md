@@ -36,7 +36,7 @@ Her seviye kategorik bir değişimdir — bir öncekinin daha hızlı versiyonu 
 
 | Kılavuz                                                                     | Seviye    | Durum    |
 | --------------------------------------------------------------------------- | --------- | -------- |
-| [Seviye 1 — Spicy Autocomplete](guides/level1-ai-guideline.md)              | Başlangıç | ✅ Hazır |
+| [Seviye 1 — Spicy Autocomplete](guides/level1-ai-guideline.tr.md)           | Başlangıç | ✅ Hazır |
 | [Seviye 2 — Junior Geliştirici Ortaklığı](guides/level2-ai-guideline.md)    | Orta      | ✅ Hazır |
 | [Seviye 3 — AI Geliştiricisini Yönetmek](guides/level3-ai-guideline.md)     | İleri     | ✅ Hazır |
 | [Seviye 4 — PM Modu: Spec Odaklı Geliştirme](guides/level4-ai-guideline.md) | Uzman     | ✅ Hazır |

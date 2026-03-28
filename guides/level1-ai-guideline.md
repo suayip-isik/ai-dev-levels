@@ -1,465 +1,466 @@
-# Seviye 1 AI Destekli Geliştirme Kılavuzu
+# Level 1 AI-Assisted Development Guide
 
-### Spicy Autocomplete: AI'ı Güçlü Arama Motoru Olarak Kullanmak
+### Spicy Autocomplete: Using AI as a Powerful Search Engine
 
-> **Bu kılavuz, Dan Shapiro'nun 5 Seviye serisinin giriş kitabıdır.**
-> Diğer kılavuzlarla birlikte bir seri oluşturur.
+> **This guide is the entry book in Dan Shapiro’s 5 Levels series.**
+> It is part of a larger guide sequence.
 >
-> **Seviye 1'in özü:** Kodu hâlâ sen yazıyorsun.
-> AI bir asistan — bilgi kaynağı, kod snippet sağlayıcı,
-> hata açıklayıcı. Rolün değişmedi, araç kutun genişledi.
+> **Core idea of Level 1:** You still write the code.
+> AI is an assistant—a source of knowledge, a snippet provider,
+> and an error explainer. Your role has not changed; your toolbox has expanded.
 
 ---
 
-## Bu Seri Hakkında
+## About This Series
 
-| Kılavuz                                               | Seviye       | Rol                      | Bottleneck            |
-| ----------------------------------------------------- | ------------ | ------------------------ | --------------------- |
-| **Bu kılavuz**                                        | **Seviye 1** | **Geliştirici, AI araç** | **Bilgi erişim hızı** |
-| [Seviye 2 Kılavuzu](../guides/level2-ai-guideline.md) | Seviye 2     | Geliştirici + AI         | Yazma hızı            |
-| [Seviye 3 Kılavuzu](../guides/level3-ai-guideline.md) | Seviye 3     | Geliştirici → Yönetici   | Review kapasitesi     |
-| [Seviye 4 Kılavuzu](../guides/level4-ai-guideline.md) | Seviye 4     | Yönetici → PM            | Spec netliği          |
-| [Seviye 5 Kılavuzu](../guides/level5-ai-guideline.md) | Seviye 5     | PM → Executive           | Doğrulama sistemi     |
-
----
-
-## Nerede Duruyorsun?
-
-**Seviye 1'desin eğer:**
-
-- AI'ı zaman zaman kullanıyorsun ama düzenli bir alışkanlık değil
-- ChatGPT veya Claude'a soru soruyorsun, cevabı kopyala-yapıştırıyorsun
-- Editörde otomatik tamamlama varsa bazen kabul ediyorsun
-- "AI'yı nasıl iyi kullanırım?" sorusu aklının bir köşesinde
-
-**Seviye 0'dan geliyorsun eğer:**
-
-- Şimdiye kadar hiç AI kodlama aracı kullanmadın
-- AI'dan ne bekleneceğini bilmiyorsun
-- "Güvenilir mi?", "Ne işe yarar?" sorularında belirsizlik var
-
-**Seviye 2'ye geçmeye hazırsın eğer:**
-
-- AI'a her gün başvuruyorsun, ara sıra değil
-- Cevabı okumadan uygulamak yerine anlayarak kullanıyorsun
-- "Bu snippet'i neden böyle yazdı?" sorusunu sorabiliyorsun
-- AI olmadan yapabileceğin şeyleri AI ile daha hızlı yapıyorsun
+| Guide                                             | Level       | Role                      | Bottleneck                 |
+| ------------------------------------------------- | ----------- | ------------------------- | -------------------------- |
+| **This guide**                                    | **Level 1** | **Developer, AI as tool** | **Knowledge access speed** |
+| [Level 2 Guide](../guides/level2-ai-guideline.md) | Level 2     | Developer + AI            | Writing speed              |
+| [Level 3 Guide](../guides/level3-ai-guideline.md) | Level 3     | Developer → Manager       | Review capacity            |
+| [Level 4 Guide](../guides/level4-ai-guideline.md) | Level 4     | Manager → PM              | Spec clarity               |
+| [Level 5 Guide](../guides/level5-ai-guideline.md) | Level 5     | PM → Executive            | Verification system        |
 
 ---
 
-## İçindekiler
+## Where Do You Stand?
 
-1. [Zihin Modu: Seviye 1 Nasıl Düşünür](#1-zihin-modu)
-2. [Araç Seçimi ve İlk Kurulum](#2-araç-seçimi-ve-ilk-kurulum)
-3. [Temel Kullanım Senaryoları](#3-temel-kullanım-senaryoları)
-4. [Soru Sorma Sanatı](#4-soru-sorma-sanatı)
-5. [Kod Snippet Kullanımı](#5-kod-snippet-kullanımı)
-6. [Hata Mesajlarını Çözme](#6-hata-mesajlarını-çözme)
-7. [Öğrenme Aracı Olarak AI](#7-öğrenme-aracı-olarak-ai)
-8. [Dokümantasyon ve Yorum Yazımı](#8-dokümantasyon-ve-yorum-yazımı)
-9. [Sınırları Tanımak](#9-sınırları-tanımak)
-10. [Seviye 1'in Tuzakları](#10-seviye-1in-tuzakları)
-11. [Başarısızlık Modları ve Kurtarma](#11-başarısızlık-modları-ve-kurtarma)
-12. [Seviye 2'ye Geçiş Hazırlığı](#12-seviye-2ye-geçiş-hazırlığı)
-13. [Seviye 1 Olgunluk Kontrol Listesi](#13-seviye-1-olgunluk-kontrol-listesi)
+**You are at Level 1 if:**
+
+- You use AI occasionally, but not as a daily habit
+- You ask ChatGPT or Claude questions and copy-paste the answer
+- You sometimes accept autocomplete suggestions in your editor
+- “How do I use AI well?” is somewhere in the back of your mind
+
+**You are coming from Level 0 if:**
+
+- You have never used AI coding tools so far
+- You are unsure what to expect from AI
+- You are still uncertain about “Can I trust it?” and “What is it useful for?”
+
+**You are ready to move to Level 2 if:**
+
+- You rely on AI every day, not just occasionally
+- You apply answers with understanding instead of blind execution
+- You can ask, “Why did it write this snippet this way?”
+- You do things faster with AI that you could already do without it
 
 ---
 
-## 1. Zihin Modu
+## Table of Contents
 
-### Seviye 1 Nedir, Ne Değildir
+1. [Mindset: How Level 1 Thinks](#1-mindset)
+2. [Tool Selection and First Setup](#2-tool-selection-and-first-setup)
+3. [Core Usage Scenarios](#3-core-usage-scenarios)
+4. [The Art of Asking Questions](#4-the-art-of-asking-questions)
+5. [Using Code Snippets](#5-using-code-snippets)
+6. [Debugging Error Messages](#6-debugging-error-messages)
+7. [AI as a Learning Tool](#7-ai-as-a-learning-tool)
+8. [Writing Documentation and Comments](#8-writing-documentation-and-comments)
+9. [Knowing the Boundaries](#9-knowing-the-boundaries)
+10. [Level 1 Pitfalls](#10-level-1-pitfalls)
+11. [Failure Modes and Recovery](#11-failure-modes-and-recovery)
+12. [Preparing for the Move to Level 2](#12-preparing-for-the-move-to-level-2)
+13. [Level 1 Maturity Checklist](#13-level-1-maturity-checklist)
 
-Shapiro'nun çerçevesinde Seviye 1 basit görünür: "AI'yı arama motoru gibi kullan." Ama bu tanım yanıltıcı derecede küçük. Seviye 1'i doğru uygulamak, Seviye 2'ye geçişin temelidir.
+---
 
-|                        | Seviye 0              | Seviye 1                        |
-| ---------------------- | --------------------- | ------------------------------- |
-| **AI'ya başvurma**     | Hiç ya da nadiren     | Düzenli, belirli görevler için  |
-| **Nasıl kullanılır**   | Rastgele sorular      | Amaçlı, bağlamlı sorular        |
-| **Cevapla ne yapılır** | Kopyala-yapıştır      | Anla, uyarla, uygula            |
-| **Sonuç sahipliği**    | AI'ınki gibi hisseder | Seninki — AI sadece hızlandırdı |
-| **Güven seviyesi**     | "Umarım doğrudur"     | "Kontrol ettim, doğru"          |
+## 1. Mindset
 
-### Seviye 1'in Temel Denklemi
+### What Level 1 Is—and Is Not
+
+In Shapiro’s framework, Level 1 sounds simple: “Use AI like a search engine.” But that definition is deceptively small. Applying Level 1 correctly is the foundation for moving into Level 2.
+
+|                              | Level 0              | Level 1                          |
+| ---------------------------- | -------------------- | -------------------------------- |
+| **Using AI**                 | Never or rarely      | Regularly, for specific tasks    |
+| **How you use it**           | Random questions     | Purposeful, contextual questions |
+| **What you do with answers** | Copy-paste           | Understand, adapt, apply         |
+| **Ownership of outcome**     | Feels like AI’s      | Yours—AI only accelerated it     |
+| **Confidence level**         | “Hope this is right” | “I verified it; it’s correct”    |
+
+### The Core Equation of Level 1
 
 ```
 ┌──────────────────────────────────────────────┐
-│            SEVİYE 1 DENKLEMİ                 │
+│             LEVEL 1 EQUATION                 │
 │                                              │
-│   Doğru Soru  +  Eleştirel Okuma  =  Kazanç │
+│   Right Question + Critical Reading = Gain   │
 │                                              │
-│   Soru kötüyse cevap işe yaramaz.           │
-│   Cevabı okumadan uygulamak tehlikelidir.   │
+│   If the question is weak, the answer fails. │
+│   Applying without reading is dangerous.     │
 └──────────────────────────────────────────────┘
 ```
 
-### Seviye 1'de Rolün Ne Değişiyor, Ne Değişmiyor
+### What Changes and What Does Not at Level 1
 
-**Değişmeyen şeyler:**
+**What does not change:**
 
-- Kodu sen yazıyorsun
-- Mimari kararlar sana ait
-- Neyin doğru olduğunu sen yargılıyorsun
-- Kodun sorumluluğu sende
+- You write the code
+- Architectural decisions are still yours
+- You judge what is correct
+- Responsibility for the code is yours
 
-**Değişen şeyler:**
+**What changes:**
 
-- Dokümantasyona bakan zamanda AI'ya soruyorsun
-- Basit hata mesajlarını Stack Overflow yerine AI'a götürüyorsun
-- Boilerplate ve tekrarlayan yapıları AI'dan alıyorsun
-- Bilmediğin bir konsepti AI'a açıklatıyorsun
+- Instead of spending time searching docs, you ask AI first
+- For simple errors, you go to AI before Stack Overflow
+- You generate boilerplate and repetitive structures with AI
+- You ask AI to explain concepts you do not fully know
 
-### Seviye 1'de Beklenti Yönetimi
+### Expectation Management at Level 1
 
-AI mükemmel değildir. Seviye 1'de bunu içselleştirmek, sonraki tüm seviyelerin sağlıklı temeli olur.
+AI is not perfect. Internalizing that at Level 1 creates healthy ground for every higher level.
 
-**AI'ın iyi olduğu şeyler:**
+**What AI is good at:**
 
-- Yaygın pattern'lar ve bilinen çözümler
-- Syntax yardımı ve boilerplate
-- Hata mesajlarını açıklama
-- Konsept açıklama ve öğretme
-- Dokümantasyon ve yorum yazımı
+- Common patterns and known solutions
+- Syntax help and boilerplate
+- Explaining error messages
+- Concept explanations and teaching
+- Documentation and comment drafting
 
-**AI'ın kötü olduğu şeyler:**
+**What AI is weak at:**
 
-- Güncel olmayan kütüphane versiyonları
-- Projeye özgü bağlam gerektiren kararlar
-- Gerçek zamanlı bilgi (son haberler, yeni sürümler)
-- Çalışma zamanı davranışları ve performans tahminleri
-- Güvenlik garantileri
+- Up-to-date library versions
+- Decisions that require project-specific context
+- Real-time information (latest news, fresh releases)
+- Runtime behavior and performance prediction
+- Security guarantees
 
 ---
 
-## 2. Araç Seçimi ve İlk Kurulum
+## 2. Tool Selection and First Setup
 
-### 2.1 Seviye 1 İçin Araç Haritası
+### 2.1 Tool Map for Level 1
 
-Seviye 1'de iki temel kullanım senaryosu vardır: soru-cevap ve satır tamamlama. Her ikisi için ayrı araçlar kullanabilirsin ya da ikisini birleştiren bir araç seçebilirsin.
+At Level 1, there are two main use cases: question-answering and line completion. You can use separate tools for each, or a single tool that combines both.
 
-**Soru-Cevap (Chat) Araçları:**
+**Q&A (Chat) Tools:**
 
-| Araç                  | Nerede         | En İyi Olduğu                          |
-| --------------------- | -------------- | -------------------------------------- |
-| Claude (claude.ai)    | Tarayıcı       | Uzun açıklamalar, kod analizi, öğrenme |
-| ChatGPT (chatgpt.com) | Tarayıcı       | Genel sorular, hızlı cevaplar          |
-| GitHub Copilot Chat   | VS Code içinde | Editörden çıkmadan sorma               |
-| Cursor Chat           | Cursor içinde  | Kod dosyalarıyla entegre sorgulama     |
+| Tool                  | Where      | Best At                                    |
+| --------------------- | ---------- | ------------------------------------------ |
+| Claude (claude.ai)    | Browser    | Long explanations, code analysis, learning |
+| ChatGPT (chatgpt.com) | Browser    | General questions, fast responses          |
+| GitHub Copilot Chat   | In VS Code | Asking without leaving the editor          |
+| Cursor Chat           | In Cursor  | Code-aware integrated querying             |
 
-**Satır Tamamlama Araçları:**
+**Line Completion Tools:**
 
-| Araç           | Editör             | Açıklama                   |
+| Tool           | Editor             | Notes                      |
 | -------------- | ------------------ | -------------------------- |
-| GitHub Copilot | VS Code, JetBrains | En yaygın, stabil          |
-| Cursor         | Kendi editörü      | Chat + tamamlama bir arada |
-| Codeium        | VS Code, JetBrains | Ücretsiz seçenek           |
+| GitHub Copilot | VS Code, JetBrains | Most common and stable     |
+| Cursor         | Its own editor     | Chat + completion together |
+| Codeium        | VS Code, JetBrains | Free option                |
 
-**Seviye 1 için öneri:** Claude veya ChatGPT'yi tarayıcıda aç, editöründe GitHub Copilot veya Codeium kur. İki araç, iki farklı senaryo — başlamak için yeterli.
+**Level 1 recommendation:** Open Claude or ChatGPT in your browser, and install GitHub Copilot or Codeium in your editor. Two tools, two scenarios—enough to start well.
 
-### 2.2 GitHub Copilot Kurulumu
+### 2.2 GitHub Copilot Setup
 
 ```bash
-# VS Code eklentisi
+# VS Code extension
 code --install-extension GitHub.copilot
 
-# JetBrains için:
-# Settings → Plugins → "GitHub Copilot" ara → Kur
+# For JetBrains:
+# Settings → Plugins → Search "GitHub Copilot" → Install
 ```
 
-**İlk ayarlar:**
+**Initial settings:**
 
 ```json
 // VS Code settings.json
 {
   "github.copilot.enable": {
     "*": true,
-    "yaml": false, // YAML'da tamamlama kapalı (hassas config dosyaları)
-    "markdown": false // Markdown'da kapalı (yazı yazarken rahatsız edici)
+    "yaml": false, // Disable in YAML (sensitive config files)
+    "markdown": false // Disable in Markdown (can be distracting while writing)
   },
   "editor.inlineSuggest.enabled": true
 }
 ```
 
-**Temel kısayollar:**
+**Core shortcuts:**
 
-| Kısayol              | İşlev                |
+| Shortcut             | Action               |
 | -------------------- | -------------------- |
-| `Tab`                | Öneriyi kabul et     |
-| `Esc`                | Öneriyi reddet       |
-| `Alt+]` / `Option+]` | Sonraki öneri        |
-| `Alt+[` / `Option+[` | Önceki öneri         |
-| `Ctrl+Enter`         | Tüm önerileri göster |
+| `Tab`                | Accept suggestion    |
+| `Esc`                | Reject suggestion    |
+| `Alt+]` / `Option+]` | Next suggestion      |
+| `Alt+[` / `Option+[` | Previous suggestion  |
+| `Ctrl+Enter`         | Show all suggestions |
 
-### 2.3 Claude veya ChatGPT'yi Verimli Kullanmak
+### 2.3 Using Claude or ChatGPT Efficiently
 
-Chat araçlarını tarayıcıda kullanırken şu alışkanlıkları edin:
+Build these habits when using browser chat tools:
 
-**Ayrı bir sekme/pencere tut:** Editörle chat arasında geçiş hızlı olsun.
+**Keep a dedicated tab/window:** Switching between editor and chat should be quick.
 
-**Konuşmayı kaydet:** Önemli cevapları bir not dosyasına ekle. AI konuşma geçmişini her zaman doğru hatırlamayabilir.
+**Save important exchanges:** Put key answers in a notes file. AI chat history may not always remember context reliably.
 
-**Yeni konu = yeni chat:** Farklı bir konuya geçtiğinde yeni bir chat penceresi aç. Eski bağlam yeni konuyu karıştırır.
+**New topic = new chat:** Start a new chat when the topic changes. Old context can pollute the new one.
 
-### 2.4 Satır Tamamlamayı Açıp Kapatmayı Bil
+### 2.4 Know How to Turn Completion On/Off
 
-Satır tamamlama her zaman yardımcı olmaz. Şu durumlarda kapat:
+Inline completion is not always helpful. Disable it in these situations:
 
 ```json
-// VS Code settings.json — geçici kapatma
+// VS Code settings.json — temporary disable
 {
   "github.copilot.enable": {
-    "plaintext": false, // Düz metin yazarken
-    "markdown": false // Dokümantasyon yazarken
+    "plaintext": false, // While writing plain text
+    "markdown": false // While writing documentation
   }
 }
 ```
 
-Veya kısayol ile geçici devre dışı bırak:
+Or toggle temporarily via command palette:
 `Ctrl+Shift+P` → "Copilot: Toggle Completions"
 
 ---
 
-## 3. Temel Kullanım Senaryoları
+## 3. Core Usage Scenarios
 
-Seviye 1'de AI'ı hangi senaryolarda kullanacağını bilmek, neyi bırakacağını bilmek kadar önemlidir.
+At Level 1, knowing when to use AI is as important as knowing when not to.
 
-### 3.1 Senaryo: Syntax Yardımı
+### 3.1 Scenario: Syntax Help
 
-Dil veya framework syntax'ını hatırlamak için:
-
-```
-"Python'da bir listeyi küçükten büyüğe sıralamanın
-birden fazla yolu nedir? Farkları neler?"
-
-"JavaScript'te async/await ile promise.then() arasındaki
-fark nedir? Ne zaman hangisini kullanmalıyım?"
-
-"SQL'de LEFT JOIN ile INNER JOIN farkını örnek üzerinde göster"
-```
-
-**Neden iyi:** Bu tür sorular iyi tanımlı, yanlış cevap verme olasılığı düşük.
-
-### 3.2 Senaryo: Boilerplate İsteme
-
-Sıfırdan yazmak istemediğin tekrarlayan yapılar için:
+Use AI when you need to recall language/framework syntax:
 
 ```
-"FastAPI ile basit bir CRUD endpoint şablonu yaz.
-Model: Ürün (id, isim, fiyat, stok)"
+"What are multiple ways to sort a list in ascending order
+in Python? What are the differences?"
 
-"React'ta controlled form component şablonu yaz.
-Alan: email ve şifre"
+"What is the difference between async/await and promise.then()
+in JavaScript? When should I use each?"
 
-"pytest ile test dosyası şablonu yaz"
+"Show the difference between LEFT JOIN and INNER JOIN in SQL
+with an example"
 ```
 
-**Ne yaparsın:** Şablonu al, projeye uyarla, her satırı anla.
+**Why this works well:** These are well-defined questions with lower risk of wrong answers.
 
-### 3.3 Senaryo: Küçük Görevler
+### 3.2 Scenario: Asking for Boilerplate
 
-Belirli, sınırlı, iyi tanımlı görevler:
-
-```
-"Bu fonksiyona docstring yaz: [fonksiyon kodu]"
-
-"Bu regex'in ne yaptığını açıkla: /^\d{3}-\d{4}$/"
-
-"Bu listeyi alfabetik sırala: [liste]"
-
-"Bu SQL sorgusunu daha okunabilir hale getir: [sorgu]"
-```
-
-**Kural:** Görev ne kadar sınırlı ve net olursa, AI cevabı o kadar güvenilir olur.
-
-### 3.4 Senaryo: Hata Açıklama
-
-Hata mesajını anlama — çözme değil, önce anlama:
+For repetitive structures you do not want to write from scratch:
 
 ```
-"Bu Python hata mesajı ne anlama geliyor:
+"Write a simple CRUD endpoint template in FastAPI.
+Model: Product (id, name, price, stock)"
+
+"Write a controlled form component template in React.
+Fields: email and password"
+
+"Write a pytest test file template"
+```
+
+**What you do:** Take the template, adapt it to your project, and understand every line.
+
+### 3.3 Scenario: Small Tasks
+
+Specific, scoped, well-defined tasks:
+
+```
+"Write a docstring for this function: [function code]"
+
+"Explain what this regex does: /^\d{3}-\d{4}$/"
+
+"Sort this list alphabetically: [list]"
+
+"Make this SQL query more readable: [query]"
+```
+
+**Rule:** The narrower and clearer the task, the more reliable the AI output.
+
+### 3.4 Scenario: Error Explanation
+
+Understand an error message first—before solving it:
+
+```
+"What does this Python error mean:
 TypeError: 'NoneType' object is not subscriptable"
 
-"Bu hata hangi durumlarda oluşur?
+"In which situations does this happen?
 KeyError: 'user_id'"
 ```
 
-Açıklamayı aldıktan sonra kendinin çöz veya çözüm de iste.
+After understanding it, solve it yourself or ask for a solution.
 
-### 3.5 Senaryo: Konsept Açıklama
+### 3.5 Scenario: Concept Explanation
 
-Bilmediğin veya tam anlamadığın teknik kavramları öğrenmek:
-
-```
-"Database index nedir, ne zaman kullanılır?
-Basit bir örnekle açıkla."
-
-"Dependency injection nedir? Python örneğiyle göster."
-
-"REST API ile GraphQL arasındaki temel fark nedir?"
-```
-
----
-
-## 4. Soru Sorma Sanatı
-
-Seviye 1'deki en kritik beceri doğru soru sormaktır. Kötü soru kötü cevap verir — bu AI'ın değil, sorunun sorunudur.
-
-### 4.1 İyi Sorunun Üç Unsuru
+Learn technical concepts you do not know (or do not fully grasp):
 
 ```
-1. BAĞLAM    → Ne üzerinde çalışıyorsun?
-2. HEDEF     → Ne elde etmek istiyorsun?
-3. KISIT     → Ne olmamalı, ne kullanılmamalı?
-```
+"What is a database index, and when is it used?
+Explain with a simple example."
 
-**Örnek:**
+"What is dependency injection? Show with a Python example."
 
-```
-❌ "Şifreyi nasıl hash'lerim?"
-
-✅ "Python 3.12 projemde kullanıcı şifrelerini
-   veritabanına kaydetmeden önce nasıl hash'lemeliyim?
-   Bcrypt veya Argon2 gibi güvenli bir yöntem arıyorum.
-   Hem hash'leme hem doğrulama kodunu göster."
-```
-
-### 4.2 Soru Kalıpları
-
-**"Nasıl yapılır?" sorusu:**
-
-```
-"[Dil/Framework]'da [ne yapmak istiyorum] için
-en iyi yaklaşım nedir? [kısıt varsa ekle]"
-```
-
-**"Neden?" sorusu:**
-
-```
-"[Kod bloğu veya kavram] neden [gözlemlediğin davranış] yapıyor?
-[bağlam]"
-```
-
-**"Hangisi daha iyi?" sorusu:**
-
-```
-"[A] ile [B] arasında [belirli durum] için hangisi daha uygun?
-Tradeoff'ları açıkla."
-```
-
-**"Açıkla" sorusu:**
-
-```
-"Bu [kod/kavram/hata] ne yapıyor?
-Benim seviyem: [yeni başlayan/orta/ileri]
-Örnekle açıkla."
-```
-
-### 4.3 Bağlamı Dahil Etmek
-
-AI seni tanımıyor. Her sohbette bağlamı sen veriyorsun:
-
-**Proje bağlamı:**
-
-```
-"Python FastAPI projesi üzerinde çalışıyorum.
-PostgreSQL veritabanı kullanıyorum.
-Şu an authentication modülünü yazıyorum.
-Sorum: [soru]"
-```
-
-**Seviye bağlamı:**
-
-```
-"Python'a yeni başladım. Temel OOP bilgim var.
-Bana [kavram]'ı başlangıç seviyesinde açıklar mısın?"
-```
-
-**Kod bağlamı:**
-
-```
-"Şu anda bu fonksiyon var: [kod]
-Buna [özellik] eklemek istiyorum."
-```
-
-### 4.4 Takip Soruları
-
-İlk cevap yeterli olmayabilir. Takip soruları sorma çekinme:
-
-```
-"Peki bu yaklaşımın dezavantajları neler?"
-"Bunu daha basit bir şekilde yazmanın yolu var mı?"
-"Gerçek dünyada bu nasıl kullanılır, örnek verir misin?"
-"Bu neden böyle çalışıyor? Arka planını açıkla."
+"What is the core difference between REST API and GraphQL?"
 ```
 
 ---
 
-## 5. Kod Snippet Kullanımı
+## 4. The Art of Asking Questions
 
-AI'dan aldığın kod snippet'ini doğrudan projeye yapıştırmak Seviye 1'in en yaygın ve en tehlikeli alışkanlığıdır.
+The most critical Level 1 skill is asking the right question. Bad question, bad answer—this is a question-quality problem, not an AI problem.
 
-### 5.1 Snippet Alma ve Uygulama Protokolü
-
-Her snippet için şu adımları uygula:
+### 4.1 The Three Elements of a Good Question
 
 ```
-1. OKU    → Snippet'in ne yaptığını anla
-2. KONTROL ET → Gerçekten istediğin bu mu?
-3. UYARLA → Projeye özgü isimleri, değişkenleri düzenle
-4. TEST ET → Çalışıyor mu? Beklenen davranışı yapıyor mu?
-5. SAHİPLEN → Artık senin kodun
+1. CONTEXT  → What are you working on?
+2. GOAL     → What are you trying to achieve?
+3. CONSTRAINT → What should not be used/what must be avoided?
 ```
 
-### 5.2 Snippet'i Anlamak İçin Sorular
-
-Kodu anlamadan uygulamadan önce şunları sor — AI'ya veya kendine:
+**Example:**
 
 ```
-"Bu snippet'in her satırı ne yapıyor?
+❌ "How do I hash a password?"
+
+✅ "In my Python 3.12 project, how should I hash user
+   passwords before storing them in the database?
+   I want a secure method like Bcrypt or Argon2.
+   Show both hashing and verification code."
+```
+
+### 4.2 Question Patterns
+
+**“How to do X?” question:**
+
+```
+"In [Language/Framework], what is the best approach for
+[what I want to do]? [add constraints if any]"
+```
+
+**“Why?” question:**
+
+```
+"Why does [code block or concept] produce
+[the behavior you observed]? [context]"
+```
+
+**“Which is better?” question:**
+
+```
+"Between [A] and [B], which is better for [specific case]?
+Explain the trade-offs."
+```
+
+**“Explain this” question:**
+
+```
+"What does this [code/concept/error] do?
+My level: [beginner/intermediate/advanced]
+Explain with an example."
+```
+
+### 4.3 Including Context
+
+AI does not know you. In each conversation, you supply context:
+
+**Project context:**
+
+```
+"I’m working on a Python FastAPI project.
+I use PostgreSQL.
+I am currently building the authentication module.
+My question: [question]"
+```
+
+**Skill-level context:**
+
+```
+"I just started Python. I know basic OOP.
+Can you explain [concept] at beginner level?"
+```
+
+**Code context:**
+
+```
+"I currently have this function: [code]
+I want to add [feature] to it."
+```
+
+### 4.4 Follow-up Questions
+
+The first answer may not be enough. Ask follow-ups freely:
+
+```
+"What are the downsides of this approach?"
+"Is there a simpler way to write this?"
+"How is this used in real projects? Can you show an example?"
+"Why does this work this way? Explain the underlying reason."
+```
+
+---
+
+## 5. Using Code Snippets
+
+Pasting AI-generated snippets directly into your project is the most common—and most dangerous—Level 1 habit.
+
+### 5.1 Snippet Intake and Application Protocol
+
+Apply these steps for every snippet:
+
+```
+1. READ       → Understand what the snippet does
+2. VERIFY     → Is this really what you need?
+3. ADAPT      → Adjust names/variables to your project
+4. TEST       → Does it work? Does it match expected behavior?
+5. OWN IT     → It is now your code
+```
+
+### 5.2 Questions to Understand a Snippet
+
+Before applying code you do not fully understand, ask AI—or yourself:
+
+```
+"What does each line of this snippet do?
 [snippet]
-Satır satır açıkla."
+Explain line by line."
 ```
 
-Özellikle şunlara dikkat et:
+Pay special attention to:
 
 ```
-□ Import edilen kütüphaneler neler? Projemde var mı?
-□ Hardcoded değer var mı? Değiştirmem gerekiyor mu?
-□ Hata durumları handle ediliyor mu?
-□ Güvenlik kritik bir şey var mı? (SQL, kullanıcı girdisi)
-□ Hangi Python/JS/vb. versiyonunu varsayıyor?
+□ Which libraries are imported? Are they in my project?
+□ Any hardcoded values? Do I need to change them?
+□ Are error cases handled?
+□ Any security-sensitive part? (SQL, user input)
+□ Which Python/JS/etc. version does this assume?
 ```
 
-### 5.3 Kütüphane Versiyonu Kontrolü
+### 5.3 Library Version Check
 
-AI eğitim verisindeki kütüphane versiyonlarını kullanır — bu versiyonlar eskimiş olabilir:
+AI uses patterns from its training data—library versions may be outdated:
 
 ```bash
-# Projende hangi versiyon var?
+# Which version do you have in your project?
 pip show requests
 npm list react
 
-# AI'ın verdiği snippet hangi versiyona ait?
-# Eğer belli değilse, sor:
+# Which version is the AI snippet based on?
+# If unclear, ask:
 ```
 
 ```
-"Bu snippet hangi [kütüphane] versiyonu için?
-Ben [X.Y.Z] kullanıyorum — uyumlu mu?"
+"Which [library] version is this snippet for?
+I use [X.Y.Z] — is it compatible?"
 ```
 
-### 5.4 Snippet'i Projeye Uyarlamak
+### 5.4 Adapting a Snippet to Your Project
 
-AI generic kod üretir. Projene uyarlamak senin işin:
+AI produces generic code. Adapting it to your project is your job:
 
 ```python
-# AI'dan gelen generic kod:
+# Generic code from AI:
 def get_user(user_id):
     conn = sqlite3.connect('database.db')
     cursor = conn.cursor()
     cursor.execute("SELECT * FROM users WHERE id = ?", (user_id,))
     return cursor.fetchone()
 
-# Projeye uyarlanmış hali:
+# Adapted code for the project:
 async def get_user(db: AsyncSession, user_id: int) -> User | None:
     result = await db.execute(
         select(User).where(User.id == user_id)
@@ -467,641 +468,641 @@ async def get_user(db: AsyncSession, user_id: int) -> User | None:
     return result.scalar_one_or_none()
 ```
 
-Uyarlama yaparken:
+While adapting:
 
-- Projenin veritabanı/ORM yapısına uyarla
-- Tip sistemiyle (type hints, TypeScript) uyumlu hale getir
-- Projenin hata yönetimi pattern'ını kullan
-- İsimlendirme convention'ına uy
+- Align with the project’s DB/ORM structure
+- Match the typing system (type hints, TypeScript, etc.)
+- Follow the project’s error-handling patterns
+- Follow naming conventions
 
 ---
 
-## 6. Hata Mesajlarını Çözme
+## 6. Debugging Error Messages
 
-### 6.1 Hata Mesajını AI'ya Nasıl Verirsin
+### 6.1 How to Provide an Error to AI
 
-**Yanlış yol:**
-
-```
-"Hata var, düzelt"
-```
-
-**Doğru yol:**
+**Wrong way:**
 
 ```
-Hata mesajı:
-[tam hata metni — stack trace dahil]
-
-Bağlam:
-- Ne yapıyordum: [kısa açıklama]
-- Hangi dosya/satır: [varsa]
-- Son yaptığım değişiklik: [varsa]
-
-Ne istiyorum:
-Bu hatanın ne anlama geldiğini açıkla.
-Olası nedenlerini listele.
+"There is an error, fix it"
 ```
 
-### 6.2 Stack Trace'i Okumayı Öğrenmek
+**Right way:**
 
-Stack trace, hatanın tam hikayesidir. AI'a sormadan önce okumayı öğren — bu temel bir geliştirici becerisidir.
+```
+Error message:
+[full error text — including stack trace]
+
+Context:
+- What I was doing: [short explanation]
+- Which file/line: [if available]
+- Last change I made: [if available]
+
+What I want:
+Explain what this error means.
+List possible causes.
+```
+
+### 6.2 Learn to Read Stack Traces
+
+A stack trace is the full story of the error. Learn to read it before asking AI—this is a core developer skill.
 
 ```python
-# Örnek stack trace:
+# Example stack trace:
 Traceback (most recent call last):
-  File "main.py", line 15, in <module>    # ← Hatanın tetiklendiği yer
+  File "main.py", line 15, in <module>    # ← Where it was triggered
     result = process_user(None)
-  File "utils.py", line 8, in process_user  # ← Çağrı zinciri
+  File "utils.py", line 8, in process_user  # ← Call chain
     return user['name'].upper()
-KeyError: 'name'                            # ← Asıl hata
+KeyError: 'name'                            # ← Root error
 ```
 
-**Okuma sırası:** Aşağıdan yukarı. Son satır asıl hata, yukarı doğru gidildikçe nerede oluştuğu görülür.
+**Reading order:** Bottom to top. The last line is the root error; higher lines show where it happened.
 
-AI'ya verirken tüm stack trace'i ver — sadece son satırı değil.
+When sending errors to AI, include the full stack trace—not only the final line.
 
-### 6.3 Hata Kategorileri ve AI Güvenilirliği
+### 6.3 Error Categories and AI Reliability
 
-| Hata Türü      | AI Güvenilirliği | Neden                  |
-| -------------- | ---------------- | ---------------------- |
-| Syntax hatası  | Çok yüksek       | Net, iyi tanımlı       |
-| Import hatası  | Yüksek           | Kütüphane bilgisi      |
-| Type hatası    | Yüksek           | Dil kuralları net      |
-| Logic hatası   | Orta             | Bağlama göre değişir   |
-| Race condition | Düşük            | Çalışma zamanı bağımlı |
-| Ortam hatası   | Düşük            | Sisteme özel           |
+| Error Type      | AI Reliability | Why                      |
+| --------------- | -------------- | ------------------------ |
+| Syntax error    | Very high      | Clear and well-defined   |
+| Import error    | High           | Library knowledge        |
+| Type error      | High           | Language rules are clear |
+| Logic bug       | Medium         | Context-dependent        |
+| Race condition  | Low            | Runtime-dependent        |
+| Environment bug | Low            | System-specific          |
 
-### 6.4 AI Hata Çözümünü Anlamadan Uygulamama
+### 6.4 Do Not Apply AI Fixes Blindly
 
 ```
-❌ Yapma:
-AI cevabı verdi → kopyala-yapıştır → "çalıştı, tamam"
+❌ Don’t:
+AI gives answer → copy-paste → "works, done"
 
-✅ Yap:
-AI cevabı verdi → ne yaptığını anla → kendi dilinde açıkla → uygula
+✅ Do:
+AI gives answer → understand what it does → explain in your own words → apply
 ```
 
-Anlamadan uyguladığın düzeltme, aynı hatanın başka bir yerde tekrar oluşmasını engellemez.
+A fix you apply without understanding will not prevent the same issue elsewhere.
 
 ---
 
-## 7. Öğrenme Aracı Olarak AI
+## 7. AI as a Learning Tool
 
-Seviye 1'in en değerli ama en az kullanılan tarafı budur. AI, gerçek anlamda kişiselleştirilmiş bir öğretmendir.
+This is one of the most valuable—and underused—parts of Level 1. AI can function as a truly personalized teacher.
 
-### 7.1 Konsept Öğrenme
-
-```
-"Recursion nedir? Fibonacci örneğiyle açıkla.
-Python kodunu adım adım çalıştırarak göster."
-
-"Big O notation'ı neden önemli?
-Günlük hayattan bir analoji ver, sonra kod örneğiyle açıkla."
-
-"REST API ile nasıl iletişim kurulur?
-HTTP metodlarını (GET, POST, PUT, DELETE) örneklerle açıkla."
-```
-
-### 7.2 Kod Okuma Becerisi Geliştirme
-
-AI'yı yabancı kodu anlamak için kullan:
+### 7.1 Learning Concepts
 
 ```
-"Bu Python kodu ne yapıyor? Her satırı açıkla:
-[kod bloğu]"
+"What is recursion? Explain with Fibonacci.
+Walk through Python code step by step."
 
-"Bu fonksiyonda hangi design pattern kullanılıyor?
-Bu pattern neden burada tercih edilmiş?"
+"Why is Big O notation important?
+Give a real-life analogy, then explain with code."
 
-"Bu SQL sorgusunu plain Türkçe'ye çevir"
+"How do clients communicate with a REST API?
+Explain HTTP methods (GET, POST, PUT, DELETE) with examples."
 ```
 
-### 7.3 Alternatif Yaklaşım Öğrenme
+### 7.2 Improving Code Reading Skills
 
-Tek bir yol biliyorsan, başka yolları öğren:
-
-```
-"Bu fonksiyonu şöyle yazdım: [kod]
-Aynı şeyi yapmanın başka yolları var mı?
-Her yaklaşımın artı ve eksilerini açıkla."
-```
-
-### 7.4 "Neden?" Sorusunun Gücü
-
-AI'ya "nasıl" değil "neden" sormak daha derin öğrenme sağlar:
+Use AI to understand unfamiliar code:
 
 ```
-"Neden Python'da mutable default argument kullanmak sorun çıkarır?"
-"Neden SQL'de N+1 query problemi olur?"
-"Neden async/await kullanırız? Sadece hız için mi?"
+"What does this Python code do? Explain each line:
+[code block]"
+
+"Which design pattern is used in this function?
+Why was that pattern chosen here?"
+
+"Translate this SQL query into plain English"
 ```
 
-### 7.5 Öğrenme Planı Oluşturma
+### 7.3 Learning Alternative Approaches
+
+If you only know one way, ask for more:
 
 ```
-"Python'a yeni başladım. Web geliştirme yapmak istiyorum.
-Önce ne öğrenmeliyim? 3 aylık bir öğrenme yolu öner.
-Her hafta ne kadar zaman ayırmalıyım?"
+"I wrote this function like this: [code]
+Are there other ways to do the same thing?
+Explain pros and cons of each approach."
 ```
 
-AI'ın önerisi bir başlangıç noktasıdır — tek kaynak olarak kullanma.
+### 7.4 The Power of “Why?”
+
+Asking “why” instead of only “how” leads to deeper learning:
+
+```
+"Why is using mutable default arguments in Python problematic?"
+"Why does the N+1 query problem happen in SQL?"
+"Why do we use async/await? Is it only for speed?"
+```
+
+### 7.5 Creating a Learning Plan
+
+```
+"I just started Python and want to do web development.
+What should I learn first? Suggest a 3-month roadmap.
+How much time should I spend each week?"
+```
+
+AI suggestions are a starting point—not your only source.
 
 ---
 
-## 8. Dokümantasyon ve Yorum Yazımı
+## 8. Writing Documentation and Comments
 
-Seviye 1'de AI'ın en temiz faydalarından biri dokümantasyon ve yorum yazımında ortaya çıkar. Bu görevler zaman alır, öngörülebilirdir ve AI bunda iyidir.
+At Level 1, one of AI’s cleanest wins is documentation and comment writing. These tasks are time-consuming, predictable, and AI handles them well.
 
-### 8.1 Fonksiyon Docstring'i
+### 8.1 Function Docstrings
 
 ```python
-# Fonksiyonu yaz, AI'a docstring yaz:
+# Write the function, ask AI for a docstring:
 
 def calculate_compound_interest(principal, rate, time, n=12):
     return principal * (1 + rate/n) ** (n*time)
 ```
 
 ```
-"Bu Python fonksiyonu için Google style docstring yaz:
-[fonksiyon kodu]
+"Write a Google-style docstring for this Python function:
+[function code]
 
-Şunları kapsamalı:
-- Ne yapıyor (1 satır özet)
-- Parametreler ve tipleri
-- Return değeri ve tipi
-- Örnek kullanım"
+It should include:
+- What it does (1-line summary)
+- Parameters and their types
+- Return value and type
+- Example usage"
 ```
 
-### 8.2 Sınıf Dokümantasyonu
+### 8.2 Class Documentation
 
 ```
-"Bu Python sınıfı için kapsamlı docstring yaz:
-[sınıf kodu]
+"Write a comprehensive docstring for this Python class:
+[class code]
 
-Şunları dahil et:
-- Sınıfın amacı
+Include:
+- Purpose of the class
 - Attributes
-- Kullanım örneği"
+- Usage example"
 ```
 
-### 8.3 Satır İçi Yorumlar
+### 8.3 Inline Comments
 
-Karmaşık mantığa satır içi yorum eklemek için:
+To add comments for complex logic:
 
 ```
-"Bu koda anlaşılması zor kısımlara yorum satırları ekle.
-Açık olan şeyleri yorum yapmadan geç:
-[kod bloğu]"
+"Add comments to the hard-to-understand parts of this code.
+Skip obvious lines:
+[code block]"
 ```
 
-**Not:** AI bazen fazla yorum ekler. Gereksiz yorumları sil:
+**Note:** AI may add too many comments. Remove unnecessary ones:
 
 ```python
-# ❌ Gereksiz yorum (AI bazen bunları üretir):
-x = x + 1  # x'e 1 ekle
+# ❌ Unnecessary comment (AI may generate these):
+x = x + 1  # add 1 to x
 
-# ✅ Faydalı yorum:
-retry_count += 1  # Rate limit aşıldığında maksimum 3 deneme
+# ✅ Useful comment:
+retry_count += 1  # Max 3 retries when rate limit is hit
 ```
 
-### 8.4 README Yazımı
+### 8.4 Writing README Files
 
 ```
-"Bu projenin README.md dosyasını yaz.
-Proje: [kısa açıklama]
-Stack: [teknolojiler]
-Özellikler: [ana özellikler]
+"Write a README.md for this project.
+Project: [short description]
+Stack: [technologies]
+Features: [main features]
 
-Şunları kapsamalı:
-- Proje açıklaması
-- Kurulum adımları
-- Kullanım örneği
-- Katkı rehberi (opsiyonel)"
+It should include:
+- Project description
+- Setup steps
+- Usage example
+- Contribution guide (optional)"
 ```
 
 ---
 
-## 9. Sınırları Tanımak
+## 9. Knowing the Boundaries
 
-Seviye 1'de AI'ın neyi yapamayacağını bilmek, neyi yapabileceği kadar önemlidir.
+At Level 1, knowing what AI cannot do is as important as knowing what it can do.
 
-### 9.1 AI'a Güvenmeyeceğin Durumlar
+### 9.1 Cases Where You Should Not Trust AI
 
-**Güncel bilgi:**
-
-```
-# Bu tür sorular için AI'ya güvenme:
-"React'ın son versiyonunda neler değişti?"
-"[Kütüphane] X.Y.Z sürümünde hangi API'ler deprecated?"
-"[Güvenlik açığı]'nın patch'i çıktı mı?"
-
-# Bunun yerine: Resmi dökümantasyon, GitHub releases, changelog
-```
-
-**Spesifik güvenlik garantisi:**
+**Current information:**
 
 ```
-# AI'ya "bu güvenli mi?" diye sorma:
-"Bu authentication kodu güvenli mi?"
-→ AI "evet" diyebilir ama garanti veremez.
+# Do not rely on AI for questions like:
+"What changed in the latest React version?"
+"Which APIs are deprecated in [Library] X.Y.Z?"
+"Is a patch available for [security issue]?"
 
-# Bunun yerine: OWASP kılavuzları, güvenlik audit, uzman incelemesi
+# Use instead: Official docs, GitHub releases, changelogs
 ```
 
-**Karmaşık mimari kararlar:**
+**Specific security guarantees:**
 
 ```
-# Seviye 1'de bu tür kararlar için AI tek kaynak olmamalı:
-"Mikroservis mi monolith mi kullanmalıyım?"
-"Hangi veritabanı en iyisi?"
+# Don’t ask AI for final guarantees:
+"Is this authentication code secure?"
+→ AI may say "yes" but cannot guarantee it.
 
-# Bunun yerine: Deneyimli geliştirici görüşü, proje gereksinimlerine göre araştırma
+# Use instead: OWASP guides, security audits, expert review
 ```
 
-### 9.2 Doğrulama Alışkanlığı Edinmek
+**Complex architecture decisions:**
 
-AI'dan aldığın her kritik bilgiyi doğrula:
+```
+# At Level 1, AI should not be your sole source:
+"Should I use microservices or a monolith?"
+"Which database is best?"
 
-| Bilgi türü          | Doğrulama kaynağı           |
-| ------------------- | --------------------------- |
-| Kütüphane kullanımı | Resmi dökümantasyon         |
-| Güvenlik yaklaşımı  | OWASP, güvenlik kılavuzları |
-| Performans iddiası  | Kendi ölçümün, benchmark    |
-| Framework davranışı | Resmi dökümantasyon, test   |
-| "En iyi pratik"     | Birden fazla kaynak         |
+# Use instead: Senior developer input, requirement-driven research
+```
+
+### 9.2 Build a Verification Habit
+
+Verify every critical piece of information from AI:
+
+| Information Type   | Verification Source              |
+| ------------------ | -------------------------------- |
+| Library usage      | Official documentation           |
+| Security approach  | OWASP, security standards        |
+| Performance claims | Your own measurements/benchmarks |
+| Framework behavior | Official docs, tests             |
+| “Best practice”    | Multiple independent sources     |
 
 ```bash
-# Dökümantasyona hızlı erişim alışkanlığı:
+# Build quick access habits for docs:
 # Python → docs.python.org
 # JavaScript → developer.mozilla.org
-# Kütüphane → kütüphanenin resmi sitesi
+# Libraries → official library website
 ```
 
-### 9.3 AI Cevabının Tarihlilik Sorununu Anlamak
+### 9.3 Understand the “Knowledge Date” Problem
 
-AI'ın bilgisi belirli bir tarihe kadar günceldir. Bu önemli sonuçlar doğurur:
-
-```
-# Sorun olabilecek durumlar:
-- "En yeni" veya "güncel" Python syntax'ı sorduğunda
-- Yeni çıkan framework versiyonlarını sorduğunda
-- Geçen yıl deprecated olan API'leri kullandığında
-
-# Pratik çözüm:
-Her önemli snippet için:
-"Bu [kütüphane adı]'nın hangi versiyonu için geçerli?"
-```
-
----
-
-## 10. Seviye 1'in Tuzakları
-
-### 10.1 Tuzak: Kopyala-Yapıştır Geliştirme
-
-**Belirti:** AI cevap verdi, kopyaladın, yapıştırdın, "çalışıyor, tamam." Ne yaptığını bilmiyorsun.
-
-**Neden tehlikeli:** Hata oluştuğunda çaresizsin. Kod tabanında ne olduğunu anlamıyorsun. Öğrenme sıfır.
-
-**Çözüm:**
+AI knowledge is current up to a certain date. This has practical consequences:
 
 ```
-Her snippet için kendin sor:
-"Bu kod tam olarak ne yapıyor?"
-"Bu satır neden burada?"
-"Bu kütüphaneye neden ihtiyaç var?"
+# Risky situations:
+- Asking for the “newest” or “latest” Python syntax
+- Asking about newly released framework versions
+- Using APIs that were deprecated last year
 
-Cevaplayamazsan AI'ya açıklat, anladıktan sonra uygula.
+# Practical fix:
+For every important snippet ask:
+"Which version of [library name] is this valid for?"
 ```
 
 ---
 
-### 10.2 Tuzak: Her Şeyi AI'ya Sormak
+## 10. Level 1 Pitfalls
 
-**Belirti:** 2 dakikada çözebileceğin basit bir syntax sorusunu bile AI'ya götürüyorsun. Düşünmeyi bıraktın.
+### 10.1 Pitfall: Copy-Paste Development
 
-**Neden tehlikeli:** Problem çözme becerisi köreliyor. "Bu soruyu nasıl çözerim?" diye düşünmek yerine "AI'ya sorarım" diye düşünüyorsun.
+**Symptom:** AI answers, you paste, “it works, done.” You do not know what it does.
 
-**Çözüm:** 5 dakika kendin dene kuralı. 5 dakika kendi başına çözmeyi dene. Çözemezsen AI'ya sor. Seviye 1'de bu süre kısa — önemli olan alışkanlığın olması.
+**Why it is dangerous:** When something breaks, you are stuck. You do not understand your own codebase. Learning drops to zero.
 
----
-
-### 10.3 Tuzak: AI'ya Güvensizlik (Ters Tuzak)
-
-**Belirti:** AI'dan gelen her şeyi şüpheyle karşılıyorsun, hiçbir şeyi uygulamıyorsun. "Güvenilmez" diyorsun.
-
-**Gerçek:** AI güvenilmezlik ile hatasızlık arasındadır. Belirli görevlerde çok güvenilir, bazı görevlerde güvenilmez. Farkı öğrenmek gerekiyor.
-
-**Çözüm:** Bölüm 9'daki tabloyu uygula. Neye güvenileceğini ve neyin doğrulanacağını kategorize et. Her şeye güven veya hiçbir şeye güvenme ikisi de yanlış.
-
----
-
-### 10.4 Tuzak: Bağlam Vermeden Soru Sormak
-
-**Belirti:** "Nasıl yapılır?" soruları soruyorsun, AI generic cevaplar veriyor, projeye uymuyor, sinirleniyorsun.
-
-**Örnek:**
+**Fix:**
 
 ```
-❌ "Veritabanına nasıl bağlanılır?"
-→ AI 5 farklı veritabanı ve 3 farklı kütüphane için cevap verir
+Ask yourself for every snippet:
+"What exactly is this code doing?"
+"Why is this line here?"
+"Why do we need this library?"
 
-✅ "Python 3.12 + FastAPI projemde PostgreSQL'e
-   asyncpg kütüphanesiyle nasıl bağlanılır?
-   Bağlantı pool'u nasıl kurulur?"
-→ AI direkt istediğin şeyi verir
+If you cannot answer, ask AI to explain, then apply.
 ```
 
 ---
 
-### 10.5 Tuzak: Versiyon Körü
+### 10.2 Pitfall: Asking AI About Everything
 
-**Belirti:** AI snippet verdi, uyguladın, çalışmıyor. "AI hatalı" diyorsun. Aslında kütüphane versiyonu farklı.
+**Symptom:** You ask AI even for things you could solve in 2 minutes. You stop thinking.
 
-**Yaygın örnek:**
+**Why it is dangerous:** Your problem-solving muscle gets weaker. Instead of thinking “How can I solve this?”, you default to “I’ll just ask AI.”
+
+**Fix:** Use the 5-minute solo rule. Try to solve it yourself for 5 minutes first. If still blocked, ask AI. At Level 1, the duration can be short—the key is building the habit.
+
+---
+
+### 10.3 Pitfall: Distrusting AI Completely (Reverse Pitfall)
+
+**Symptom:** You treat every AI output as suspicious and apply nothing. “It’s unreliable.”
+
+**Reality:** AI is neither fully reliable nor fully unreliable. It is highly reliable for some tasks and weak for others. You need to learn the difference.
+
+**Fix:** Apply the table in Section 9. Categorize what to trust and what to verify. Both extremes are wrong: trust everything or trust nothing.
+
+---
+
+### 10.4 Pitfall: Asking Without Context
+
+**Symptom:** You ask “How do I do this?”, AI gives generic answers, they do not fit your project, and you get frustrated.
+
+**Example:**
+
+```
+❌ "How do I connect to a database?"
+→ AI returns answers for 5 different DBs and 3 libraries
+
+✅ "In my Python 3.12 + FastAPI project, how do I connect to PostgreSQL
+   using asyncpg?
+   How should I configure a connection pool?"
+→ AI gives exactly what you need
+```
+
+---
+
+### 10.5 Pitfall: Version Blindness
+
+**Symptom:** AI gives a snippet, you apply it, it fails. You conclude “AI is wrong,” but your library version differs.
+
+**Common example:**
 
 ```python
-# AI Python 3.9 için bu syntax'ı verebilir:
+# AI may return this for Python 3.9:
 from typing import List, Dict, Optional
 
-# Python 3.10+ için artık şöyle:
+# In Python 3.10+ this is now common:
 list[dict[str, int]] | None
 ```
 
-**Çözüm:** Her önemli snippet'te versiyon sor:
+**Fix:** Ask version questions for every important snippet:
 
 ```
-"Bu [kütüphane] hangi versiyonu için?
-Ben [X.Y.Z] kullanıyorum."
+"Which version of [library] is this for?
+I’m using [X.Y.Z]."
 ```
 
 ---
 
-### 10.6 Tuzak: Güvenlik Körlüğü
+### 10.6 Pitfall: Security Blindness
 
-**Belirti:** AI kod üretiyor, çalışıyor, güvenlik açığı fark etmiyorsun.
+**Symptom:** AI generates working code, but you miss security issues.
 
-**En sık görülen güvenlik sorunları AI üretiminde:**
+**Most common AI-generated security issues:**
 
 ```python
-# ❌ SQL Injection riski — AI bazen bunu üretir:
+# ❌ SQL Injection risk — AI can produce this:
 query = f"SELECT * FROM users WHERE name = '{user_input}'"
 
-# ✅ Parametreli sorgu:
+# ✅ Parameterized query:
 query = "SELECT * FROM users WHERE name = %s"
 cursor.execute(query, (user_input,))
 ```
 
 ```python
 # ❌ Hardcoded secret:
-API_KEY = "sk-abc123xyz"  # AI bazen placeholder koyar ama sen gerçeğini yazarsın
+API_KEY = "sk-abc123xyz"  # AI may place placeholder text; you may replace with real key
 
-# ✅ Environment variable'dan oku:
+# ✅ Read from environment:
 API_KEY = os.getenv("API_KEY")
 ```
 
-**Her snippet'te kontrol et:**
+**Check every snippet:**
 
 ```
-□ Kullanıcı girdisi direkt SQL'e gidiyor mu?
-□ Secret, key, şifre kod içinde mi?
-□ Kullanıcı girdisi validate edilmeden kullanılıyor mu?
+□ Is user input passed directly into SQL?
+□ Are secrets/keys/passwords in source code?
+□ Is user input used without validation?
 ```
 
 ---
 
-## 11. Başarısızlık Modları ve Kurtarma
+## 11. Failure Modes and Recovery
 
-### 11.1 Başarısızlık Modu: Halüsinasyon
+### 11.1 Failure Mode: Hallucination
 
-**Belirti:** AI var olmayan bir fonksiyon, metod veya kütüphane önerdi. Uyguladın, "module not found" veya "attribute error" aldın.
+**Symptom:** AI suggests a function/method/library that does not exist. You apply it and get “module not found” or “attribute error.”
 
-**Yaygın örnekler:**
+**Common examples:**
 
 ```python
-# AI şunu önerdi:
+# AI suggested:
 import pandas as pd
-df.smart_merge(other_df, on='id')  # Bu metod yok!
+df.smart_merge(other_df, on='id')  # This method does not exist!
 
-# Veya:
-from fastapi import AutoRouter  # Bu import yok!
+# Or:
+from fastapi import AutoRouter  # This import does not exist!
 ```
 
-**Kurtarma:**
+**Recovery:**
 
 ```
-1. Resmi dökümantasyonu aç
-2. AI'a bildir: "Bu metod/import mevcut değil.
-   [kütüphane X] için doğru alternatifi bul."
-3. AI'ın yeni önerisini dökümantasyonla doğrula
+1. Open official documentation
+2. Tell AI: "This method/import does not exist.
+   Find the correct alternative for [library X]."
+3. Verify AI’s new suggestion against docs
 ```
 
 ---
 
-### 11.2 Başarısızlık Modu: Yanlış Çözüm Uygulandı
+### 11.2 Failure Mode: Wrong Solution Applied
 
-**Belirti:** AI bir şey önerdi, uyguladın, başka bir şey bozuldu. Veya çalışıyor gibi görünüyor ama yanlış sonuç üretiyor.
+**Symptom:** AI suggests something, you apply it, and something else breaks. Or it appears to work but produces wrong results.
 
-**Kurtarma:**
+**Recovery:**
 
 ```bash
-# Git ile geri al
-git diff                     # Neyin değiştiğini gör
-git checkout -- dosya.py     # Tek dosyayı geri al
-git stash                    # Tüm değişiklikleri geçici sakla
+# Roll back with Git
+git diff                     # See what changed
+git checkout -- file.py      # Restore a single file
+git stash                    # Temporarily store all changes
 ```
 
-**Önlem:**
+**Prevention:**
 
 ```bash
-# Her AI uygulaması öncesinde commit at:
+# Before any major AI application, create a checkpoint commit:
 git add -A
-git commit -m "chore: AI uygulaması öncesi checkpoint"
+git commit -m "chore: checkpoint before AI application"
 
-# Sorun çıkarsa:
+# If needed:
 git revert HEAD
 ```
 
 ---
 
-### 11.3 Başarısızlık Modu: Anlamadığın Kodun Birikmesi
+### 11.3 Failure Mode: Accumulating Code You Do Not Understand
 
-**Belirti:** Haftalar geçti, kod tabanında AI'ın yazdığı ama senin tam anlamadığın kısımlar birikiyor. Bir şeyler bozulduğunda ne yapacağını bilmiyorsun.
+**Symptom:** Weeks pass, and parts of the codebase written by AI pile up without your understanding. When something breaks, you do not know what to do.
 
-**Kurtarma:**
+**Recovery:**
 
 ```
-1. Anlamadığın kısımları tespit et
-2. Her birini AI'ya açıklat:
-   "Bu kod bloğunu satır satır açıkla: [kod]"
-3. Anlayana kadar sorular sor
-4. Öğrendiklerini yorum olarak koda ekle
+1. Identify parts you do not understand
+2. Ask AI to explain each one:
+   "Explain this code block line by line: [code]"
+3. Keep asking until you understand
+4. Add what you learned as comments where needed
 ```
 
-**Önlem:** Bölüm 5.1'deki snippet protokolünü uygula. Her snippet anlaşılmadan merge edilmez.
+**Prevention:** Apply the snippet protocol in Section 5.1. No snippet should be merged without understanding.
 
 ---
 
-### 11.4 Başarısızlık Modu: Sürekli Değişen Kod
+### 11.4 Failure Mode: Constantly Changing Code
 
-**Belirti:** AI bir şey önerdi, uyguladın. Çalışmadı. AI farklı bir şey önerdi, onu da uyguladın. Hâlâ çalışmıyor. 5 farklı versiyon sonra orijinal koddan uzaklaştın.
+**Symptom:** AI suggests one fix, it fails. AI suggests another, still fails. After 5 versions, you are far from the original working code.
 
-**Kurtarma:**
+**Recovery:**
 
 ```bash
-# 1. Dur. Git geçmişine dön.
+# 1. Stop. Return to Git history.
 git log --oneline -10
-git checkout [çalışan son commit hash]
+git checkout [last working commit hash]
 
-# 2. Sorunu yeniden tanımla:
-"Şu an yapmaya çalıştığım şey tam olarak bu: [net açıklama]
-Şu ana kadar denenenler: [liste]
-Asıl engel nedir?"
+# 2. Reframe the problem:
+"This is exactly what I’m trying to do now: [clear description]
+What we tried so far: [list]
+What is the real blocker?"
 
-# 3. Temiz başla
+# 3. Restart clean
 ```
 
 ---
 
-## 12. Seviye 2'ye Geçiş Hazırlığı
+## 12. Preparing for the Move to Level 2
 
-### 12.1 Seviye 2 Nedir, Neden Farklı
+### 12.1 What Level 2 Is and Why It Is Different
 
-Seviye 1'de AI araç kutundaki bir araçtır — ihtiyaç duyunca çıkarırsın.
-Seviye 2'de AI sabit bir ortaktır — editörde her zaman açık, sürekli birlikte yazıyorsunuz.
+At Level 1, AI is a tool in your toolbox—you pull it out when needed.
+At Level 2, AI is a constant partner—always open in your editor, writing with you continuously.
 
-Bu küçük bir fark gibi görünür ama pratikte şu anlama gelir:
+This looks like a small difference, but in practice:
 
-|                      | Seviye 1         | Seviye 2                   |
-| -------------------- | ---------------- | -------------------------- |
-| **AI ne zaman açık** | İhtiyaç duyunca  | Her zaman                  |
-| **Görev büyüklüğü**  | Satır, snippet   | Fonksiyon, modül           |
-| **Direktif tarzı**   | Soru-cevap       | Görev verme                |
-| **Output kontrolü**  | Her şeyi okursun | Hızlı tarama               |
-| **Araç**             | Chat (tarayıcı)  | Chat + editör entegrasyonu |
+|                       | Level 1             | Level 2                   |
+| --------------------- | ------------------- | ------------------------- |
+| **When AI is active** | When needed         | Always on                 |
+| **Task size**         | Line/snippet        | Function/module           |
+| **Instruction style** | Q&A                 | Task delegation           |
+| **Output control**    | You read everything | Fast scanning             |
+| **Primary tool**      | Browser chat        | Chat + editor integration |
 
-### 12.2 Seviye 2 İçin Hazırlık Adımları
+### 12.2 Preparation Steps for Level 2
 
-**Adım 1 — Editör entegrasyonunu kur:**
+**Step 1 — Set up editor integration:**
 
 ```bash
-# GitHub Copilot veya Cursor kur
-# Sadece tarayıcı chat değil — editör içinde AI
+# Install GitHub Copilot or Cursor
+# Not browser-only chat — AI inside the editor
 code --install-extension GitHub.copilot
 ```
 
-**Adım 2 — Büyük snippet almayı dene:**
-Şimdiye kadar tek satır veya küçük bloklar alıyordun. Şimdi tüm fonksiyon iste:
+**Step 2 — Practice asking for larger snippets:**
+Until now, you asked for single lines or short blocks. Now ask for full functions:
 
 ```
-"Python ile kullanıcı kaydı için tam bir fonksiyon yaz.
-Parametreler: email, şifre.
-Şifreyi bcrypt ile hashle, veritabanına kaydet."
+"Write a complete Python function for user registration.
+Parameters: email, password.
+Hash password with bcrypt and save to database."
 ```
 
-AI'ın ürettiklerini oku, anla, projeye uyarla.
+Read, understand, and adapt what AI generates.
 
-**Adım 3 — Satır tamamlamayı gerçekten kullan:**
-Cursor veya Copilot açıkken yazmaya başla. Tab ile kabul etme alışkanlığını kazan. İlk başta yavaş hissedebilir — bu geçer.
+**Step 3 — Actually use line completion:**
+With Cursor or Copilot enabled, start coding and build the habit of accepting suggestions with Tab. It may feel slower at first—this is temporary.
 
-**Adım 4 — ".cursorrules" veya proje direktifi oluştur:**
-Seviye 2'de AI'ın projeyi tanıması gerekir:
+**Step 4 — Create `.cursorrules` or an equivalent project directive:**
+At Level 2, AI needs project awareness:
 
 ```markdown
 # .cursorrules
 
-Bu proje Python 3.12 + FastAPI kullanıyor.
-Veritabanı: PostgreSQL, ORM: SQLAlchemy async.
-Kod stili: snake_case, type hints zorunlu.
+This project uses Python 3.12 + FastAPI.
+Database: PostgreSQL, ORM: SQLAlchemy async.
+Code style: snake_case, type hints are mandatory.
 ```
 
-### 12.3 Seviye 2 Kılavuzuna Geçiş
+### 12.3 Move to the Level 2 Guide
 
-Seviye 2 kılavuzu şunları kapsar:
+The Level 2 guide covers:
 
-- Chat ve satır tamamlamayı birlikte verimli kullanmak
-- Bağlam yönetimi ve `@dosya` referansları
-- Boilerplate üretimi, pattern takibi, dönüşüm kalıpları
-- Inline düzenleme (Cmd+K)
-- Seviye 2'nin tuzakları ve başarısızlık modları
-- Seviye 3'e geçiş kriterleri
+- Using chat and line completion together efficiently
+- Context management and `@file` references
+- Boilerplate generation, pattern tracking, transformation patterns
+- Inline editing (Cmd+K)
+- Level 2 pitfalls and failure modes
+- Criteria for moving to Level 3
 
-**[→ Seviye 2 Kılavuzuna Geç](../guides/level2-ai-guideline.md)**
-
----
-
-## 13. Seviye 1 Olgunluk Kontrol Listesi
-
-### Araç ve Kurulum
-
-- [ ] En az bir chat aracı aktif kullanılıyor (Claude, ChatGPT, Copilot Chat)
-- [ ] Editörde temel satır tamamlama aktif (Copilot, Codeium veya eşdeğeri)
-- [ ] Hassas dosyalar dışlandı — `.env`, secrets AI'a görünmüyor
-- [ ] Temel kısayollar öğrenildi (kabul, reddet, chat aç)
-
-### Temel Kullanım
-
-- [ ] 5 temel senaryo uygulanıyor: syntax, boilerplate, küçük görev, hata açıklama, konsept
-- [ ] Her soruda bağlam veriliyor (proje, dil, ne yapılmak isteniyor)
-- [ ] Kısıtlar direktiflere ekleniyor
-- [ ] Takip soruları sorulabiliyor
-
-### Kalite ve Güven
-
-- [ ] Hiçbir snippet anlaşılmadan uygulanmıyor
-- [ ] Kütüphane versiyonu kritik snippet'lerde kontrol ediliyor
-- [ ] Güvenlik kontrolü her snippet'te yapılıyor (SQL, secret, validation)
-- [ ] Git commit alışkanlığı var — AI uygulamaları öncesi checkpoint
-
-### Sınırları Tanıma
-
-- [ ] AI'ın iyi ve kötü olduğu alanlar bilinuyor
-- [ ] Güncel bilgi için resmi dökümantasyon kullanılıyor
-- [ ] "Doğrula, sonra güven" refleksi yerleşti
-- [ ] Halüsinasyon karşılaşıldığında nasıl kurtarılacağı biliniyor
-
-### Seviye 2 Hazırlığı
-
-- [ ] Tüm fonksiyon boyutunda snippet alınabiliyor ve uygulanabiliyor
-- [ ] Editör entegrasyonu denendi (Copilot veya Cursor)
-- [ ] Satır tamamlamayı düzenli kabul etme alışkanlığı başladı
-- [ ] Proje direktifi oluşturuldu (`.cursorrules` veya eşdeğeri)
-
-### Kırmızı Bayraklar (Hâlâ Seviye 0'dasın)
-
-- AI'ı hiç kullanmıyorsun → Bugün bir şeyi AI'ya sor
-- Sadece Stack Overflow/Google kullanıyorsun → Aynı soruyu AI'ya da sor, karşılaştır
-- "AI güvenilmez" deyip hiç denemiyorsun → Bölüm 9'daki tabloyu oku
-
-### Kırmızı Bayraklar (Seviye 1'de Sorun Var)
-
-- Her snippeti anlamadan uyguluyor, sorunlar çıkıyor → Snippet protokolünü uygula
-- Sürekli halüsinasyonla karşılaşıyorsun → Dökümantasyonu birincil kaynak yap
-- AI sana uygun cevap vermiyyor → Bağlam vermeyi geliştir (Bölüm 4)
-
-### Kırmızı Bayraklar (Seviye 2'ye Geçebilirsin)
-
-- Her gün AI kullanıyorsun, alışkanlık oturdu → Seviye 2 zamanı
-- Tüm fonksiyon boyutunda snippet alabiliyor ve anlıyorsun → Seviye 2 zamanı
-- Editör entegrasyonu denendi, rahatsın → Seviye 2 zamanı
+**[→ Go to Level 2 Guide](../guides/level2-ai-guideline.md)**
 
 ---
 
-## Kapanış Notu
+## 13. Level 1 Maturity Checklist
 
-Seviye 1 küçük görünür. Ama sağlam bir Seviye 1 olmadan üst seviyelerin temeli çürük olur.
+### Tools and Setup
 
-"Anlamadan uygulama" refleksi Seviye 1'de edinilirse Seviye 5'e kadar taşınır. "Doğrulama" alışkanlığı Seviye 1'de yerleşmezse hiçbir zaman yerleşmez.
+- [ ] At least one chat tool is actively used (Claude, ChatGPT, Copilot Chat)
+- [ ] Basic line completion is enabled in the editor (Copilot, Codeium, or equivalent)
+- [ ] Sensitive files are excluded—`.env` and secrets are not exposed to AI
+- [ ] Core shortcuts are learned (accept, reject, open chat)
 
-Bu kılavuz tamamlandığında gerçekten kazandığın şey araç değil, alışkanlıktır:
+### Core Usage
 
-- Doğru soru sorma
-- Anlayarak uygulama
-- Doğrulayarak güvenme
+- [ ] The 5 core scenarios are practiced: syntax, boilerplate, small tasks, error explanation, concept learning
+- [ ] Every question includes context (project, language, intended goal)
+- [ ] Constraints are included in prompts
+- [ ] Follow-up questioning is used when needed
 
-Bu üç alışkanlık, serinin geri kalanının zemindir.
+### Quality and Trust
+
+- [ ] No snippet is applied without understanding
+- [ ] Library version is checked for critical snippets
+- [ ] Security checks are done for each snippet (SQL, secrets, validation)
+- [ ] Git checkpoint habit exists before major AI applications
+
+### Knowing Boundaries
+
+- [ ] AI’s strengths and weaknesses are understood
+- [ ] Official documentation is used for up-to-date information
+- [ ] “Verify first, then trust” reflex is established
+- [ ] You know how to recover when hallucinations occur
+
+### Level 2 Readiness
+
+- [ ] You can request and apply full function-sized snippets
+- [ ] Editor integration has been tested (Copilot or Cursor)
+- [ ] You started regularly accepting line completions
+- [ ] A project directive has been created (`.cursorrules` or equivalent)
+
+### Red Flags (You Are Still at Level 0)
+
+- You never use AI → Ask AI one question today
+- You only use Stack Overflow/Google → Ask AI the same question and compare
+- You say “AI is unreliable” and avoid trying → Read the Section 9 table
+
+### Red Flags (Problems Within Level 1)
+
+- You apply every snippet without understanding and keep hitting issues → Use the snippet protocol
+- You constantly hit hallucinations → Make official docs your primary source
+- AI responses do not fit your case → Improve context quality (Section 4)
+
+### Red Flags (You Can Move to Level 2)
+
+- You use AI daily and it is now a habit → Time for Level 2
+- You can request and understand function-sized snippets → Time for Level 2
+- You tested editor integration and feel comfortable → Time for Level 2
 
 ---
 
-_Dan Shapiro'nun "5 Levels" çerçevesi baz alınarak hazırlanmıştır._
-_Seviye 2, 3, 4 ve 5 kılavuzlarıyla birlikte beşli seri oluşturur._
-_Versiyon 1.0_
+## Closing Note
+
+Level 1 looks small. But without a solid Level 1, higher levels stand on weak ground.
+
+If the “apply without understanding” reflex starts at Level 1, it will follow you to Level 5. If the “verification” habit does not form at Level 1, it usually never forms.
+
+When you complete this guide, what you truly gain is not a tool—it is a set of habits:
+
+- Ask better questions
+- Apply with understanding
+- Trust through verification
+
+These three habits are the foundation for the rest of the series.
+
+---
+
+_Prepared based on Dan Shapiro’s “5 Levels” framework._
+_Together with Levels 2, 3, 4, and 5, this forms a five-part series._
+_Version 1.0_
